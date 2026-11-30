@@ -3310,7 +3310,6 @@
             "aia-entries": {
                 "http://aia.xca.xpki.com/AIA/IssuedCertsforXTec_NFI_SSP_Root_CA_1.p7c": [
                     "common_name:XTec NFI SSP Root CA 1,organizational_unit_name:Certification Authorities,organization_name:XTec Incorporated,country_name:US",
-                    "common_name:Federal Bridge CA G4,organizational_unit_name:FPKI,organization_name:U.S. Government,country_name:US",
                     "common_name:Federal Bridge CA G5,organizational_unit_name:FPKI,organization_name:U.S. Government,country_name:US"
                 ]
             }
