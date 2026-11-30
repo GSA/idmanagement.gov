@@ -70,6 +70,107 @@ eight.
 <!-- Start of Lower Half - Functions -->
 <section class="usa-graphic-list usa-section usa-section gsa-icon-panel" style="background-color:#214579;color:#f8f9fa;">
 <div class="grid-container">
+	<h2 class="hero-heading" style="text-align: center">Quick Links</h2>
+	<hr><br>
+	<div class="grid-container">
+		<style>
+			.panel-button {
+				position: relative;
+				box-sizing: border-box;
+				display: flex;
+				border: 2px solid #dfe6ed;
+				border-radius: 10px;
+				background-color: #f7f9fb;
+				color: #005ea2;
+				padding: 32px;
+				min-height: 128px;
+				width:100%;
+				align-items: center;      /* Keeps child vertically centered */
+				justify-content: center;
+				text-decoration: none;
+				text-align: center;
+				box-shadow: 0 5px 10px rgba(37, 37, 37, 0.689);
+				font-weight: 900;
+			}
+			.panel-button:visited {
+				color: #005ea2;
+			}
+			.panel-button:hover,
+			.panel-button:focus-visible {
+				background-color: #005ea2; /* Dark blue for hover and keyboard focus */
+				border-color: #ffffff;
+				color: #ffffff;
+				text-decoration: none;
+			}
+			.panel-button:focus-visible {
+				outline: 3px solid #ffffff;
+				outline-offset: 4px;
+			}
+			.panel-button__external {
+				position: absolute;
+				right: 8px;
+				bottom: 8px;
+				width: 20px;
+				height: 20px;
+			}
+			.panel-button__external img {
+				display: block;
+				width: 100%;
+				height: 100%;
+			}
+			.panel-button__external img {
+				filter: brightness(0) saturate(100%);
+			}
+			.panel-button:hover .panel-button__external img,
+			.panel-button:focus-visible .panel-button__external img {
+				filter: none;
+			}
+			.panel-button__tooltip {
+				display: none;
+				position: absolute;
+				right: 0;
+				bottom: 28px;
+				padding: 4px 8px;
+				background-color: #1b1b1b;
+				color: #ffffff;
+				font-size: 14px;
+				font-weight: 400;
+				white-space: nowrap;
+				z-index: 1;
+			}
+			.panel-button__external:hover .panel-button__tooltip,
+			.panel-button:focus-visible .panel-button__tooltip {
+				display: block;
+			}
+		</style>
+		<div class="grid-row grid-gap">
+			{% for link in site.data['quick-links'] %}
+			{% assign quick_link_url = link.url %}
+			{% unless link.url_type == 'external' %}
+			{% assign quick_link_url = link.url | relative_url %}
+			{% endunless %}
+			<div class="grid-col-12 tablet:grid-col-6 desktop:grid-col-4 margin-bottom-3">
+				<a class="{{ link.class | default: 'panel-button' | escape }}" href="{{ quick_link_url | escape }}"{% unless link.url_type == 'external' %} data-quick-link-internal{% endunless %} title="{{ link.text | escape }}" aria-label="{{ link.text | escape }}"{% if link.external_link %} aria-describedby="quick-link-external-{{ forloop.index }}{% if link.open_in_new_window %} quick-link-window-{{ forloop.index }}{% endif %}"{% elsif link.open_in_new_window %} aria-describedby="quick-link-window-{{ forloop.index }}"{% endif %}{% if link.open_in_new_window %} target="_blank" rel="noopener noreferrer"{% endif %}>
+					{{ link.text | escape }}
+					{% if link.open_in_new_window %}<span id="quick-link-window-{{ forloop.index }}" class="usa-sr-only">Opens in a new window.</span>{% endif %}
+					{% if link.external_link %}
+					<span class="panel-button__external">
+						<img id="quick-link-external-{{ forloop.index }}" src="{{ '/assets/img/usa-icons-bg/launch--white.svg' | relative_url }}" alt="{{ link.text | escape }}: {{ link.url | escape }}">
+						<span class="panel-button__tooltip" aria-hidden="true">External website</span>
+					</span>
+					{% endif %}
+				</a>
+			</div>
+			{% endfor %}
+		</div>
+		<script>
+			// Use the serving origin, including the local port or preview hostname.
+			document.querySelectorAll('[data-quick-link-internal]').forEach(function (link) {
+				link.href = new URL(link.getAttribute('href'), window.location.origin).href;
+			});
+		</script>
+	</div>
+	<br><br>
 		<h2 class="hero-heading" style="text-align: center">Functions</h2>
 		<hr><br>
 	<!-- Required Links -->
@@ -218,83 +319,6 @@ eight.
 		</ul>
 	</div>
 	<br>
-	<h2 class="hero-heading" style="text-align: center">Quick Links</h2>
-	<hr><br>
-	<div class="grid-container">
-		<style>
-			.panel-button {
-				position: relative;
-				box-sizing: border-box;
-				display: flex;
-				border: 1px solid #a9aeb1;
-				border-radius: 10px;
-				background-color: #005ea2; /* USWDS bg-primary */
-				color: #ffffff;
-				padding: 32px;
-				min-height: 128px;
-				width:100%;
-				align-items: center;      /* Keeps child vertically centered */
-				justify-content: center; 
-				text-decoration: none;
-				text-align: center;
-				box-shadow: 0 5px 10px rgba(37, 37, 37, 0.689);
-				font-weight: 900;
-			}
-			.panel-button:hover,
-			.panel-button:focus-visible {
-				background-color: #73b3e7; /* USWDS bg-primary-light */
-				border-color: #005ea2;
-				color: #ffffff;
-				text-decoration: none;
-			}
-			.panel-button__external {
-				position: absolute;
-				right: 8px;
-				bottom: 8px;
-				width: 20px;
-				height: 20px;
-			}
-			.panel-button__external img {
-				display: block;
-				width: 100%;
-				height: 100%;
-			}
-			.panel-button__tooltip {
-				display: none;
-				position: absolute;
-				right: 0;
-				bottom: 28px;
-				padding: 4px 8px;
-				background-color: #1b1b1b;
-				color: #ffffff;
-				font-size: 14px;
-				font-weight: 400;
-				white-space: nowrap;
-				z-index: 1;
-			}
-			.panel-button__external:hover .panel-button__tooltip,
-			.panel-button:focus-visible .panel-button__tooltip {
-				display: block;
-			}
-		</style>
-		<div class="grid-row grid-gap">
-			{% for link in site.data['quick-links'] %}
-			<div class="grid-col-12 tablet:grid-col-6 desktop:grid-col-4 margin-bottom-3">
-				<a class="{{ link.class | default: 'panel-button' | escape }}" href="{{ link.url | escape }}" title="{{ link.text | escape }}" aria-label="{{ link.text | escape }}"{% if link.external_link %} aria-describedby="quick-link-external-{{ forloop.index }}{% if link.open_in_new_window %} quick-link-window-{{ forloop.index }}{% endif %}"{% elsif link.open_in_new_window %} aria-describedby="quick-link-window-{{ forloop.index }}"{% endif %}{% if link.open_in_new_window %} target="_blank" rel="noopener noreferrer"{% endif %}>
-					{{ link.text | escape }}
-					{% if link.open_in_new_window %}<span id="quick-link-window-{{ forloop.index }}" class="usa-sr-only">Opens in a new window.</span>{% endif %}
-					{% if link.external_link %}
-					<span class="panel-button__external">
-						<img id="quick-link-external-{{ forloop.index }}" src="{{ '/assets/img/usa-icons-bg/launch--white.svg' | relative_url }}" alt="{{ link.text | escape }}: {{ link.url | escape }}">
-						<span class="panel-button__tooltip" aria-hidden="true">External website</span>
-					</span>
-					{% endif %}
-				</a>
-			</div>
-			{% endfor %}
-		</div>
-	</div>	
-	<br><br>
 	<h2  class="hero-heading" style="text-align: center">Playbooks</h2>
 	<hr><br>
 	<!-- Playbooks Section - data driven -->

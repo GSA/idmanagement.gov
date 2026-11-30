@@ -13,10 +13,14 @@
 #     Required; the template does not supply a default label.
 #   alt_text: Optional legacy field; currently unused. The button text supplies
 #     both aria-label and the mouseover tooltip.
-#   url: Link destination. Use a site path ("/example/"), a full external URL
-#     ("https://example.com/"), or a fragment ("#section-id"). The placeholder
-#     default is "#"; keep it quoted because an unquoted # starts a YAML comment.
-#     Required; the template uses this value as written, without adding a base URL.
+#   url: Required link destination. For internal links, use a site path such as
+#     "/example/" (including any fragment, e.g. "/example/#section-id").
+#     For external links, use the complete URL, e.g. "https://example.com/".
+#   url_type: internal or external. Defaults to internal when omitted. Internal
+#     URLs include the configured site base path and resolve against the current
+#     page origin (protocol, hostname, and port), supporting localhost and preview
+#     deployments. External URLs are used exactly as configured. This property
+#     is independent of the external_link icon and open_in_new_window setting.
 #   open_in_new_window: Unquoted true or false. Default entries use false,
 #     opening in the current tab. When true, requests a new tab/window (the browser
 #     decides which), adds rel="noopener noreferrer", and includes screen-reader
@@ -59,6 +63,7 @@
 - text: FPKI Announcements
   alt_text: FPKI Announcements
   url: "/fpki/notifications/#fpki-announcements"
+  url_type: internal
   open_in_new_window: false
   external_link: false
   class: panel-button
