@@ -32,6 +32,21 @@
 # ee_ocsp_uri:
 #
 
+- notice_date: November 30, 2026
+  change_type: CA Certificate Issuance
+  system: FPKI Trust Infrastructure - Federal Common Policy CA G2
+  change_description: The Federal Common Policy CA G2 issued a new certificate to XTec SSP Root CA 1 on 11/30/2026.
+  contact: fpki dash help at gsa.gov
+  ca_certificate_hash: 4463679e687764871bd3c4ffcbb1dd8deaafc275
+  ca_certificate_issuer: CN=Federal Common Policy CA G2, OU=FPKI, O=U.S. Government, C=US
+  ca_certificate_subject: CN=XTec SSP Root CA 1, OU=Certification Authorities, O=XTec Incorporated, C=US 
+  cdp_uri: http://repo.fpki.gov/fcpca/fcpcag2.crl
+  aia_uri: http://repo.fpki.gov/fcpca/caCertsIssuedTofcpcag2.p7c
+  sia_uri: http://aia.xca.xpki.com/AIA/IssuedCertsByXTec_SSP_Root_ CA_1.p7c
+  ocsp_uri: N/A
+  ee_cdp_uri: N/A
+  ee_ocsp_uri: N/A
+
 - notice_date: November 12, 2026
   change_type: CA Certificate Issuance Intent
   system: FPKI Trust Infrastructure - Federal Common Policy CA G2
