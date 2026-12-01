@@ -13,6 +13,9 @@
 #     Required; the template does not supply a default label.
 #   alt_text: Optional legacy field; currently unused. The button text supplies
 #     both aria-label and the mouseover tooltip.
+#   icon: Optional USWDS icon name, e.g. local_library or add_circle.
+#     Browse icon names: https://designsystem.digital.gov/components/icon/
+#     Displays a large, faint decorative icon behind the label. Omit to hide it.
 #   url: Required link destination. For internal links, use a site path such as
 #     "/example/" (including any fragment, e.g. "/example/#section-id").
 #     For external links, use the complete URL, e.g. "https://example.com/".
@@ -40,6 +43,7 @@
 # followed by a space. Keep true/false values unquoted so they remain booleans.
 
 - text: FICAM Policy Matrix Map
+  icon: assessment
   alt_text: FICAM Policy Matrix Map
   url: "/university/policymap/"
   open_in_new_window: true
@@ -47,13 +51,31 @@
   class: panel-button
 
 - text: FPKI Graph
+  icon: insights
   alt_text: FPKI Graph
   url: "/fpki/notifications/#fpki-graph"
   open_in_new_window: false
   external_link: false
   class: panel-button
 
+- text: ID Management Playbooks
+  icon: local_library
+  alt_text: ID Management Playbooks
+  url: "/playbooks/"
+  open_in_new_window: false
+  external_link: false
+  class: panel-button
+
+- text: FICAM University
+  icon: school
+  alt_text: FICAM University
+  url: "/university/"
+  open_in_new_window: false
+  external_link: false
+  class: panel-button
+
 - text: Experiments
+  icon: science
   alt_text: Experiments
   url: "/experiments/"
   open_in_new_window: false
@@ -61,6 +83,7 @@
   class: panel-button
 
 - text: FPKI Announcements
+  icon: campaign
   alt_text: FPKI Announcements
   url: "/fpki/notifications/#fpki-announcements"
   url_type: internal
@@ -68,19 +91,27 @@
   external_link: false
   class: panel-button
 
+- text: Approved Products List (APL)
+  icon: add_circle
+  alt_text: Approved Products List (APL)
+  url: "/fpki/approved-products-list/"
+  open_in_new_window: false
+  external_link: false
+  class: panel-button 
+
+- text: Removed Products List (RPL)
+  icon: remove_circle
+  alt_text: Removed Products List (RPL)
+  url: "/fpki/removed-products-list/"
+  open_in_new_window: false
+  external_link: false
+  class: panel-button 
+
 - text: FPKI Ecosystem Changes
+  icon: notifications
   alt_text: FPKI Ecosystem Changes
   url: "/fpki/notifications/"
   open_in_new_window: false
   external_link: false
   class: panel-button
-
-- text: PIV Card Body Approval Procedures
-  alt_text: PIV Card Body Approval Procedures
-  url: "/pivcardbody/"
-  open_in_new_window: false
-  external_link: false
-  class: panel-button
-
-
 

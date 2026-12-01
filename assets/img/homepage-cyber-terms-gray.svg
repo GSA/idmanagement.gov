@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="460" viewBox="0 0 550 230">
+<g transform="translate(0 -8)" fill="#5b6770" font-family="monospace" letter-spacing="0.4">
+  <text x="20" y="49" font-size="5.56" opacity="0.147">CERTIFICATE AUTHORITIES</text>
+  <text x="336.71" y="199.84" font-size="5.60" opacity="0.161">FICAM</text>
+  <text x="38.31" y="118.38" font-size="5.78" opacity="0.112">DIGITAL WORKER IDENTITY</text>
+  <text x="245.97" y="123.79" font-size="5.88" opacity="0.133">TRUST</text>
+  <text x="266.02" y="100.80" font-size="5.89" opacity="0.147">PIV CREDENTIALS</text>
+  <text x="182.57" y="110.08" font-size="5.46" opacity="0.105">APPROVED PRODUCTS</text>
+  <text x="136.85" y="84.51" font-size="5.23" opacity="0.154">CREDENTIALING</text>
+  <text x="22" y="107" font-size="5.57" opacity="0.112">IDENTITY FEDERATION</text>
+  <text x="455.37" y="114.04" font-size="5.86" opacity="0.105">DIGITAL SIGNATURES</text>
+  <text x="253.74" y="87.57" font-size="5.42" opacity="0.119">ACCESS MANAGEMENT</text>
+  <text x="293.75" y="117.46" font-size="5.01" opacity="0.098">SINGLE SIGN-ON</text>
+  <text x="140.70" y="27.17" font-size="5.58" opacity="0.147">FIPS 201</text>
+  <text x="523.58" y="85.53" font-size="5.58" opacity="0.147">PIV</text>
+  <text x="194.19" y="47.61" font-size="5.75" opacity="0.154">DIGITAL IDENTITY</text>
+  <text x="368.86" y="204.59" font-size="5.04" opacity="0.168">AUTHENTICATION</text>
+  <text x="473.33" y="129.15" font-size="5.66" opacity="0.140">POLICY MATRIX</text>
+  <text x="250.72" y="150.48" font-size="5.09" opacity="0.154">IDENTITY PROOFING</text>
+  <text x="216.61" y="69.26" font-size="5.46" opacity="0.105">FPKI</text>
+  <text x="50.45" y="95.68" font-size="5.95" opacity="0.147">AUTHORIZATION</text>
+  <text x="443.03" y="153.90" font-size="6.03" opacity="0.168">PKI POLICY</text>
+  <text x="22" y="142" font-size="5.85" opacity="0.168">CLOUD IDENTITY</text>
+  <text x="105.75" y="67.46" font-size="5.43" opacity="0.161">CREDENTIAL LIFECYCLE</text>
+  <text x="95.21" y="53.88" font-size="5.86" opacity="0.119">SHARED SERVICES</text>
+  <text x="106" y="101" font-size="5.10" opacity="0.133">ICAM GOVERNANCE</text>
+  <text x="40.29" y="132.51" font-size="5.67" opacity="0.140">CERTIFICATE VALIDATION</text>
+  <text x="190.31" y="85.51" font-size="5.22" opacity="0.126">INTEROPERABILITY</text>
+  <text x="18" y="35" font-size="5.4" opacity="0.133">FEDERAL BRIDGE</text>
+  <text x="16" y="66" font-size="5.2" opacity="0.119">TRUST ANCHORS</text>
+  <text x="12" y="81" font-size="5.6" opacity="0.14">PUBLIC KEY</text>
+  <text x="17" y="155" font-size="5.5" opacity="0.126">CERTIFICATES</text>
+  <text x="38" y="177" font-size="5.2" opacity="0.147">ICAM LIFECYCLE</text>
+  <text x="12" y="197" font-size="5.3" opacity="0.119">POLICIES AND PROFILES</text>
+  <text x="116" y="151" font-size="5.6" opacity="0.14">PIV CARDS</text>
+  <text x="128" y="184" font-size="5.3" opacity="0.126">DIGITAL CREDENTIALS</text>
+  <text x="74" y="211" font-size="5.1" opacity="0.133">PIV INTEROPERABILITY</text>
+</g>
+</svg>

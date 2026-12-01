@@ -518,3 +518,283 @@
   }
 
 }
+/*
+ * GSA corporate color standards — homepage theme.
+ * Source: GSA Graphic Standards (2026), corporate colors.
+ * https://www.gsa.gov/system/files/2026%20GSA%20Graphic%20Standards.pdf
+ *
+ * GSA Blue: #003C71; RGB 0,60,113; PMS 541 C / PMS 2945 U.
+ * Coated and uncoated process: C100 M61 Y0 K43.
+ * GSA Red: #862633; RGB 134,38,51; PMS 202 C / PMS 201 U.
+ * Process: C1 M98 Y58 K44.
+ * GSA Gray: #5B6770; RGB 91,103,112; PMS 431 / PMS 431 U.
+ * Process: C63 M45 Y34 K25.
+ * Black: #000000; RGB 0,0,0; PMS Black; C0 M0 Y0 K100.
+ * Use six-digit #000000 for opaque black, not transparent #0000.
+ *
+ * GSA Blue anchors homepage headings, blue card surfaces, and illustrations.
+ * Lighter blue gradients are supporting tints, not official corporate colors.
+ * A light tint of GSA Gray (#D6D9DB) is the Functions panel background.
+ * Existing gold #E5B548 and partner hover #365A82 are retained UI accents,
+ * not additional official corporate colors. Red is documented for future use.
+ */
+:root {
+  --gsa-blue: #003c71;
+  --gsa-red: #862633;
+  --gsa-gray: #5b6770;
+  --gsa-gray-light: #d6d9db; // GSA Gray mixed with 75% white.
+  --gsa-black: #000000;
+}
+
+// Standard USWDS Functions cards with image headers and quiet footers.
+.function-cards {
+  max-width: 920px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.function-cards .function-card {
+  border-color: #c9d4df;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  color: #1b1b1b;
+  text-decoration: none;
+  transition: transform 450ms ease, box-shadow 450ms ease;
+}
+.function-cards .function-card:hover,
+.function-cards .function-card:focus-visible {
+  text-decoration: none;
+  transform: translateY(-5px);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.22);
+}
+.function-cards .function-card:focus-visible {
+  outline: 3px solid #005ea2;
+  outline-offset: 4px;
+}
+.function-cards .usa-card__heading {
+  margin: 0 0 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #adb3b8; // GSA Gray lightened with 50% white.
+  color: var(--gsa-blue);
+  font-size: 1.375rem;
+  font-weight: 900;
+  line-height: 1.3;
+}
+.function-cards .usa-card__img {
+  border-radius: 0;
+  aspect-ratio: 16 / 7;
+  background-color: var(--gsa-blue);
+}
+.function-cards .usa-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: none;
+}
+.function-cards .usa-card__body {
+  padding: 20px;
+  color: #3d4551; // USWDS base-darker: softer body text with strong contrast on white.
+  font-weight: 400;
+  line-height: 1.5;
+}
+.function-cards .usa-card__body p {
+  margin: 0;
+}
+.function-cards .usa-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+  border-top: 1px solid #dfe6ed;
+  background-color: #ffffff;
+  color: #3d4551;
+  font-size: 0.9375rem;
+}
+.function-cards .usa-card__footer .usa-tag {
+  border-radius: 6px;
+  background-color: #e5b548;
+  color: #292929;
+}
+@media (prefers-reduced-motion: reduce) {
+  .function-cards .function-card {
+    transition: none;
+  }
+  .function-cards .function-card:hover,
+  .function-cards .function-card:focus-visible {
+    transform: none;
+  }
+}
+
+// Compact, equal-height USWDS partner cards on the homepage.
+.partner-section {
+  padding: 24px 0 8px;
+  background-color: #f0f0f0;
+  // Circuit paths, fine grid, and geometric overlays in muted GSA Gray.
+  background-image: url("{{ '/assets/img/homepage-partner-digital-gray.svg' | relative_url }}");
+  background-repeat: repeat;
+  background-size: 1000px 520px;
+  background-position: center top;
+}
+.partner-section__heading {
+  margin: 0 0 12px;
+  color: var(--gsa-blue);
+  text-align: center;
+}
+.partner-cards {
+  margin-top: 20px;
+  margin-bottom: 0;
+}
+.partner-cards .partner-card {
+  color: #1b1b1b;
+  text-decoration: none;
+  border-color: #dfe6ed;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+  transition: transform 450ms ease, box-shadow 450ms ease;
+}
+.partner-cards .partner-card:hover,
+.partner-cards .partner-card:focus-visible {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.22);
+}
+@media (prefers-reduced-motion: reduce) {
+  .partner-cards .partner-card {
+    transition: none;
+  }
+  .partner-cards .partner-card:hover,
+  .partner-cards .partner-card:focus-visible {
+    transform: none;
+  }
+}
+.partner-cards .usa-card__header {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 8px;
+  background-color: var(--gsa-blue);
+  transition: background-color 450ms ease;
+  color: #ffffff;
+  border-radius: 6px 6px 0 0;
+  text-align: center;
+}
+.partner-cards .usa-card__heading {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: clamp(1.375rem, 3vw, 1.5rem);
+  font-weight: 900;
+  line-height: 1.3;
+  text-align: center;
+  white-space: normal;
+  letter-spacing: -0.02em;
+}
+.partner-card__icon {
+  position: absolute;
+  left: -36px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 160px;
+  height: 160px;
+  max-width: none;
+  opacity: 0.12;
+  filter: brightness(0) invert(1);
+  pointer-events: none;
+}
+.partner-cards .usa-card__body {
+  padding: 16px;
+  color: #3d4551; // Match the Functions cards' USWDS base-darker body text.
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.partner-cards .usa-card__body p {
+  margin: 0;
+}
+.partner-card:hover .usa-card__heading,
+.partner-card:focus-visible .usa-card__heading {
+  color: #e5b548;
+  font-weight: 900;
+  text-decoration: none;
+}
+.partner-card:hover .usa-card__header,
+.partner-card:focus-visible .usa-card__header {
+  background-color: #365a82;
+}
+@media (prefers-reduced-motion: reduce) {
+  .partner-cards .usa-card__header {
+    transition: none;
+  }
+}
+.partner-card:focus-visible {
+  outline: 3px solid #005ea2;
+  outline-offset: 4px;
+}
+@media (min-width: 640px) {
+  .partner-cards .usa-card__header {
+    min-height: 96px;
+  }
+}
+
+// Lighter blue Quick Links panel with flowing SVG signal lines.
+.gsa-icon-panel.homepage-lower {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--gsa-blue);
+  background-image: url("{{ '/assets/img/homepage-signal-lines.svg' | relative_url }}"), linear-gradient(130deg, var(--gsa-blue), #265986 60%, #386790);
+  background-repeat: repeat-y, no-repeat;
+  background-size: 100% auto, 100% 100%;
+  background-position: center top;
+}
+// Faint terminology only near the transition between the blue and gray panels.
+.gsa-icon-panel.homepage-lower::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("{{ '/assets/img/homepage-cyber-terms.svg' | relative_url }}");
+  background-repeat: repeat-y;
+  background-size: 100% auto;
+  background-position: center -120px;
+  mask-image: linear-gradient(to bottom, transparent calc(100% - 520px), #000000 calc(100% - 240px));
+  pointer-events: none;
+  z-index: -1;
+}
+.homepage-functions {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--gsa-gray-light);
+  color: #1b1b1b;
+}
+.homepage-functions::before,
+.homepage-functions::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  // Keep a solid gray gap even if the panel becomes shorter.
+  height: min(clamp(160px, 41.8182vw, 460px), calc(50% - 64px));
+  background-image: url("{{ '/assets/img/homepage-signal-lines-gray.svg' | relative_url }}");
+  background-repeat: repeat-y;
+  background-size: 100% auto;
+  background-position: center var(--homepage-signal-offset, 0px);
+  mask-image: linear-gradient(to bottom, #000000 45%, transparent);
+  pointer-events: none;
+  z-index: -1;
+}
+.homepage-functions::after {
+  inset: auto 0 24px;
+  mask-image: linear-gradient(to top, #000000 45%, transparent);
+}
+.homepage-functions::before {
+  background-image: url("{{ '/assets/img/homepage-cyber-terms-gray.svg' | relative_url }}"), url("{{ '/assets/img/homepage-signal-lines-gray.svg' | relative_url }}");
+  background-position: center calc(var(--homepage-signal-offset, 0px) - 120px), center var(--homepage-signal-offset, 0px);
+  background-repeat: no-repeat, repeat-y;
+}
+.homepage-functions > .grid-container > .hero-heading {
+  color: var(--gsa-blue);
+  margin-top: 0;
+}
+.homepage-functions > .grid-container > hr {
+  border: 0;
+  border-top: 1px solid var(--gsa-blue);
+}

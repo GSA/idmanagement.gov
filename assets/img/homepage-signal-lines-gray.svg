@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="460" viewBox="0 0 550 230">
+  <g fill="none" stroke="#5b6770" stroke-width="0.65" opacity="0.126">
+    <path d="M-30 119C70 119 75 44 175 44S285 149 370 149S475 79 580 79"/>
+    <path d="M-30 122.5C70 122.5 75 47.5 175 47.5S285 152.5 370 152.5S475 82.5 580 82.5"/>
+    <path d="M-30 126C70 126 75 51 175 51S285 156 370 156S475 86 580 86"/>
+    <path d="M-30 129.5C70 129.5 75 54.5 175 54.5S285 159.5 370 159.5S475 89.5 580 89.5"/>
+    <path d="M-30 133C70 133 75 58 175 58S285 163 370 163S475 93 580 93"/>
+    <path d="M-30 136.5C70 136.5 75 61.5 175 61.5S285 166.5 370 166.5S475 96.5 580 96.5"/>
+    <path d="M-30 140C70 140 75 65 175 65S285 170 370 170S475 100 580 100"/>
+    <path d="M-30 143.5C70 143.5 75 68.5 175 68.5S285 173.5 370 173.5S475 103.5 580 103.5"/>
+    <path d="M-30 147C70 147 75 72 175 72S285 177 370 177S475 107 580 107"/>
+    <path d="M-30 150.5C70 150.5 75 75.5 175 75.5S285 180.5 370 180.5S475 110.5 580 110.5"/>
+    <path d="M-30 154C70 154 75 79 175 79S285 184 370 184S475 114 580 114"/>
+    <path d="M-30 157.5C70 157.5 75 82.5 175 82.5S285 187.5 370 187.5S475 117.5 580 117.5"/>
+    <path d="M-30 161C70 161 75 86 175 86S285 191 370 191S475 121 580 121"/>
+  </g>
+  <g fill="#5b6770" opacity="0.196">
+    <circle cx="175" cy="65" r="1.8"/>
+    <circle cx="370" cy="170" r="1.8"/>
+    <rect x="172.5" y="42.5" width="5" height="3" rx="0.8"/>
+    <rect x="367.5" y="189.5" width="5" height="3" rx="0.8"/>
+  </g>
+  <!-- Binary data and circuit branches supplement the original wave ribbon. -->
+  <g fill="#5b6770" opacity="0.126" font-family="monospace" font-size="5.5" letter-spacing="1.4">
+    <text x="22" y="30">01001 10110</text>
+    <text x="231" y="24">1010 0110</text>
+    <text x="427" y="48">11001 00101</text>
+    <text x="40" y="199">10010 01101</text>
+    <text x="208" y="200">0110 1001</text>
+    <text x="452" y="215">10101 00110</text>
+  </g>
+  <g fill="none" stroke="#5b6770" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.154">
+    <path d="M175 65V29h42l13-13h52M181 65V35h40l13-13h48"/>
+    <path d="M370 170v31h-45l-14 14h-49M376 170v37h-48l-14 14h-52"/>
+    <path d="M370 149h63l22-22h40V92M370 156h66l22-22h44V92"/>
+    <path d="M38 137v-51l18-18h36M44 137V89l15-15h33"/>
+    <path d="M175 86v33l-18 18h-38v28M181 86v36l-21 21h-35v22"/>
+    <path d="M433 127v-21l-17-17h-29M325 201v-17l-13-13h-25"/>
+    <rect x="481" y="69" width="34" height="23" rx="2"/>
+    <rect x="487" y="75" width="22" height="11" rx="1"/>
+    <path d="M487 65v4m7-4v4m7-4v4m7-4v4M487 92v4m7-4v4m7-4v4m7-4v4M477 75h4m-4 6h4m-4 6h4M515 75h4m-4 6h4m-4 6h4"/>
+  </g>
+  <g fill="none" stroke="#5b6770" stroke-width="0.8" opacity="0.224">
+    <circle cx="175" cy="65" r="4"/>
+    <circle cx="370" cy="170" r="4"/>
+    <circle cx="38" cy="137" r="2.8"/>
+    <circle cx="92" cy="68" r="2.4"/>
+    <circle cx="119" cy="165" r="2.6"/>
+    <circle cx="387" cy="89" r="2.6"/>
+    <circle cx="287" cy="171" r="2.4"/>
+    <circle cx="282" cy="16" r="2.6"/>
+    <circle cx="262" cy="215" r="2.6"/>
+  </g>
+  <g fill="#5b6770" opacity="0.238">
+    <circle cx="217" cy="29" r="1.2"/>
+    <circle cx="325" cy="201" r="1.2"/>
+    <circle cx="433" cy="127" r="1.2"/>
+    <rect x="491" y="78" width="3" height="5"/>
+    <rect x="497" y="78" width="3" height="5"/>
+    <rect x="503" y="78" width="3" height="5"/>
+  </g>
+</svg>

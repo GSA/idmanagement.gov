@@ -3,104 +3,119 @@ Use this section to highlight key elements of your site. Some sites will only ha
 eight.
 {% endcomment %}
 
-<!-- Start of Vendors and Partner Cards -->	
-<section class="ficam-page-container bg-test" style="padding-top:25px;background-color: #f0f0f0;">
-	<div class="grid-container">
-		<div class="partners-container grid-row">
-			<div class="desktop:grid-col-12">
-				<h2 class="hero-heading" style="text-align: center;color:#000000";margin-bottom:8px;margin-top: 10px;>Partner with us</h2>
-				<hr><br>			
-				<ul class="usa-card-group">							
-					<li class="usa-card tablet:grid-col-4">
-						<div class="usa-card__container shadow-3 gsa-card" role="link" tabindex="0" onclick="navigateTo('{{site.baseurl}}/vendors/', event)" onkeydown="navigateTo('{{site.baseurl}}/vendors/', event)" aria-label="Vendors">
-							<div class="usa-card__header" style="padding-bottom: 20px;">
-								<h3 class="gsa-card-heading">Vendors</h3>
-							</div>
-							<!-- Card image area -->
-							<div class="usa-card__body gsa-hr-top">
-								<p style="padding: 10px">
-									Sell your identity, credential, and access management ICAM products and services to the federal government.
-								</p>
-							</div>
-							<div class="usa-card__footer">
-								<!-- <button type="button" class="usa-button">Start process</button> -->
-							</div>
-						</div>
-					</li>
-					<li class="usa-card tablet:grid-col-4">
-						<div class="usa-card__container shadow-3 gsa-card" role="link" tabindex="0" onclick="navigateTo('{{site.baseurl}}/acquisition-professionals/', event)" onkeydown="navigateTo('{{site.baseurl}}/acquisition-professionals/', event)" aria-label="Acquisition professionals">
-							<div class="usa-card__header" style="padding-bottom: 20px;">
-								<h3 class="gsa-card-heading">Acquisition professionals</h3>
-								
-							</div>
-							<!-- Card image area -->
-							<div class="usa-card__body gsa-hr-top">
-								<p style="padding: 10px">
-									Adopt innovative identity, credential, and access management ICAM products and services to meet your agency's mission-needs.
-								</p>
-							</div>
-							<div class="usa-card__footer">
-								<!-- <button type="button" class="usa-button">Start research</button> -->
-							</div>
-						</div>
-					</li>
-					<li class="usa-card tablet:grid-col-4">
-						<div class="usa-card__container shadow-3 gsa-card" role="link" tabindex="0" onclick="navigateTo('{{site.baseurl}}/program-managers/', event)" onkeydown="navigateTo('{{site.baseurl}}/program-managers/', event)" aria-label="Program managers">
-							<div class="usa-card__header" style="padding-bottom: 20px;">
-								<h3 class="gsa-card-heading">Program managers</h3>
-							</div>
-							<!-- Card image area -->
-							<div class="usa-card__body gsa-hr-top">
-								<p style="padding: 10px">
-									Govern and operate ICAM systems and services.
-								</p>
-							</div>
-							<div class="usa-card__footer">
-								<!-- <button type="button" class="usa-button">Collaborate with Us</button> -->
-							</div>
-						</div>
-					</li>
-				</ul>
-			</div>
-		</div>
-	</div>
+<!-- Start of Vendors and Partner Cards -->
+<section class="ficam-page-container partner-section">
+  <div class="grid-container">
+    <h2 class="hero-heading partner-section__heading">Partner with us</h2>
+    <hr>
+    <ul class="usa-card-group partner-cards">
+      <li class="usa-card tablet:grid-col-4">
+        <a class="usa-card__container partner-card" href="{{ '/vendors/' | relative_url }}">
+          <div class="usa-card__header">
+            <img class="partner-card__icon" src="{{ '/assets/img/usa-icons/group_add.svg' | relative_url }}" alt="" aria-hidden="true" width="160" height="160">
+            <h3 class="usa-card__heading">Vendors</h3>
+          </div>
+          <div class="usa-card__body">
+            <p>Sell your identity, credential, and access management ICAM products and services to the federal government.</p>
+          </div>
+        </a>
+      </li>
+      <li class="usa-card tablet:grid-col-4">
+        <a class="usa-card__container partner-card" href="{{ '/acquisition-professionals/' | relative_url }}">
+          <div class="usa-card__header">
+            <img class="partner-card__icon" src="{{ '/assets/img/usa-icons/account_circle.svg' | relative_url }}" alt="" aria-hidden="true" width="160" height="160">
+            <h3 class="usa-card__heading">Acquisition professionals</h3>
+          </div>
+          <div class="usa-card__body">
+            <p>Adopt innovative identity, credential, and access management ICAM products and services to meet your agency’s mission needs.</p>
+          </div>
+        </a>
+      </li>
+      <li class="usa-card tablet:grid-col-4">
+        <a class="usa-card__container partner-card" href="{{ '/program-managers/' | relative_url }}">
+          <div class="usa-card__header">
+            <img class="partner-card__icon" src="{{ '/assets/img/material-icons/group.svg' | relative_url }}" alt="" aria-hidden="true" width="160" height="160">
+            <h3 class="usa-card__heading">Program managers</h3>
+          </div>
+          <div class="usa-card__body">
+            <p>Govern and operate ICAM systems and services.</p>
+          </div>
+        </a>
+      </li>
+    </ul>
+  </div>
 </section>
-<!-- End of Vendors and Partner Cards -->	
+<!-- End of Vendors and Partner Cards -->
 
-<!-- Start of Lower Half - Functions -->
-<section class="usa-graphic-list usa-section usa-section gsa-icon-panel" style="background-color:#214579;color:#f8f9fa;">
+<!-- Quick Links panel -->
+<section class="usa-graphic-list usa-section usa-section gsa-icon-panel homepage-lower" style="color:#f8f9fa;">
 <div class="grid-container">
-	<h2 class="hero-heading" style="text-align: center">Quick Links</h2>
+	<h2 class="hero-heading" style="text-align: center; color: #e5b548;">Quick Links</h2>
 	<hr><br>
 	<div class="grid-container">
 		<style>
 			.panel-button {
 				position: relative;
+				overflow: hidden;
 				box-sizing: border-box;
 				display: flex;
+				flex-direction: column;
+				gap: 4px;
 				border: 2px solid #dfe6ed;
 				border-radius: 10px;
-				background-color: #f7f9fb;
-				color: #005ea2;
-				padding: 32px;
-				min-height: 128px;
+				background-color: var(--gsa-blue);
+				color: #e5b548;
+				padding: 16px;
+				min-height: 144px;
 				width:100%;
 				align-items: center;      /* Keeps child vertically centered */
 				justify-content: center;
 				text-decoration: none;
 				text-align: center;
-				box-shadow: 0 5px 10px rgba(37, 37, 37, 0.689);
-				font-weight: 900;
+				box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18), 0 3px 8px rgba(0, 0, 0, 0.16);
+				font-weight: 800;
+				transform: translateY(0) scale(1);
+				transition: transform 200ms cubic-bezier(0.2, 0, 0, 1), box-shadow 200ms cubic-bezier(0.2, 0, 0, 1), background-color 200ms ease-out, color 200ms ease-out, border-color 200ms ease-out;
+			}
+			.panel-button__background-icon {
+				flex-shrink: 0;
+				width: 48px;
+				height: 48px;
+				fill: currentColor;
+				color: #ffffff;
+				transition: color 200ms ease-out;
+				opacity: 1;
+				pointer-events: none;
+			}
+			.panel-button__label {
+				position: relative;
+				z-index: 1;
+			}
+			.panel-button:hover .panel-button__background-icon,
+			.panel-button:focus-visible .panel-button__background-icon {
+				color: #162e51;
+			}
+			.quick-link-tooltip:hover,
+			.quick-link-tooltip:focus-within {
+				z-index: 1;
 			}
 			.panel-button:visited {
-				color: #005ea2;
+				color: #e5b548;
 			}
 			.panel-button:hover,
 			.panel-button:focus-visible {
-				background-color: #005ea2; /* Dark blue for hover and keyboard focus */
+				background-color: #e5b548; /* Medium gold for hover and keyboard focus */
 				border-color: #ffffff;
-				color: #ffffff;
+				color: #162e51;
+				font-weight: 900;
 				text-decoration: none;
+				transform: translateY(-2px) scale(1.025);
+				box-shadow: 0 4px 8px rgba(0, 0, 0, 0.20), 0 8px 16px rgba(0, 0, 0, 0.24);
+			}
+			.panel-button:active {
+				transform: translateY(0) scale(0.99);
+				box-shadow: 0 1px 3px rgba(0, 0, 0, 0.24);
+				transition-duration: 100ms;
 			}
 			.panel-button:focus-visible {
 				outline: 3px solid #ffffff;
@@ -119,28 +134,25 @@ eight.
 				height: 100%;
 			}
 			.panel-button__external img {
-				filter: brightness(0) saturate(100%);
+				filter: brightness(0) saturate(100%) invert(1);
+				transition: filter 200ms ease-out;
 			}
 			.panel-button:hover .panel-button__external img,
 			.panel-button:focus-visible .panel-button__external img {
-				filter: none;
+				filter: brightness(0) saturate(100%) invert(0);
+				transition-delay: 0s;
 			}
-			.panel-button__tooltip {
-				display: none;
-				position: absolute;
-				right: 0;
-				bottom: 28px;
-				padding: 4px 8px;
-				background-color: #1b1b1b;
-				color: #ffffff;
-				font-size: 14px;
-				font-weight: 400;
-				white-space: nowrap;
-				z-index: 1;
-			}
-			.panel-button__external:hover .panel-button__tooltip,
-			.panel-button:focus-visible .panel-button__tooltip {
-				display: block;
+			@media (prefers-reduced-motion: reduce) {
+				.panel-button,
+				.panel-button .panel-button__background-icon,
+				.panel-button .panel-button__external img {
+					transition: none;
+				}
+				.panel-button:hover,
+				.panel-button:focus-visible {
+					transform: none;
+					transition-delay: 0s;
+				}
 			}
 		</style>
 		<div class="grid-row grid-gap">
@@ -150,13 +162,17 @@ eight.
 			{% assign quick_link_url = link.url | relative_url %}
 			{% endunless %}
 			<div class="grid-col-12 tablet:grid-col-6 desktop:grid-col-4 margin-bottom-3">
-				<a class="{{ link.class | default: 'panel-button' | escape }}" href="{{ quick_link_url | escape }}"{% unless link.url_type == 'external' %} data-quick-link-internal{% endunless %} title="{{ link.text | escape }}" aria-label="{{ link.text | escape }}"{% if link.external_link %} aria-describedby="quick-link-external-{{ forloop.index }}{% if link.open_in_new_window %} quick-link-window-{{ forloop.index }}{% endif %}"{% elsif link.open_in_new_window %} aria-describedby="quick-link-window-{{ forloop.index }}"{% endif %}{% if link.open_in_new_window %} target="_blank" rel="noopener noreferrer"{% endif %}>
-					{{ link.text | escape }}
+				<a class="{{ link.class | default: 'panel-button' | escape }} usa-tooltip" data-position="bottom" data-classes="width-full quick-link-tooltip" href="{{ quick_link_url | escape }}"{% unless link.url_type == 'external' %} data-quick-link-internal{% endunless %} title="{{ link.text | escape }}{% if link.external_link %} — External website{% endif %}{% if link.open_in_new_window %} ↗{% endif %}" aria-label="{{ link.text | escape }}{% if link.open_in_new_window %}. Opens in a new window.{% endif %}"{% if link.external_link %} aria-describedby="quick-link-external-{{ forloop.index }}{% if link.open_in_new_window %} quick-link-window-{{ forloop.index }}{% endif %}"{% elsif link.open_in_new_window %} aria-describedby="quick-link-window-{{ forloop.index }}"{% endif %}{% if link.open_in_new_window %} target="_blank" rel="noopener noreferrer"{% endif %}>
+					{% if link.icon and link.icon != '' %}
+					<svg class="panel-button__background-icon" aria-hidden="true" focusable="false">
+						<use href="{{ '/assets/img/sprite.svg' | relative_url }}#{{ link.icon | escape }}"></use>
+					</svg>
+					{% endif %}
+					<span class="panel-button__label">{{ link.text | escape }}</span>
 					{% if link.open_in_new_window %}<span id="quick-link-window-{{ forloop.index }}" class="usa-sr-only">Opens in a new window.</span>{% endif %}
 					{% if link.external_link %}
 					<span class="panel-button__external">
 						<img id="quick-link-external-{{ forloop.index }}" src="{{ '/assets/img/usa-icons-bg/launch--white.svg' | relative_url }}" alt="{{ link.text | escape }}: {{ link.url | escape }}">
-						<span class="panel-button__tooltip" aria-hidden="true">External website</span>
 					</span>
 					{% endif %}
 				</a>
@@ -164,160 +180,142 @@ eight.
 			{% endfor %}
 		</div>
 		<script>
+			// Wait for the actual motion and color transitions, then pause three seconds.
+			document.querySelectorAll('.panel-button.usa-tooltip').forEach(function (link) {
+				var timer;
+				var generation = 0;
+				var pending = false;
+				var released = false;
+				var dismissed = false;
+				function resetTooltipDelay() {
+					window.clearTimeout(timer);
+					generation += 1;
+					pending = false;
+					released = false;
+					dismissed = false;
+				}
+				function isActive() {
+					return link.matches(':hover') || document.activeElement === link;
+				}
+				function delayTooltip(event) {
+					if (released) return;
+					event.stopPropagation();
+					if (pending || dismissed) return;
+					pending = true;
+					var currentGeneration = ++generation;
+					window.requestAnimationFrame(function () {
+						if (currentGeneration !== generation) return;
+						// Includes the size, color, shadow, and external-link icon transitions.
+						var transitions = link.getAnimations({ subtree: true });
+						Promise.all(transitions.map(function (animation) {
+							return animation.finished.catch(function () {});
+						})).then(function () {
+							if (currentGeneration !== generation || !isActive()) return;
+							timer = window.setTimeout(function () {
+								if (currentGeneration !== generation || !isActive()) return;
+								pending = false;
+								released = true;
+								link.dispatchEvent(new Event('mouseover', { bubbles: true }));
+							}, 3000);
+						});
+					});
+				}
+				link.addEventListener('mouseover', delayTooltip);
+				link.addEventListener('focusin', delayTooltip);
+				link.addEventListener('mouseleave', resetTooltipDelay);
+				link.addEventListener('focusout', resetTooltipDelay);
+				document.addEventListener('keydown', function (event) {
+					if (event.key === 'Escape') {
+						resetTooltipDelay();
+						dismissed = true;
+					}
+				});
+			});
 			// Use the serving origin, including the local port or preview hostname.
 			document.querySelectorAll('[data-quick-link-internal]').forEach(function (link) {
 				link.href = new URL(link.getAttribute('href'), window.location.origin).href;
 			});
 		</script>
 	</div>
-	<br><br>
-		<h2 class="hero-heading" style="text-align: center">Functions</h2>
+</div>
+</section>
+<!-- Functions panel -->
+<section class="usa-section homepage-functions">
+<div class="grid-container">
+		<h2 class="hero-heading" style="text-align: center;">Functions</h2>
 		<hr><br>
-	<!-- Required Links -->
-	<div class="desktop:grid-col-12">	<!-- FICAM PMO -->					
-		<ul class="usa-card-group">							
-			<li class="usa-card usa-card--flag desktop:grid-col-12 usa-card--media-left">
-				<div class="usa-card__container gsa-card-shadow gsa-card" role="link" tabindex="0" onclick="navigateTo('{{site.baseurl}}/ficam/', event)" onkeydown="navigateTo('{{site.baseurl}}/ficam/', event)" aria-label="FICAM program management office">
-					<div class="usa-card__header" style="padding-bottom: 20px;">
-						<h3 class="gsa-card-heading">FICAM program management office</h3>
-					</div>
-					<div class="usa-card__media">
-						<div class="usa-card__img">
-								<img
-								fetchpriority="high"
-								src="{{site.baseurl}}/assets/playbooks/headers/playbook_10.webp"
-								alt="FICAM program management office"
-								tabindex="-1" aria-label="FICAM program management office"
-								/>
-							</div>
-					</div>
-					<div class="usa-card__body gsa-hr-both">
-						<p style="padding: 10px">
-							The Federal, Identity, Credential, and Access Management program management office is a collaboration with the Federal CIO Council to mature agency ICAM practices and processes through governmentwide guidance like the FICAM architecture and playbooks on idmanagement.gov.
-						</p>
-					</div>
-					
-					<div class="usa-card__footer">
-						<!-- <button type="button" class="usa-button">Button text</button> -->
-						Latest Update: 2026-08 <br><span class="usa-tag bg-accent-warm">Webpage</span>
-					</div>
-				</div>
-			</li>
-		</ul>
-	</div>
-	<div class="desktop:grid-col-12">						
-		<ul class="usa-card-group">		
-			<li class="usa-card tablet:grid-col-4"> <!-- FPKI --->
-				<div class="usa-card__container gsa-card-shadow gsa-card" role="link" tabindex="0" onclick="navigateTo('{{site.baseurl}}/fpki/', event)" onkeydown="navigateTo('{{site.baseurl}}/fpki/', event)" aria-label="Federal public key infrastructure guide">
-					<div class="usa-card__header">
-						<h3 class="gsa-card-heading" style="padding-bottom: 20px;">Federal public key infrastructure governance</h3>
-					</div>
-					<div class="usa-card__media">
-						<div class="usa-card__img">
-							  <img
-							  fetchpriority="high"
-							  src="{{site.baseurl}}/assets/playbooks/headers/fpki_header.webp"
-							  alt="Federal public key infrastructure governance"
-							  tabindex="-1" aria-label="Federal public key infrastructure governance"
-							  />
-							</div>
-					</div>
-					<div class="usa-card__body gsa-hr-both">
-						<p style="padding: 10px">This page contains information to help Federal Public Key Infrastructure (FPKI) program managers and auditors. It includes the FPKI policies and profiles, annual FPKI annual review schedule, tools for compliance submissions, and information on compliance status of Federal PKI Certification Authorities.</p>
-					</div>
-					<div class="usa-card__footer">
-						<!-- <button type="button" class="usa-button">Button text</button> -->
-						Latest Update: 2023-06 <br><span class="usa-tag bg-accent-warm">Webpage</span>
-					</div>
-				</div>
-			</li>
-			<li class="usa-card tablet:grid-col-4"> <!-- FIPS201 EP -->
-				<div class="usa-card__container gsa-card-shadow">
-					<div class="usa-card__header" style="padding-bottom: 20px;">
-						<h3 class="gsa-card-heading">FIPS 201 evaluation program</h3>
-					</div>
-					<div class="usa-card__media">
-						<div class="usa-card__img">
-						  <img
-							fetchpriority="high"
-							src="{{site.baseurl}}/assets/playbooks/headers/fips201_header.webp"
-							alt="FIPS 201 evaluation program"
-							tabindex="-1" aria-label="FIPS 201 evaluation program header graphic"
-						  />
-						</div>
-					</div>
-					<div class="usa-card__body gsa-hr-both">
-					<p style="padding: 10px;">
-						The Federal information processing standard 201 evaluation program tests and certifies services and commercial products.</p>
-					<hr>
-					<style>
-						/* Edit these settings here to customize the three card buttons.
-						   Hover matches the panel buttons' USWDS primary-light color. */
-						.usa-button.card-button {
-							--card-button-background: #005ea2;
-							--card-button-hover-background: #73b3e7;
-							--card-button-active-background: #162e51;
-							--card-button-text: #ffffff;
-							box-sizing: border-box;
-							display: flex;
-							width: 100%;
-							margin: 0;
-							line-height: 1.5;
-							background-color: var(--card-button-background);
-							color: var(--card-button-text);
-						}
-						.usa-button.card-button:hover {
-							background-color: var(--card-button-hover-background);
-						}
-						.usa-button.card-button:active {
-							background-color: var(--card-button-active-background);
-						}
-						.card-buttons {
-							display: grid;
-							gap: 1rem;
-							padding: 10px;
-							padding-bottom: 3rem;
-							margin-bottom: 1.5em;
-						}
-					</style>
-					<div class="card-buttons">
-						<a class="usa-button card-button" href="{{site.baseurl}}/fips201ep/" title="FIPS 201 EP" aria-label="FIPS 201 EP">FIPS 201 EP</a>
-						<a class="usa-button card-button" href="{{site.baseurl}}/fips201/" title="Approved product list" aria-label="Approved product list">Approved product list</a>
-						<a class="usa-button card-button" href="{{site.baseurl}}/fips201/#removed-product-list" title="Removed product list" aria-label="Removed product list">Removed product list</a>
-					</div>
-					 <br/>
-					</div>
-					<div class="usa-card__footer">
-						<!-- <button type="button" class="usa-button">Button text</button> -->
-						Latest Update: 2023-06 <br><span class="usa-tag bg-accent-warm">Webpage</span>
-					</div>
-				</div>
-			</li>
-			<li class="usa-card tablet:grid-col-4"> <!-- GSA PKI SSP -->
-				<div class="usa-card__container gsa-card-shadow gsa-card" role="link" tabindex="0" onclick="navigateTo('{{site.baseurl}}/gsapkissp/', event)" onkeydown="navigateTo('{{site.baseurl}}/gsapkissp/', event)" aria-label="GSA PKI shared service provider program">
-					<div class="usa-card__header" style="padding-bottom: 20px;">
-						<h3 class="gsa-card-heading">GSA PKI shared service provider program</h3>
-					</div>
-					<div class="usa-card__media">
-					<div class="usa-card__img">
-						  <img
-						  	fetchpriority="high"
-							src="{{site.baseurl}}/assets/playbooks/headers/playbook_06.webp"
-							alt="GSA PKI shared service provider program"
-							tabindex="-1" aria-label="GSA PKI shared service provider program"
-						  />
-					</div>
-					</div>
-					<div class="usa-card__body gsa-hr-both">
-						<p style="padding: 10px">The General Services Administration GSA, Office of Government-wide Policy, manages the GSA Public Key Infrastructure Shared Services Provider program. The primary program focus is to help agencies meet the policy intent of Homeland Security Presidential Directive 12, as well as achieve digital signature interoperability.</p>
-					</div>
-					<div class="usa-card__footer">
-						Latest Update: 2023-06 <br><span class="usa-tag bg-accent-warm">Webpage</span>
-					</div>
-				</div>
-			</li>
-		</ul>
-	</div>
+	<!-- Functions: standard USWDS image-first cards -->
+	<ul class="usa-card-group function-cards">
+      <li class="usa-card tablet:grid-col-6">
+        <a class="usa-card__container function-card" href="{{ '/ficam/' | relative_url }}" aria-labelledby="function-card-heading-1">
+          <div class="usa-card__media">
+            <div class="usa-card__img">
+              <img src="{{site.baseurl}}/assets/playbooks/headers/functions-ficam.svg" alt="FICAM program management office" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <div class="usa-card__body">
+            <h3 class="usa-card__heading" id="function-card-heading-1">FICAM program management office</h3>
+            <p>The Federal, Identity, Credential, and Access Management program management office is a collaboration with the Federal CIO Council to mature agency ICAM practices and processes through governmentwide guidance like the FICAM architecture and playbooks on idmanagement.gov.</p>
+          </div>
+          <div class="usa-card__footer">
+            <span>Latest Update: 2026-08</span>
+            <span class="usa-tag bg-accent-warm">Webpage</span>
+          </div>
+        </a>
+      </li>
+      <li class="usa-card tablet:grid-col-6">
+        <a class="usa-card__container function-card" href="{{ '/fpki/' | relative_url }}" aria-labelledby="function-card-heading-2">
+          <div class="usa-card__media">
+            <div class="usa-card__img">
+              <img src="{{site.baseurl}}/assets/playbooks/headers/functions-fpki.svg" alt="Federal public key infrastructure governance" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <div class="usa-card__body">
+            <h3 class="usa-card__heading" id="function-card-heading-2">Federal public key infrastructure governance</h3>
+            <p>This page contains information to help Federal Public Key Infrastructure (FPKI) program managers and auditors. It includes the FPKI policies and profiles, annual FPKI annual review schedule, tools for compliance submissions, and information on compliance status of Federal PKI Certification Authorities.</p>
+          </div>
+          <div class="usa-card__footer">
+            <span>Latest Update: 2023-06</span>
+            <span class="usa-tag bg-accent-warm">Webpage</span>
+          </div>
+        </a>
+      </li>
+      <li class="usa-card tablet:grid-col-6">
+        <a class="usa-card__container function-card" href="{{ '/fips201ep/' | relative_url }}" aria-labelledby="function-card-heading-3">
+          <div class="usa-card__media">
+            <div class="usa-card__img">
+              <img src="{{site.baseurl}}/assets/playbooks/headers/functions-fips201.svg" alt="FIPS 201 evaluation program" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <div class="usa-card__body">
+            <h3 class="usa-card__heading" id="function-card-heading-3">FIPS 201 evaluation program</h3>
+            <p>The Federal information processing standard 201 evaluation program tests and certifies services and commercial products.</p>
+          </div>
+          <div class="usa-card__footer">
+            <span>Latest Update: 2023-06</span>
+            <span class="usa-tag bg-accent-warm">Webpage</span>
+          </div>
+        </a>
+      </li>
+      <li class="usa-card tablet:grid-col-6">
+        <a class="usa-card__container function-card" href="{{ '/gsapkissp/' | relative_url }}" aria-labelledby="function-card-heading-4">
+          <div class="usa-card__media">
+            <div class="usa-card__img">
+              <img src="{{site.baseurl}}/assets/playbooks/headers/functions-gsa-pki.svg" alt="GSA PKI shared service provider program" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <div class="usa-card__body">
+            <h3 class="usa-card__heading" id="function-card-heading-4">GSA PKI shared service provider program</h3>
+            <p>The General Services Administration GSA, Office of Government-wide Policy, manages the GSA Public Key Infrastructure Shared Services Provider program. The primary program focus is to help agencies meet the policy intent of Homeland Security Presidential Directive 12, as well as achieve digital signature interoperability.</p>
+          </div>
+          <div class="usa-card__footer">
+            <span>Latest Update: 2023-06</span>
+            <span class="usa-tag bg-accent-warm">Webpage</span>
+          </div>
+        </a>
+      </li>
+    </ul>
+	{% unless page.show_playbooks == false %}
 	<br>
 	<h2  class="hero-heading" style="text-align: center">Playbooks</h2>
 	<hr><br>
@@ -359,6 +357,28 @@ eight.
 	{% endfor %}
 </ul>
 </div>
+	{% endunless %}
 
 </div>
 </section>
+<script>
+  // Continue the Quick Links SVG tile into Functions, including after reflow.
+  (function () {
+    var quickLinks = document.querySelector('.homepage-lower');
+    var functions = document.querySelector('.homepage-functions');
+    if (!quickLinks || !functions) return;
+    function alignSignalLines() {
+      var tileHeight = quickLinks.clientWidth * 460 / 1100;
+      if (!tileHeight) return;
+      var offset = -(quickLinks.getBoundingClientRect().height % tileHeight);
+      functions.style.setProperty('--homepage-signal-offset', offset + 'px');
+    }
+    alignSignalLines();
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(alignSignalLines).observe(quickLinks);
+    } else {
+      window.addEventListener('resize', alignSignalLines);
+      window.addEventListener('load', alignSignalLines);
+    }
+  }());
+</script>
