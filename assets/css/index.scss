@@ -692,7 +692,7 @@
   align-items: center;
   justify-content: center;
   padding: 16px 8px;
-  background-color: var(--gsa-blue);
+  background-color: #1A507F;
   transition: background-color 450ms ease;
   color: #ffffff;
   border-radius: 6px 6px 0 0;
@@ -734,6 +734,7 @@
 .partner-card:hover .usa-card__heading,
 .partner-card:focus-visible .usa-card__heading {
   color: #e5b548;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
   font-weight: 900;
   text-decoration: none;
 }
@@ -888,7 +889,8 @@
 }
 .usa-hero .usa-button {
   background-color: #E5B548;
-  color: #003C71;
+  color: #365A82;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
   border-radius: 6px;
   font-size: 1.125rem;
   font-weight: 700;
@@ -900,11 +902,11 @@
 }
 .usa-hero .usa-button:hover {
   background-color: #D8A536;
-  color: #003C71;
+  color: #FFFFFF;
 }
 .usa-hero .usa-button:active {
   background-color: #C79529;
-  color: #003C71;
+  color: #FFFFFF;
 }
 .usa-hero .usa-button:focus-visible {
   outline: 3px solid #FFFFFF;
@@ -1005,9 +1007,9 @@
 }
 .usa-hero .rotator-controls .splide__pagination li button.is-active::after {
   width: calc(100% - 8px);
-  // Gold fills the white indicator as the autoplay timer advances.
+  // Lightened GSA Gray fills the white indicator as the autoplay timer advances.
   background: linear-gradient(to right,
-    #E5B548 0%, #E5B548 var(--slide-progress, 0%),
+    var(--gsa-gray-light) 0%, var(--gsa-gray-light) var(--slide-progress, 0%),
       #FFFFFF var(--slide-progress, 0%),
     #FFFFFF 100%);
   opacity: 1;
@@ -1098,3 +1100,61 @@
 // Playback icon feedback is specific to the action currently displayed.
 .usa-hero .rotation-button:hover .pause-container { color: #E5B548; }
 .usa-hero .rotation-button:hover .resume-container { color: #70E17B; }
+
+// Rounded search field with a flat join to the search icon button.
+#search_form .usa-input {
+  border-radius: 999px 0 0 999px;
+  padding-left: 1rem;
+}
+#search_form .usa-button {
+  border-radius: 0 999px 999px 0;
+}
+
+// Center utility links over the search field in the desktop header.
+.usa-header--extended .usa-nav__secondary-links a {
+  font-family: "Source Sans Pro Web", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
+  font-size: 0.93rem;
+  font-weight: 700;
+  color: #565c65;
+  text-decoration: none;
+}
+.usa-header--extended .usa-nav__secondary-links a:hover {
+  color: #005ea2;
+}
+@media (min-width: 64em) {
+  .usa-header--extended .usa-nav__secondary {
+    width: 20rem;
+    min-width: 0;
+    align-items: stretch;
+  }
+  .usa-header--extended .usa-nav__secondary #search_form,
+  .usa-header--extended .usa-nav__secondary #search_form > div {
+    width: 100%;
+    max-width: none;
+    float: none;
+  }
+  .usa-header--extended .usa-nav__secondary-links {
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    column-gap: 0.75rem;
+  }
+  .usa-header--extended .usa-nav__secondary-links .usa-nav__secondary-item {
+    padding-left: 0;
+  }
+  .usa-header--extended .usa-nav__secondary-links .usa-nav__secondary-item + .usa-nav__secondary-item {
+    border-left: 0;
+    padding-left: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .usa-header--extended .usa-nav__secondary-links .usa-nav__secondary-item + .usa-nav__secondary-item::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: var(--gsa-gray-light);
+    flex-shrink: 0;
+  }
+}
