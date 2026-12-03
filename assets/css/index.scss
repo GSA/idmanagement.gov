@@ -1101,6 +1101,35 @@
 .usa-hero .rotation-button:hover .pause-container { color: #E5B548; }
 .usa-hero .rotation-button:hover .resume-container { color: #70E17B; }
 
+// Mark the current primary section without changing its label color.
+.usa-header--extended .usa-nav__primary-item > .usa-current {
+  position: relative;
+}
+.usa-header--extended .usa-nav__primary-item > a.usa-current {
+  color: #565c65;
+}
+.usa-header--extended .usa-nav__primary-item > .usa-current::after {
+  background-color: #E5B548;
+}
+@media (min-width: 64em) {
+  .usa-header--extended .usa-nav__primary-item > .usa-current::after,
+  .usa-header--extended .usa-nav__primary-item > .usa-current:hover::after,
+  .usa-header--extended .usa-nav__primary-item > .usa-current[aria-expanded="true"]::after,
+  .usa-header--extended .usa-nav__primary-item > .usa-current[aria-expanded="true"]:hover::after {
+    content: "";
+    display: block;
+    position: absolute;
+    background-color: #E5B548;
+    border-radius: 0;
+    height: 4px;
+    top: auto;
+    bottom: 0;
+    left: 1rem;
+    right: 1rem;
+    width: auto;
+  }
+}
+
 // Rounded search field with a flat join to the search icon button.
 #search_form .usa-input {
   border-radius: 999px 0 0 999px;
