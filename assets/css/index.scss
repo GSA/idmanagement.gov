@@ -1239,6 +1239,132 @@
   }
 }
 
+// Compact breadcrumb row below the main navigation divider.
+.usa-header--extended {
+  position: relative;
+  border-bottom: 1px solid #dfe1e2;
+}
+.usa-header--extended::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  z-index: 1;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.22);
+  pointer-events: none;
+}
+@media (min-width: 64em) {
+  html {
+    scroll-padding-top: calc(var(--site-sticky-stack-height, 78px) + 12px);
+  }
+  .usa-header--extended {
+    position: sticky;
+    top: calc(-1 * var(--site-navbar-height, 0px));
+    z-index: 300;
+    background-color: #FFFFFF;
+  }
+  .usa-sticky-sidenav {
+    top: calc(var(--site-sticky-stack-height, 78px) + 12px) !important;
+  }
+  .site-breadcrumb-band {
+    position: sticky;
+    top: var(--site-main-menu-height, 46px);
+    z-index: 299;
+    background-color: #FFFFFF;
+  }
+}
+.site-breadcrumb-row {
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-top: 3px;
+}
+.usa-layout-docs__main {
+  padding-top: 5px;
+}
+@media (min-width: 64em) {
+  .grid-container.site-breadcrumb-row {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+.site-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--gsa-gray);
+  margin-left: 0;
+}
+.site-breadcrumb .site-breadcrumb-home {
+  color: #454F57;
+}
+.site-breadcrumb-home-icon {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  vertical-align: -3px;
+  background-color: #454F57;
+  mask: url("{{ '/assets/img/usa-icons/home.svg' | relative_url }}") center / contain no-repeat;
+  -webkit-mask: url("{{ '/assets/img/usa-icons/home.svg' | relative_url }}") center / contain no-repeat;
+}
+.site-breadcrumb .usa-breadcrumb__list {
+  min-width: 0;
+}
+.site-breadcrumb .usa-breadcrumb__link,
+.site-breadcrumb .usa-breadcrumb__link:visited,
+.site-breadcrumb .usa-breadcrumb__link:hover,
+.site-breadcrumb .usa-breadcrumb__link:active {
+  color: var(--gsa-gray);
+  text-decoration: none;
+}
+.site-breadcrumb .usa-breadcrumb__link:hover,
+.site-breadcrumb .usa-breadcrumb__link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.site-breadcrumb-band + .usa-section {
+  padding-top: 0.25rem;
+}
+.site-breadcrumb-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--gsa-gray);
+  opacity: 0;
+  cursor: pointer;
+}
+.site-breadcrumb-copy[hidden] { display: none; }
+.site-breadcrumb-copy span {
+  width: 18px;
+  height: 18px;
+  background-color: currentColor;
+  mask: url("{{ '/assets/img/usa-icons/content_copy.svg' | relative_url }}") center / contain no-repeat;
+  -webkit-mask: url("{{ '/assets/img/usa-icons/content_copy.svg' | relative_url }}") center / contain no-repeat;
+}
+.site-breadcrumb-row:hover .site-breadcrumb-copy,
+.site-breadcrumb:focus-within .site-breadcrumb-copy {
+  opacity: 1;
+}
+@media (hover: none) {
+  .site-breadcrumb-copy {
+    opacity: 1;
+    flex-basis: 44px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
 // Rounded search field with a flat join to the search icon button.
 #search_form .usa-input {
   border-radius: 999px 0 0 999px;
