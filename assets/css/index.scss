@@ -645,6 +645,42 @@
   }
 }
 
+.playbook-cards {
+  margin-top: 1.5rem;
+}
+.playbook-cards .function-card {
+  background-color: var(--gsa-blue);
+  border-color: var(--gsa-blue);
+}
+.playbook-cards .usa-card__body,
+.playbook-cards .usa-card__footer {
+  background-color: var(--gsa-blue);
+  color: #FFFFFF;
+}
+.playbook-cards .usa-card__body {
+  border-top: 2px solid #E5B548;
+}
+.playbook-cards .usa-card__heading {
+  color: #E5B548;
+  border-bottom-color: rgba(255, 255, 255, 0.25);
+}
+.playbook-cards .usa-card__footer {
+  border-top-color: rgba(255, 255, 255, 0.25);
+}
+.playbook-cards .usa-card__footer .usa-tag {
+  border-radius: 999px;
+  padding: 0.25rem 0.625rem;
+}
+.playbook-cards .usa-card__img {
+  // Reduce the Functions image height (7 / 16) by 10%.
+  aspect-ratio: 16 / 6.3;
+}
+.playbook-cards .usa-card__img img {
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(1.05) contrast(0.95);
+}
+
 // Compact, equal-height USWDS partner cards on the homepage.
 .partner-section {
   padding: 24px 0 8px;
