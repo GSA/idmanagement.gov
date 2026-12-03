@@ -1191,6 +1191,12 @@
   }
 }
 @media (max-width: 63.99em) {
+  .usa-header--extended .usa-nav__primary > .usa-nav__primary-item > a {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    line-height: 1.1;
+    font-size: 1.06rem;
+  }
   .usa-header--extended .usa-nav__submenu {
     border-radius: 0 0 12px 12px;
     margin: 0 0 0.5rem;
