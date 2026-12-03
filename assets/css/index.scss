@@ -1255,7 +1255,7 @@
 }
 .usa-header--extended .usa-nav__submenu {
   background-color: #162E51;
-  border-top: 2px solid #E5B548;
+  border-top: 0;
   border-radius: 0 12px 12px 12px;
   padding: 8px 0;
 }
@@ -1300,10 +1300,20 @@
     max-height: calc(100dvh - 14rem);
     overflow-y: auto;
   }
-  // The submenu's full-width gold top edge replaces the open tab underline.
+  // A ghosted separator follows only the open dropdown button's bottom edge.
   .usa-header--extended .usa-nav__primary-item > button.usa-nav__link[aria-expanded="true"]::after,
   .usa-header--extended .usa-nav__primary-item > button.usa-nav__link[aria-expanded="true"]:hover::after {
-    display: none;
+    content: "";
+    display: block;
+    position: absolute;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: 0.5px;
+    border-radius: 0;
+    background-color: rgba(255, 255, 255, 0.12);
   }
 }
 @media (max-width: 63.99em) {
