@@ -23,6 +23,9 @@
   initialState:
   delay: 10000
   heroHeading: FICAM Drives Federal Quantum Readiness
+  heroTopic: POST-QUANTUM CRYPTOGRAPHY
+  heroHeadingLead: FICAM Drives Federal
+  heroHeadingHighlight: Quantum Readiness
   heroText: Implementing quantum-resistant cryptographic standards that protect digital identities against future quantum computing capabilities.  
   actionButtonText: Learn more about Post Quantum Cryptography
   actionLocation: pqc/
@@ -32,6 +35,9 @@
   initialState:
   delay: 10000
   heroHeading: Zero Trust
+  heroTopic: ZERO TRUST
+  heroHeadingLead: Zero
+  heroHeadingHighlight: Trust
   heroText: concept assumes there is no implicit trust granted to assets or user accounts based solely on their physical or network location or based on asset ownership.
   actionButtonText: Learn more about Zero Trust
   actionLocation: zero-trust/

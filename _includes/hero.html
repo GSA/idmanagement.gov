@@ -8,38 +8,20 @@ This will be displayed on the homepage. Ideally, you want to highlight key goals
 <!-- start of Hero Section -->
 <section class="usa-hero grid-row" aria-label="IDManagement.gov Hero background graphic">
   <!-- start of hero carousel -->
-  <div class="grid-container gsa-responsive-hero" style="margin-top:0px;padding-bottom: 15px;padding-top: 15px;">
+  <div class="grid-container gsa-responsive-hero" style="margin-top:0px;padding-bottom: 4px;padding-top: 15px;">
      <!-- Do not edit the HTML below, this code belows to the GSA Carousel and controls the prev and next buttons -->
    <!-- <div class="gsaCarousel"> -->
 
-     <section class="carousel flex-column" aria-label="hero banner carousel">
-      <p class="sr-only">This is a carousel with auto-rotating slides. Activate any of the buttons to disable rotation. Use Next and Previous buttons to navigate, or jump to a slide using the slide dots.</p>
-      <!-- Pause/resume button -->
-      <button class="rotation-button is-control">
-        <span class="pause-container is-visible">
-          <span class="icon fas fa-pause" aria-hidden="true"></span>
-          <span class="sr-only">Pause slide rotation</span>
-        </span>
-
-        <span class="resume-container">
-          <span class="icon fas fa-play" aria-hidden="true"></span>
-          <span class="sr-only">Resume slide rotation</span>
-        </span>
-      </button>
-
-      <!-- Previous button -->
-      <button class="previous-button is-control">
-        <span class="fas fa-angle-left" aria-hidden="true"></span>
-        <span class="sr-only">Previous slide</span>
-      </button>
-
+     <section class="carousel flex-column" aria-label="Featured topics" aria-roledescription="carousel">
+      <p class="sr-only">This is a carousel with auto-rotating slides. Activate any of the buttons to disable rotation. Use Next and Previous buttons to navigate, or choose a slide using the slide indicators.</p>
       <!-- Splide is initialized on this element so we can use our custom controls above -->
-      <div class="splide flex-auto">
+      <div class="splide flex-auto" aria-label="Featured topics">
         <div class="splide__track" style="height:auto;">
-          <div class="splide__list" style="height:auto;">
+          <div id="hero-slides" class="splide__list" style="height:auto;">
             {% for slide in site.data.gsacarousel %}
-            <div class="splide__slide splide_fix" style="width:auto;padding-right:50px;" role="group" aria-label="Slide about {{slide.heroHeading}}">
-                  <h2 class="hero-heading" style="width:auto;height:auto;margin-top:0px;margin-bottom:0px" >{{ slide.heroHeading }}</h2>
+            <div class="splide__slide splide_fix" style="width:auto;padding-right:50px;" role="group" data-slide-title="{{ slide.heroHeading | escape }}" aria-label="Slide about {{ slide.heroHeading | escape }}">
+                  {% if slide.heroTopic %}<p class="hero-topic">{{ slide.heroTopic | escape }}</p>{% endif %}
+                  <h2 class="hero-heading" style="width:auto;height:auto;margin-top:0px;margin-bottom:0px">{% if slide.heroHeadingHighlight %}{{ slide.heroHeadingLead | escape }} <span class="hero-heading-highlight">{{ slide.heroHeadingHighlight | escape }}</span>{% else %}{{ slide.heroHeading | escape }}{% endif %}</h2>
                   <p class="hero-text gsa-text-width" style="width:auto;" >{{ slide.heroText }}</p>
                   <a class="usa-button" style="width: auto;"  href="{{ slide.actionLocation }}" target="{{ slide.actionTarget }}" rel="noopener noreferrer" title="{{ slide.actionButtonText }} {{slide.heroHeading}}" aria-label="{{ slide.actionButtonText }} {{slide.heroHeading}}">{{ slide.actionButtonText }} </a>            
             </div>
@@ -48,27 +30,37 @@ This will be displayed on the homepage. Ideally, you want to highlight key goals
           </div>
         </div>
       </div>
+      <div class="rotator-controls" role="group" aria-label="Slide controls">
+        <div class="rotator-transport">
+        <button class="previous-button is-control" type="button" aria-label="Previous slide" aria-controls="hero-slides"><svg class="usa-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M0 0h24v24H0z" fill="none"/><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>
+      <!-- Pause/resume button -->
+      <button class="rotation-button is-control" type="button" aria-label="Pause slide rotation" aria-controls="hero-slides">
+        <span class="pause-container is-visible" aria-hidden="true">
+          <svg class="usa-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+          <span class="sr-only">Pause slide rotation</span>
+        </span>
 
-      <!-- Next button -->
-      <button class="next-button is-control">
-        <span class="fas fa-angle-right" aria-hidden="true"></span>
-        <span class="sr-only">Next slide</span>
+        <span class="resume-container" aria-hidden="true">
+          <svg class="usa-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+          <span class="sr-only">Resume slide rotation</span>
+        </span>
       </button>
 
-     </div> <!-- inner carousel -->
-     </div>
-     </section>
- <div>
+
+        <button class="next-button is-control" type="button" aria-label="Next slide" aria-controls="hero-slides"><svg class="usa-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M0 0h24v24H0z" fill="none"/><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button>
+        </div>
+        <div class="rotator-indicators"></div>
+      </div>
+    </section>
+  </div>
 </section>
  <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@latest/dist/js/splide.min.js"></script>
  <script>
   var splide;
-  var previousButton, nextButton;
+  var rotationEnabled = true;
   var rotationButton, pauseContainer, resumeContainer;
 
   document.addEventListener('DOMContentLoaded', function() {
-    previousButton = document.querySelector('.carousel .previous-button');
-    nextButton = document.querySelector('.carousel .next-button');
 
     rotationButton = document.querySelector('.carousel .rotation-button');
     pauseContainer = document.querySelector('.carousel .rotation-button .pause-container');
@@ -77,15 +69,54 @@ This will be displayed on the homepage. Ideally, you want to highlight key goals
     splide = new Splide('.splide', {
       autoplay: true,
       interval: 10000,
-      pauseOnHover: true,
+      pauseOnHover: false,
+      pauseOnFocus: true,
+      resetProgress: false,
 
       arrows: false,
       perPage: 1,
+      autoHeight: true, // Keep controls close to the currently visible slide.
       type: 'loop',
       pagination: true,
       keyboard: false,  // Splide listens to key events at the document level and moves ALL carousels when arrow keys are used. Since keyboard and screen reader users use these keys to operate the tabs, this creates a very unusual experience.
       slideFocus: true  // removes tabindex="0" from each slide wrapper, since we only want our links inside each slide to receive focus.
     }).mount();
+
+    // Splide rebuilds pagination when autoplay options change; retain its layout.
+    function placeIndicators(list) {
+      document.querySelector('.rotator-indicators').appendChild(list);
+      list.setAttribute('aria-label', 'Choose a featured topic');
+      var slides = splide.Components.Slides.get(true);
+      list.querySelectorAll('button').forEach(function(button, index) {
+        var title = slides[index] && slides[index].slide.dataset.slideTitle;
+        button.setAttribute('aria-label', 'Show slide ' + (index + 1) + ' of ' + slides.length + (title ? ': ' + title : ''));
+      });
+    }
+    placeIndicators(document.querySelector('.splide__pagination'));
+    splide.on('pagination:mounted', function(data) {
+      placeIndicators(data.list);
+    });
+    document.querySelector('.previous-button').addEventListener('click', function() {
+      disableAutoplay();
+      splide.go('<');
+    });
+    document.querySelector('.next-button').addEventListener('click', function() {
+      disableAutoplay();
+      splide.go('>');
+    });
+
+    // Use Splide's timer so indicator progress follows autoplay, pause, and resume.
+    splide.on('autoplay:playing', function(rate) {
+      var activeIndicator = document.querySelector('.rotator-indicators button.is-active');
+      if (activeIndicator) {
+        activeIndicator.style.setProperty('--slide-progress', (rate * 100) + '%');
+      }
+    });
+    splide.on('move', function() {
+      document.querySelectorAll('.rotator-indicators button').forEach(function(button) {
+        button.style.setProperty('--slide-progress', '0%');
+      });
+    });
 
     // To prevent animation issues, let's make every slide visible before a transition happens. Splide will then automatically remove the `.is-visible` class from non-visible slides once the transition is finished.
     splide.on('move', function() {
@@ -94,18 +125,6 @@ This will be displayed on the homepage. Ideally, you want to highlight key goals
       slides.forEach(function(slide) {
         slide.classList.add('is-visible');
       });
-    });
-
-    // Go to the previous slide and stop autoplay when the Previous button is activated
-    previousButton.addEventListener('click', function(e) {
-      disableAutoplay();
-      splide.go('<');
-    });
-
-    // Go to the next slide and stop autoplay when the Next button is activated
-    nextButton.addEventListener('click', function(e) {
-      disableAutoplay();
-      splide.go('>');
     });
 
     // Toggle autoplay when the pause/resume button is activated
@@ -119,7 +138,7 @@ This will be displayed on the homepage. Ideally, you want to highlight key goals
     Disable or enable built-in Splide Slider autoplay
   */
   function toggleAutoplay() {
-    var autoplayEnabled = splide.options.autoplay;
+    var autoplayEnabled = rotationEnabled;
 
     if(autoplayEnabled) {
       disableAutoplay();
@@ -131,7 +150,8 @@ This will be displayed on the homepage. Ideally, you want to highlight key goals
   function disableAutoplay() {
     // Disable autoplay using the Splide API
     splide.Components.Autoplay.pause();
-    splide.options = { autoplay: false };
+    rotationEnabled = false;
+    rotationButton.setAttribute("aria-label", "Resume slide rotation");
 
     // Switch the rotation button icon to "resume"
     pauseContainer.classList.remove('is-visible');
@@ -139,9 +159,10 @@ This will be displayed on the homepage. Ideally, you want to highlight key goals
   }
 
   function enableAutoplay() {
-    // Disable autoplay using the Splide API
+    // Resume the existing timer without rebuilding carousel components.
+    rotationEnabled = true;
+    rotationButton.setAttribute("aria-label", "Pause slide rotation");
     splide.Components.Autoplay.play();
-    splide.options = { autoplay: true };
 
     // Switch the rotation button icon to "pause"
     pauseContainer.classList.add('is-visible');

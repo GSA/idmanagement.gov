@@ -171,11 +171,28 @@
 }
 
 
+// .usa-hero {
+//   //background-image: asset_url("new-header-graphic.png");
+//   background-image: url("{{site.baseurl}}/assets/images/new-background-30-fade.webp");
+//   background-position: 50%;
+//   background-size: cover;
+//   // height: 380px;
+//   height: auto;
+//   margin: 0px;
+// }
+// DESKTOP HERO: viewport widths of 1650px and above.
+// Shared background rules also apply to tablet and mobile overrides below.
+// Cover the full hero at every width; the badge uses an independent centered layer.
 .usa-hero {
-  //background-image: asset_url("new-header-graphic.png");
-  background-image: url("{{site.baseurl}}/assets/images/new-background-30-fade.webp");
-  background-position: 50%;
-  background-size: cover;
+  // Use the full artwork canvas without padded edges.
+  // Cover fills the hero while preserving image proportions.
+  background-color: #003C71;
+  background-image: url("{{site.baseurl}}/assets/images/hero/idm-hero-badge.svg"), url("{{site.baseurl}}/assets/images/hero/idm-hero-background-desktop.svg");
+  // Separate badge layer stays vertically centered as the full-width background crops.
+  background-position: right 7% center, center center;
+  background-repeat: no-repeat;
+  // Add 16px to the badge height and width; its square aspect ratio stays intact.
+  background-size: auto calc(84% + 16px), cover;
   // height: 380px;
   height: auto;
   margin: 0px;
@@ -456,11 +473,13 @@
     font-size: 2rem;
   }
 
+  // MOBILE HERO: viewport widths of 755px and below.
+  // Use the full mobile artwork canvas with cover sizing; no padded edges.
+  // Hide the decorative badge on narrow screens; keep the waves full width.
   .usa-hero {
-  //background-image: asset_url("new-header-graphic.png");
-  background-image: url("{{site.baseurl}}/assets/images/new-background-30-fade-mobile.webp");
-  background-position: 50%;
-  background-size: cover;
+  background-image: url("{{site.baseurl}}/assets/images/hero/idm-hero-background-mobile.svg");
+    background-size: cover;
+    background-position: right center;
   // height: 380px;
   height: auto;
   margin: 0px;
@@ -798,3 +817,284 @@
   border: 0;
   border-top: 1px solid var(--gsa-blue);
 }
+
+
+// TABLET HERO: viewport widths from 756px through 1649px (including landscape).
+// Use the full tablet artwork canvas with cover sizing; no padded edges.
+// Reserve a right-hand badge column while the background still covers the hero.
+@media (min-width: 756px) and (max-width: 1649px) {
+  .usa-hero {
+    background-image: url("{{site.baseurl}}/assets/images/hero/idm-hero-badge.svg"), url("{{site.baseurl}}/assets/images/hero/idm-hero-background-tablet.svg");
+    // Keep the badge at least 260px near mobile, then grow toward desktop.
+    --tablet-badge-size: clamp(260px, 20vw, 328px);
+    min-height: calc(var(--tablet-badge-size) + 24px);
+    background-size: var(--tablet-badge-size) var(--tablet-badge-size), cover;
+    background-position: right 12px center, right center;
+  }
+  .usa-hero > .gsa-responsive-hero {
+    // Match the growing badge column, including a 20px clearance.
+    padding-right: calc(clamp(260px, 20vw, 328px) + 20px);
+  }
+}
+
+// TABLET ROTATOR: let any heading, description, or button label wrap
+// within the text column, leaving the badge column unobstructed.
+@media (min-width: 756px) and (max-width: 1649px) {
+  .usa-hero .hero-heading,
+  .usa-hero .hero-text,
+  .usa-hero .usa-button {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+
+
+
+// Rotator presentation: white and gold headings, soft gray copy, and gold CTA.
+.usa-hero .hero-topic {
+  font-family: "Source Sans Pro Web", Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: #E5B548;
+  margin: 6px 0 20px;
+}
+.usa-hero .hero-topic::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  border-radius: 2px;
+  background: #E5B548;
+  margin-top: 12px;
+}
+.usa-hero .hero-heading {
+  font-family: "Merriweather Web", Georgia, serif;
+  font-size: clamp(2rem, 3vw, 3.125rem);
+  line-height: 1.32;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+.usa-hero .hero-heading-highlight {
+  display: block;
+  color: #E5B548;
+}
+.usa-hero .hero-text {
+  font-family: "Source Sans Pro Web", Arial, sans-serif;
+  font-size: clamp(1.125rem, 1.4vw, 1.3125rem);
+  line-height: 1.43;
+  color: #DFE6ED;
+  margin: 24px 0;
+}
+.usa-hero .usa-button {
+  background-color: #E5B548;
+  color: #003C71;
+  border-radius: 6px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.4;
+  padding: 16px 26px;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.usa-hero .usa-button:hover {
+  background-color: #D8A536;
+  color: #003C71;
+}
+.usa-hero .usa-button:active {
+  background-color: #C79529;
+  color: #003C71;
+}
+.usa-hero .usa-button:focus-visible {
+  outline: 3px solid #FFFFFF;
+  outline-offset: 4px;
+}
+
+
+// Rotator controls: fixed transport group and a separate expanding indicator area.
+.usa-hero .carousel { padding-bottom: 0; }
+.usa-hero .splide__slide {
+  padding-bottom: 8px;
+  margin-bottom: 0;
+}
+.usa-hero .rotator-controls {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  margin: 0 50px 0 70px;
+}
+
+.usa-hero .rotator-transport {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+}
+.usa-hero .rotator-controls .is-control {
+  position: static;
+  display: inline-flex;
+  flex: 0 0 48px;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #DFE6ED;
+  font-size: 24px;
+}
+.usa-hero .rotator-controls .is-control:hover { color: #FFFFFF; }
+.usa-hero .rotation-button .pause-container { color: #FFFFFF; }
+.usa-hero .rotation-button .resume-container { color: #FFFFFF; }
+.usa-hero .rotator-controls .usa-icon { fill: currentColor; width: 28px; height: 28px; }
+.usa-hero .rotator-indicators {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  width: 100%;
+  overflow-x: auto;
+  padding: 4px;
+}
+.usa-hero .rotator-controls .splide__pagination {
+  position: static;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  gap: 8px;
+}
+.usa-hero .rotator-controls .splide__pagination li {
+  flex: 1 1 0;
+  min-width: 48px;
+  margin: 0;
+}
+.usa-hero .rotator-controls .splide__pagination li button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 48px;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  opacity: 1;
+  transform: none;
+}
+.usa-hero .rotator-controls .splide__pagination li button::after {
+  content: "";
+  width: calc(100% - 8px);
+  height: 3px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  opacity: 1;
+  transition: width 150ms ease, background-color 150ms ease;
+}
+.usa-hero .rotator-controls .splide__pagination li button.is-active::after {
+  width: calc(100% - 8px);
+  // Gold fills the white indicator as the autoplay timer advances.
+  background: linear-gradient(to right,
+    #E5B548 0%, #E5B548 var(--slide-progress, 0%),
+      #FFFFFF var(--slide-progress, 0%),
+    #FFFFFF 100%);
+  opacity: 1;
+}
+.usa-hero .rotator-controls .splide__pagination li button:hover {
+  background: transparent;
+}
+.usa-hero .rotator-controls .is-control:focus-visible,
+.usa-hero .rotator-controls .splide__pagination li button:focus-visible {
+  outline: 3px solid #FFFFFF;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+@media (max-width: 755px) {
+  .usa-hero .rotator-controls { margin: 0; gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .usa-hero .rotator-controls .splide__pagination li button::after { transition: none; }
+}
+
+
+// Slightly strengthen the filled USWDS chevrons without filling their transparent bounds.
+.usa-hero .previous-button .usa-icon path:not([fill="none"]),
+.usa-hero .next-button .usa-icon path:not([fill="none"]) {
+  stroke: currentColor;
+  stroke-width: 0.65px;
+  stroke-linejoin: round;
+}
+
+
+// Keep the controls at the bottom without changing slide typography or text width.
+.usa-hero > .gsa-responsive-hero {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+.usa-hero .carousel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.usa-hero .rotator-controls {
+  margin-top: auto;
+}
+
+
+// Center icons and indicator lines on the same axis within their 48px targets.
+.usa-hero .rotator-controls .is-control,
+.usa-hero .rotator-controls .splide__pagination li button {
+  align-items: center;
+  padding-bottom: 0;
+}
+.usa-hero .rotation-button .pause-container,
+.usa-hero .rotation-button .resume-container {
+  line-height: 0;
+}
+.usa-hero .rotator-controls .usa-icon {
+  display: block;
+}
+
+
+// Inset the control pill visually while retaining full-size transparent click targets.
+.usa-hero .rotator-transport::before {
+  content: "";
+  position: absolute;
+  inset: 8px 4px;
+  z-index: -1;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+}
+
+
+// Center both playback states; compensate for the USWDS play triangle's offset path.
+.usa-hero .rotation-button .pause-container.is-visible,
+.usa-hero .rotation-button .resume-container.is-visible {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+}
+.usa-hero .rotation-button .resume-container .usa-icon {
+  transform: translateX(-1.75px);
+}
+
+
+// Playback icon feedback is specific to the action currently displayed.
+.usa-hero .rotation-button:hover .pause-container { color: #E5B548; }
+.usa-hero .rotation-button:hover .resume-container { color: #70E17B; }
