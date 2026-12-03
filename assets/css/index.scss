@@ -1130,6 +1130,73 @@
   }
 }
 
+// Connected dropdown surfaces; retain USWDS disclosure and focus behavior.
+.usa-header--extended .usa-nav__primary-item > button[aria-expanded="true"],
+.usa-header--extended .usa-nav__primary-item > button[aria-expanded="true"]:hover {
+  background-color: #162E51;
+  color: #FFFFFF;
+  border-radius: 10px 10px 0 0;
+}
+.usa-header--extended .usa-nav__submenu {
+  background-color: #162E51;
+  border-top: 2px solid #E5B548;
+  border-radius: 0 12px 12px 12px;
+  padding: 8px 0;
+}
+.usa-header--extended .usa-nav__submenu-item {
+  border-top: 0;
+}
+.usa-header--extended .usa-nav__submenu-item + .usa-nav__submenu-item::before {
+  content: "";
+  display: block;
+  height: 0.5px;
+  margin: 0 1rem;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+.usa-header--extended .usa-nav__submenu .usa-nav__submenu-item a {
+  color: #FFFFFF;
+  padding: 0.875rem 1rem;
+  min-height: 44px;
+  line-height: 1.35;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.usa-header--extended .usa-nav__submenu .usa-nav__submenu-item a:hover {
+  color: #E5B548;
+  text-decoration: none;
+  background-color: transparent;
+}
+.usa-header--extended .usa-nav__submenu .usa-nav__submenu-item a:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: -4px;
+}
+.usa-header--extended .usa-nav__submenu .usa-nav__submenu-item a.is-touch-selected {
+  background-color: #E5B548;
+  color: #162E51;
+  font-weight: 900;
+}
+.usa-header--extended .usa-nav__submenu a[aria-current="page"] {
+  font-weight: 700;
+}
+@media (min-width: 64em) {
+  .usa-header--extended .usa-nav__submenu {
+    max-height: calc(100vh - 14rem);
+    max-height: calc(100dvh - 14rem);
+    overflow-y: auto;
+  }
+  // The submenu's full-width gold top edge replaces the open tab underline.
+  .usa-header--extended .usa-nav__primary-item > button.usa-nav__link[aria-expanded="true"]::after,
+  .usa-header--extended .usa-nav__primary-item > button.usa-nav__link[aria-expanded="true"]:hover::after {
+    display: none;
+  }
+}
+@media (max-width: 63.99em) {
+  .usa-header--extended .usa-nav__submenu {
+    border-radius: 0 0 12px 12px;
+    margin: 0 0 0.5rem;
+  }
+}
+
 // Rounded search field with a flat join to the search icon button.
 #search_form .usa-input {
   border-radius: 999px 0 0 999px;
