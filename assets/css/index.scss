@@ -1404,6 +1404,29 @@
   }
 }
 
+// Keep the mobile logo inside the branding row with room for the Menu button.
+@media (max-width: 63.99em) {
+  .usa-header--extended .usa-logo {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .usa-header--extended .usa-logo__text a {
+    display: flex;
+    align-items: center;
+  }
+  .usa-header--extended .gsa-logo {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 40px;
+    object-fit: contain;
+  }
+  .usa-header--extended .usa-menu-btn {
+    flex-shrink: 0;
+  }
+}
+
 // Compact breadcrumb row below the main navigation divider.
 .usa-header--extended {
   position: relative;
