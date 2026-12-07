@@ -1423,22 +1423,10 @@
     max-height: calc(100vh - var(--site-sticky-stack-height, 78px) - 24px);
     max-height: calc(100dvh - var(--site-sticky-stack-height, 78px) - 24px);
     overflow-y: auto;
-    scrollbar-width: thin;
+    scrollbar-width: none;
   }
   .usa-sticky-sidenav::-webkit-scrollbar {
-    width: 6px;
-  }
-  @supports selector(::-webkit-scrollbar) {
-    .usa-sticky-sidenav {
-      scrollbar-width: auto;
-    }
-  }
-  .usa-sticky-sidenav::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  .usa-sticky-sidenav::-webkit-scrollbar-thumb {
-    background-color: var(--gsa-gray-light);
-    border-radius: 999px;
+    display: none;
   }
   .site-breadcrumb-band {
     position: sticky;
