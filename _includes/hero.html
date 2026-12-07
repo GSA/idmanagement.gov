@@ -3,8 +3,7 @@ This will be displayed on the homepage. Ideally, you want to highlight key goals
 {% endcomment %}
 
 <!-- CSS Support for Hero -->
-<link fetchpriority="high" rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@latest/dist/css/splide.min.css">
-<link fetchpriority="high" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide-core.min.css">
 <!-- start of Hero Section -->
 <section class="usa-hero grid-row" aria-label="IDManagement.gov Hero background graphic">
   <!-- start of hero carousel -->
@@ -13,7 +12,7 @@ This will be displayed on the homepage. Ideally, you want to highlight key goals
    <!-- <div class="gsaCarousel"> -->
 
      <section class="carousel flex-column" aria-label="Featured topics" aria-roledescription="carousel">
-      <p class="sr-only">This is a carousel with auto-rotating slides. Activate any of the buttons to disable rotation. Use Next and Previous buttons to navigate, or choose a slide using the slide indicators.</p>
+      <p class="usa-sr-only">This is a carousel with auto-rotating slides. Activate any of the buttons to disable rotation. Use Next and Previous buttons to navigate, or choose a slide using the slide indicators.</p>
       <!-- Splide is initialized on this element so we can use our custom controls above -->
       <div class="splide flex-auto" aria-label="Featured topics">
         <div class="splide__track" style="height:auto;">
@@ -37,12 +36,12 @@ This will be displayed on the homepage. Ideally, you want to highlight key goals
       <button class="rotation-button is-control" type="button" aria-label="Pause slide rotation" aria-controls="hero-slides">
         <span class="pause-container is-visible" aria-hidden="true">
           <svg class="usa-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-          <span class="sr-only">Pause slide rotation</span>
+          <span class="usa-sr-only">Pause slide rotation</span>
         </span>
 
         <span class="resume-container" aria-hidden="true">
           <svg class="usa-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
-          <span class="sr-only">Resume slide rotation</span>
+          <span class="usa-sr-only">Resume slide rotation</span>
         </span>
       </button>
 
@@ -54,7 +53,7 @@ This will be displayed on the homepage. Ideally, you want to highlight key goals
     </section>
   </div>
 </section>
- <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@latest/dist/js/splide.min.js"></script>
+ <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
  <script>
   var splide;
   var rotationEnabled = true;

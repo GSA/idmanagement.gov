@@ -42,7 +42,8 @@ site, this is the place to do it.
   <title>{{pagetitle | default: site.title}}</title>
   <meta property="og:title" content="Modernize Federal Identities">
   <meta property="og:url" content="https://www.idmanagement.gov">
-  <!-- <meta name="description" content="{{site.description}}"> -->
+  {% assign meta_description = page.description | default: site.description %}
+  <meta name="description" content="{{ meta_description | strip_html | normalize_whitespace | escape }}">
   <meta property="og:image" content="https://www.idmanagement.gov/assets/logo/logo-gsa.png">
   <meta property="og:description" content="{{site.description}}">
 
