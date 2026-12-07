@@ -1441,6 +1441,8 @@
   height: 8px;
   z-index: 1;
   box-shadow: 0 4px 7px rgba(0, 0, 0, 0.22);
+  // Keep the bar shadow below its edge, clear of menu labels and highlights.
+  clip-path: inset(100% -1rem -1rem);
   pointer-events: none;
 }
 @media (min-width: 64em) {
