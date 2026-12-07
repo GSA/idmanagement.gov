@@ -11,9 +11,13 @@ module AssetHelper
         # The FileUtils.copy method copies individual uswds files to the site's existing /assets/css/ folder.
         # This prevents overwriting the /assets/css/ folder that contains other files needed by the site 
         # to run and display properly. Do not change the function below to use the FileUtils.cp_r function(unless you know what you are doing). 
-        FileUtils.copy('node_modules/@uswds/uswds/dist/css/uswds.css', 'assets/css/', verbose: true)
-        FileUtils.copy('node_modules/@uswds/uswds/dist/css/uswds.min.css', 'assets/css/', verbose: true)
-        FileUtils.copy('node_modules/@uswds/uswds/dist/css/uswds.min.css.map', 'assets/css/', verbose: true)
+        # The tailored stylesheet is compiled by Jekyll from uswds-custom.scss.
+        # Copy the full distribution only when the rollback stylesheet is selected.
+        if site.config.fetch('uswds_stylesheet', 'uswds.min.css') == 'uswds.min.css'
+            FileUtils.copy('node_modules/@uswds/uswds/dist/css/uswds.css', 'assets/css/', verbose: true)
+            FileUtils.copy('node_modules/@uswds/uswds/dist/css/uswds.min.css', 'assets/css/', verbose: true)
+            FileUtils.copy('node_modules/@uswds/uswds/dist/css/uswds.min.css.map', 'assets/css/', verbose: true)
+        end
         @processed = true
     end
 end

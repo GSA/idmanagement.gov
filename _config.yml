@@ -289,18 +289,21 @@ exclude:
   - Gemfile.lock
   - docker-compose.yml
 
-assets:
-  autoprefixer:
-    browsers:
-      - "> 2%"
-      - "last 2 versions"
-      - "IE 11"
-      - "not dead"
+# Set to uswds.min.css to restore the full USWDS stylesheet.
+uswds_stylesheet: uswds-custom.css
+
+autoprefixer:
+  overrideBrowserslist:
+    - "> 2%"
+    - "last 2 versions"
+    - "IE 11"
+    - "not dead"
 
 sass:
   source_dir: _sass
   load_paths:
     - node_modules/@uswds/uswds/dist/
+    - node_modules/@uswds/uswds/packages/
   sourcemap: development
   quiet_deps: true
   style: compressed

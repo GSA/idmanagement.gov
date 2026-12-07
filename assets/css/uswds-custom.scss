@@ -1,0 +1,46 @@
+---
+---
+
+// Keep all utilities and components referenced by pages or reusable templates.
+// Add a package here when introducing a new USWDS component.
+// Rollback: set uswds_stylesheet to uswds.min.css in _config.yml and restart.
+@use "uswds-core" with ($theme-show-notifications: false);
+
+@forward "uswds-global";
+@forward "uswds-helpers";
+@forward "uswds-typography";
+@forward "usa-accordion/src/styles";
+@forward "usa-alert/src/styles";
+@forward "usa-banner/src/styles";
+@forward "usa-breadcrumb/src/styles";
+@forward "usa-button-group/src/styles";
+@forward "usa-button/src/styles";
+@forward "usa-card/src/styles";
+@forward "usa-footer/src/styles";
+@forward "usa-form/src/styles";
+@forward "usa-graphic-list/src/styles";
+@forward "usa-header/src/styles";
+@forward "usa-hero/src/styles";
+@forward "usa-icon-list/src/styles";
+@forward "usa-icon/src/styles";
+@forward "usa-identifier/src/styles";
+@forward "usa-layout-docs/src/styles";
+@forward "usa-layout-grid/src/styles";
+@forward "usa-media-block/src/styles";
+@forward "usa-nav/src/styles";
+@forward "usa-process-list/src/styles";
+@forward "usa-search/src/styles";
+@forward "usa-section/src/styles";
+@forward "usa-sidenav/src/styles";
+@forward "usa-skipnav/src/styles";
+@forward "usa-table/src/styles";
+@forward "usa-tag/src/styles";
+@forward "usa-tooltip/src/styles";
+@forward "usa-input";
+@forward "usa-label";
+@forward "uswds-utilities/src/styles";
+
+// Preserve the shipped distribution's banner inset with the current Sass compiler.
+.usa-banner__content {
+  padding-right: 1rem;
+}
