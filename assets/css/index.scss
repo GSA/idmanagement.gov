@@ -752,6 +752,11 @@
 .playbook-cards .function-card {
   background-color: var(--gsa-blue);
   border-color: var(--gsa-blue);
+  box-shadow: 0 5px 5px -3px rgba(0, 0, 0, 0.65);
+}
+.playbook-cards .function-card:hover,
+.playbook-cards .function-card:focus-visible {
+  box-shadow: 0 10px 10px -5px rgba(0, 0, 0, 0.70);
 }
 .playbook-cards .usa-card__body,
 .playbook-cards .usa-card__footer {
