@@ -73,7 +73,7 @@ These announcements and hot topics concern Federal Public Key Infrastructure cha
 ## FPKI Graph
 
 <!-- Crawler update marker.
-**Last Update**: November 30, 2026
+**Last Update**: December 07, 2026
 -->
 
 {% include graph.html %}
