@@ -384,11 +384,17 @@
   box-shadow: none;
   z-index: 1;
 }
-.usa-sidenav .site-sidenav-process > .usa-process-list__item.is-selected-section::before {
-  background-color: var(--gsa-blue);
+.usa-sidenav .site-sidenav-process > .usa-process-list__item:hover::before {
+  background-color: var(--gsa-gray);
 }
-.usa-sidenav .site-sidenav-process > .is-selected-section > a {
-  color: var(--gsa-blue);
+.usa-sidenav .site-sidenav-process > .usa-process-list__item:hover > a {
+  color: var(--gsa-gray);
+}
+.usa-sidenav .site-sidenav-process > .usa-process-list__item.is-selected-section::before {
+  background-color: #E5B548;
+}
+.usa-sidenav .site-sidenav-process > .usa-process-list__item.is-selected-section > a {
+  color: #005ea2;
   font-weight: 700;
 }
 .usa-sidenav .site-sidenav-process > .usa-process-list__item:not(:last-child)::after {
