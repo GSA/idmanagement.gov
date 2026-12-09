@@ -368,6 +368,7 @@
   padding: 0;
   margin: 0;
   font-size: 15.5px;
+  font-weight: 300;
 }
 .usa-sidenav .site-sidenav-process > .usa-process-list__item::before {
   content: "";
@@ -389,16 +390,14 @@
 }
 .usa-sidenav .site-sidenav-process > .usa-process-list__item:hover > a {
   color: var(--gsa-gray);
-  font-weight: 400;
-  -webkit-text-stroke: 0.15px currentColor;
+  font-weight: normal;
 }
 .usa-sidenav .site-sidenav-process > .usa-process-list__item.is-selected-section::before {
   background-color: #E5B548;
 }
 .usa-sidenav .site-sidenav-process > .usa-process-list__item.is-selected-section > a {
   color: #005ea2;
-  font-weight: 400;
-  -webkit-text-stroke: 0.15px currentColor;
+  font-weight: normal;
 }
 .usa-sidenav .site-sidenav-process > .usa-process-list__item:not(:last-child)::after {
   content: "";
