@@ -1,0 +1,241 @@
+# Runs the GSA FPKI crawler, checks the result, and opens a PR that updates the same four paths
+# as the manual process. A person reviews the PR and merges it.
+name: FPKI crawler update
+
+on:
+  # Mondays at 14:30 UTC (9:30 a.m. Eastern in winter, 10:30 a.m. in summer).
+  schedule:
+    - cron: '30 14 * * 1'
+  # Run workflow on the Actions tab does the same as the weekly run.
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: fpki-crawler
+  cancel-in-progress: false
+
+env:
+  CRAWLER_REPOSITORY: GSA/FPKIcrawler
+  CRAWLER_COMMIT: a8b0eee3b8cb2709c4f67b083b144ba27f9683f6
+  JAR_SHA256: 1c26d064e89c1b520213979b74145a75b2db040051d3e3a2397f2128986a2b36
+  ROOT_SHA256: 5f9aecc24616b2191372600dd80f6dd320c8ca5a0ceb7f09c985ebf0696934fc
+  # A run that needs a rerun waits RETRY_WAIT_SECONDS and crawls once more before failing.
+  ATTEMPTS: '2'
+  RETRY_WAIT_SECONDS: '900'
+
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    permissions:
+      contents: read
+    outputs:
+      result: ${{ steps.crawl.outputs.result }}
+      week: ${{ steps.week.outputs.week }}
+      run_date: ${{ steps.week.outputs.run_date }}
+      staging: ${{ steps.week.outputs.staging }}
+    steps:
+      - name: Check out the website
+        uses: actions/checkout@v7
+        with:
+          ref: staging
+          path: site
+          persist-credentials: false
+
+      - name: Name this week's branch
+        id: week
+        run: |
+          echo "week=$(TZ=America/New_York date +%G-W%V)" >> "$GITHUB_OUTPUT"
+          echo "run_date=$(TZ=America/New_York date +%F)" >> "$GITHUB_OUTPUT"
+          echo "staging=$(git -C site rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Check out the crawler at the pinned commit
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ env.CRAWLER_REPOSITORY }}
+          ref: ${{ env.CRAWLER_COMMIT }}
+          path: crawler
+          persist-credentials: false
+
+      - name: Verify the root certificate and Java helper
+        run: |
+          echo "$JAR_SHA256  crawler/py-crawler/py_crawler/data/pathbuilder-1.2.jar" | sha256sum -c -
+          echo "$ROOT_SHA256  crawler/py-crawler/py_crawler/data/fcpcag2.crt" | sha256sum -c -
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install locked Python dependencies
+        run: pip install --require-hashes --no-deps -r site/.github/fpki-crawler/requirements.txt
+
+      - name: Crawl and check the result
+        id: crawl
+        env:
+          # Java waits 15 seconds for each unreachable OCSP server, but the crawler stops the
+          # Java helper after 10. Accepted certificates are decided by CRLs, so wait 1 second.
+          JAVA_TOOL_OPTIONS: -Dcom.sun.security.ocsp.timeout=1
+          # The crawler dates the graph with the local day. Use the same time zone as the
+          # notifications page date so a late evening run doesn't publish two different days.
+          TZ: America/New_York
+        run: |
+          # The crawler is pinned, so changes there (such as to the exclusion list) only reach
+          # this workflow when CRAWLER_COMMIT is updated. Say so in the PR when it falls behind.
+          extra=()
+          latest="$(git ls-remote "https://github.com/$CRAWLER_REPOSITORY" HEAD | cut -f1 || true)"
+          if [ -n "$latest" ] && [ "$latest" != "$CRAWLER_COMMIT" ]; then
+            extra=(--warning "$CRAWLER_REPOSITORY has changed since the pinned commit ${CRAWLER_COMMIT:0:7} (now ${latest:0:7}). Review its changes and update CRAWLER_COMMIT in the workflow.")
+          fi
+          result=fail
+          for attempt in $(seq 1 "$ATTEMPTS"); do
+            out="$RUNNER_TEMP/attempt-$attempt"
+            mkdir -p "$out"
+            echo "::group::Attempt $attempt"
+            started=$(date +%s)
+            if (cd crawler/py-crawler && set -o pipefail && PYTHONPATH="$PWD" OUTPUT_DIR="$out" \
+                timeout 30m python "$GITHUB_WORKSPACE/site/.github/fpki-crawler/crawl.py" 2>&1 | tee "$out/console.log"); then
+              echo "::notice title=Crawl finished::Attempt $attempt took $(( $(date +%s) - started )) seconds."
+              set +e
+              python site/.github/fpki-crawler/check_run.py "$out" site/_implement/tools \
+                --inventory "$out/accepted-certificates.json" \
+                --exclusions crawler/py-crawler/exclude_thumbprints.txt "${extra[@]}" \
+                --note "Crawler ${CRAWLER_REPOSITORY}@${CRAWLER_COMMIT:0:7}. [Workflow run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})"
+              code=$?
+              set -e
+            else
+              echo "::error title=Crawler exited with an error::$(tail -n 8 "$out/console.log" 2>/dev/null | tr '\n' ' ' | cut -c1-900)"
+              code=crashed
+            fi
+            echo "::endgroup::"
+            # Only a crash or broken output stops the run. A result that still needs a rerun
+            # after the last attempt opens the PR anyway, with the concerns listed at the top.
+            case "$code" in
+              0)  result=publish; break ;;
+              1)  result=fail; break ;;
+              10) result=publish ;;
+              *)  result=fail ;;
+            esac
+            if [ "$attempt" -lt "$ATTEMPTS" ]; then sleep "$RETRY_WAIT_SECONDS"; fi
+          done
+          echo "result=$result" >> "$GITHUB_OUTPUT"
+          mkdir -p "$RUNNER_TEMP/final"
+          cp -R "$out/." "$RUNNER_TEMP/final/"
+          { echo "Result: **$result** after $attempt attempt(s)."; echo
+            [ -f "$out/pr-body.md" ] && cat "$out/pr-body.md"; } >> "$GITHUB_STEP_SUMMARY"
+          [ "$result" != fail ]
+
+      - name: Package outputs and logs
+        if: always()
+        # Log and report file names contain colons, which artifact uploads reject.
+        run: tar -czf "$RUNNER_TEMP/crawler-run.tar.gz" -C "$RUNNER_TEMP" $(cd "$RUNNER_TEMP" && ls -d attempt-* final 2>/dev/null)
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: crawler-run
+          path: ${{ runner.temp }}/crawler-run.tar.gz
+          retention-days: 90
+
+  publish:
+    needs: generate
+    if: needs.generate.outputs.result == 'publish'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      # Build on the staging commit the crawl was checked against, so the PR summary matches
+      # the PR's changes even if staging moved during the run.
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.generate.outputs.staging }}
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: crawler-run
+          path: ${{ runner.temp }}
+
+      - name: Apply the update to exactly four paths
+        run: |
+          tar -xzf "$RUNNER_TEMP/crawler-run.tar.gz" -C "$RUNNER_TEMP"
+          python3 -m pip install --quiet --require-hashes --no-deps -r .github/fpki-crawler/requirements.txt
+          python3 .github/fpki-crawler/prepare_update.py "$RUNNER_TEMP/final" . --date "${{ needs.generate.outputs.run_date }}"
+          changed="$(git status --porcelain | sed 's/^...//' | sort)"
+          allowed="$(printf '%s\n' _implement/fpki_notifications.md \
+            _implement/tools/CACertificatesValidatingToFederalCommonPolicyG2.p7b \
+            _implement/tools/crawler-lastrun.json _implement/tools/fpki-certs.gexf | sort)"
+          echo "$changed"
+          [ -n "$changed" ] && [ -z "$(comm -23 <(echo "$changed") <(echo "$allowed"))" ]
+
+      - name: Commit, push the branch and open or update the PR
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          WEEK: ${{ needs.generate.outputs.week }}
+          RUN_DATE: ${{ needs.generate.outputs.run_date }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          branch="fpki-crawler/$WEEK"
+          title="$(date -d "$RUN_DATE" '+%b %-d, %Y') automatic FPKI crawler update"
+          body="$RUNNER_TEMP/final/pr-body.md"
+
+          expected="$(git ls-remote --refs origin "refs/heads/$branch" | cut -f1)"
+          pr="$(gh pr list --head "$branch" --state open \
+            --json number,url,headRefOid,baseRefName,isCrossRepository \
+            --jq 'map(select(.isCrossRepository | not)) | .[0] | select(.) |
+                  "\(.number) \(.url) \(.headRefOid) \(.baseRefName)"')"
+          if [ -n "$pr" ]; then
+            read -r number url pr_head pr_base <<< "$pr"
+            if [ "$pr_base" != staging ] || [ "$pr_head" != "$expected" ]; then
+              echo "::error title=PR changed::Someone changed the open PR or its branch. No update was made."
+              exit 1
+            fi
+          fi
+
+          # GitHub signs the commit. The helper moves the branch only if its head still matches.
+          changed="$(git status --porcelain | sed 's/^...//')"
+          paths=()
+          while IFS= read -r path; do paths+=("$path"); done <<< "$changed"
+          sha="$(python3 .github/fpki-crawler/commit_update.py "$branch" "$expected" \
+            "$(git rev-parse HEAD)" "automatic crawler update ($RUN_DATE)" "${paths[@]}")"
+          commit="${sha:0:8}"
+          echo "Branch \`$branch\` holds commit \`$commit\`." >> "$GITHUB_STEP_SUMMARY"
+
+          if [ -n "$pr" ]; then
+            gh pr edit "$number" --title "$title" --body-file "$body"
+            echo "::notice title=PR updated::$url now shows commit $commit."
+            echo "[PR #$number]($url) updated with the new commit and summary." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          # If GitHub refuses to open the PR, the run summary links to GitHub's new PR page with
+          # the title and description filled in. A long summary is left out, since very long
+          # URLs can fail.
+          link="$(python3 - "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$branch" "$title" "$body" "$RUN_URL" <<'EOF'
+          import sys, urllib.parse
+          repo, branch, title, body_file, run_url = sys.argv[1:]
+          def url(body):
+              query = urllib.parse.urlencode({'quick_pull': 1, 'title': title, 'body': body})
+              return f'{repo}/compare/staging...{branch}?{query}'
+          full = url(open(body_file).read())
+          print(full if len(full) <= 6000 else url(f'The full summary is in the workflow run: {run_url}'))
+          EOF
+          )"
+
+          if url="$(gh pr create --base staging --head "$branch" --title "$title" --body-file "$body")"; then
+            echo "::notice title=PR opened::$url"
+            echo "[PR opened]($url)." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo "::error title=Could not open the PR::The branch is pushed. Open the PR with the link in the run summary. If the error says Actions may not create pull requests, the repository setting is off."
+          echo "Could not open the PR. [Open it here]($link): the title and description are filled in." >> "$GITHUB_STEP_SUMMARY"
+          exit 1
