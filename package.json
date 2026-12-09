@@ -20,6 +20,11 @@
   },
   "devDependencies": {
     "pa11y-ci": "^5.0.0",
-    "rimraf": "^3.0.2"
+    "rimraf": "^6.1.4"
+  },
+  "overrides": {
+    "pa11y-ci": {
+      "globby": "^11.1.0"
+    }
   }
 }
