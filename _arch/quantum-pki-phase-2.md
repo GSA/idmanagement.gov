@@ -1,7 +1,7 @@
 ---
 layout: page
 collection: arch
-title: "Quantum PKI: Phase 2 of OGP’s Post Quantum Cryptography Experiment"  
+title: "PQC Phase 2 Quantum PKI"  
 permalink: /quantum-pki/
 pubdate: November 2026
 division: Federal Identity and Cybersecurity Division
@@ -70,8 +70,8 @@ The experiment used commercial software and hardware similar to what federal age
 
 Figure 1 shows the Phase 2 architecture, including the certificate authority layer, hardware security module, enrollment interfaces, and validation services.
 
-![Figure 1. Phase 2 Architecture.]({{site.baseurl}}/assets/arch/quantum-pki/figure1_phase2_architecture.png)
-**Figure 1.** Phase 2 Architecture.
+![Figure 1: Architecture diagram showing the process for requesting certificates and checking certificate status.]({{site.baseurl}}/assets/arch/quantum-pki/figure1_phase2_architecture.png)
+**Figure 1:** Architecture diagram showing the process for requesting certificates and checking certificate status.
 
 ## Remaining Gaps and Future Work
 
