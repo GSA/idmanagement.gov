@@ -9,8 +9,6 @@ sticky_sidenav: true
 subnav:
   - text: Phase 1
     href: '#phase-1'
-  - text: Resources
-    href: '#resources'
 
 ---
 
