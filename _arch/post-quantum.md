@@ -7,6 +7,8 @@ sidenav: arch
 sticky_sidenav: true
 
 subnav:
+  - text: Phase 1
+    href: '#phase-1'
   - text: Resources
     href: '#resources'
 
@@ -30,7 +32,7 @@ To date, our initial experiments have identified viable pathways for integrating
 
 GSA’s PQC experimentation aligns with federal priorities to prepare for the advent of quantum computing, which poses significant risks to the security of classical public key cryptographic systems used in both physical and logical access controls.
 
-**Phase 1**
+## **Phase 1**
 
 <div class="usa-alert usa-alert--success">
   <div class="usa-alert__body">
@@ -43,7 +45,7 @@ GSA’s PQC experimentation aligns with federal priorities to prepare for the ad
 
 Phase 1 piloted next-generation PIV technology to improve secure digital identity, with a focus on secure, quantum-resilient issuance and management of PIV credentials. It involved testing the use of 3K, 4K, ED25519, X25519, Dilithium 4, 5, and 6 algorithms for PIV credential issuance, authentication, digital signing, and full certificate lifecycle management.
 
-**Phase 2**
+## **Phase 2**
 
 <div class="usa-alert usa-alert--warning">
   <div class="usa-alert__body">
