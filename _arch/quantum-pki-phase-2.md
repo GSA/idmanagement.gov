@@ -12,9 +12,21 @@ sticky_sidenav: true
 subnav:
   - text: Summary
     href: '#summary'
-  - text: Summary
-    href: '#summary'
+  - text: How Phase 2 Builds on Phase 1
+    href: '#how-phase-2-builds-on-phase-1'
+  - text: Phase 2 Results and Agency Takeaways
+    href: '#phase-2-results-and-agency-takeaways'
+  - text: Technical Setup
+    href: '#technical-setup'
+  - text: Architecture
+    href: '#architecture'
+  - text: Remaining Gaps and Future Work
+    href: '#remaining-gaps-and-future-work'
+  - text: Contact Us
+    href: '#contact-us'
 ---
+
+## Summary
 
 Federal agencies face an urgent and mandated timeline to transition away from quantum-vulnerable public-key cryptographic algorithms to quantum-attack-resistant algorithms. The National Institute of Standards and Technology (NIST) issued the first post-quantum cryptographic standards in August 2024, including FIPS 203, FIPS 204, and FIPS 205. National Security Memorandum 10 and Office of Management and Budget Memorandum M-23-02, Migrating to Post Quantum Cryptography, made PQC migration a federal requirement. More recently, Executive Order 14412 and OMB Memorandum M-26-15, Execution of the Migration to Post-Quantum Cryptography, further accelerated migration timelines. 
 
@@ -59,8 +71,7 @@ The experiment used commercial software and hardware similar to what federal age
 Figure 1 shows the Phase 2 architecture, including the certificate authority layer, hardware security module, enrollment interfaces, and validation services.
 
 ![Figure 1. Phase 2 Architecture.]({{site.baseurl}}/assets/arch/quantum-pki/figure1_phase2_architecture.png)
-
-Figure 1. Phase 2 Architecture.
+**Figure 1.** Phase 2 Architecture.
 
 ## Remaining Gaps and Future Work
 
