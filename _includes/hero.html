@@ -2,6 +2,10 @@
 This will be displayed on the homepage. Ideally, you want to highlight key goals of the website
 {% endcomment %}
 
+{% assign hero_slide_count = site.data.gsacarousel | size %}
+{% assign hero_rotates = false %}
+{% if hero_slide_count > 1 %}{% assign hero_rotates = true %}{% endif %}
+
 <!-- CSS Support for Hero -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide-core.min.css">
 <!-- start of Hero Section -->
@@ -11,14 +15,16 @@ This will be displayed on the homepage. Ideally, you want to highlight key goals
      <!-- Do not edit the HTML below, this code belows to the GSA Carousel and controls the prev and next buttons -->
    <!-- <div class="gsaCarousel"> -->
 
-     <section class="carousel flex-column" aria-label="Featured topics" aria-roledescription="carousel">
+     <section class="carousel flex-column" aria-label="Featured topics"{% if hero_rotates %} aria-roledescription="carousel"{% endif %}>
+      {% if hero_rotates %}
       <p class="usa-sr-only">This is a carousel with auto-rotating slides. Activate any of the buttons to disable rotation. Use Next and Previous buttons to navigate, or choose a slide using the slide indicators.</p>
+      {% endif %}
       <!-- Splide is initialized on this element so we can use our custom controls above -->
-      <div class="splide flex-auto" aria-label="Featured topics">
+      <div class="splide flex-auto{% unless hero_rotates %} hero-static{% endunless %}" aria-label="Featured topics">
         <div class="splide__track" style="height:auto;">
           <div id="hero-slides" class="splide__list" style="height:auto;">
             {% for slide in site.data.gsacarousel %}
-            <div class="splide__slide splide_fix" style="width:auto;padding-right:50px;" role="group" data-slide-title="{{ slide.heroHeading | escape }}" aria-label="Slide about {{ slide.heroHeading | escape }}">
+            <div class="splide__slide splide_fix" style="width:auto;padding-right:50px;" role="group"{% if hero_rotates %} data-splide-interval="{{ slide.delay | default: 5000 }}"{% endif %} data-slide-title="{{ slide.heroHeading | escape }}" aria-label="Slide about {{ slide.heroHeading | escape }}">
                   {% if slide.heroTopic %}<p class="hero-topic">{{ slide.heroTopic | escape }}</p>{% endif %}
                   <h2 class="hero-heading" style="width:auto;height:auto;margin-top:0px;margin-bottom:0px">{% if slide.heroHeadingHighlight %}{{ slide.heroHeadingLead | escape }} <span class="hero-heading-highlight">{{ slide.heroHeadingHighlight | escape }}</span>{% else %}{{ slide.heroHeading | escape }}{% endif %}</h2>
                   <p class="hero-text gsa-text-width" style="width:auto;" >{{ slide.heroText }}</p>
@@ -29,6 +35,7 @@ This will be displayed on the homepage. Ideally, you want to highlight key goals
           </div>
         </div>
       </div>
+      {% if hero_rotates %}
       <div class="rotator-controls" role="group" aria-label="Slide controls">
         <div class="rotator-transport">
         <button class="previous-button is-control" type="button" aria-label="Previous slide" aria-controls="hero-slides"><svg class="usa-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M0 0h24v24H0z" fill="none"/><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>
@@ -50,9 +57,11 @@ This will be displayed on the homepage. Ideally, you want to highlight key goals
         </div>
         <div class="rotator-indicators"></div>
       </div>
+      {% endif %}
     </section>
   </div>
 </section>
+{% if hero_rotates %}
  <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
  <script>
   var splide;
@@ -67,7 +76,7 @@ This will be displayed on the homepage. Ideally, you want to highlight key goals
 
     splide = new Splide('.splide', {
       autoplay: true,
-      interval: 10000,
+      interval: 5000, // Fallback; each slide uses its YAML delay via data-splide-interval.
       pauseOnHover: false,
       pauseOnFocus: true,
       resetProgress: false,
@@ -168,8 +177,17 @@ This will be displayed on the homepage. Ideally, you want to highlight key goals
     resumeContainer.classList.remove('is-visible');
   }
 </script>
+{% endif %}
 
 <style>
+  /* A single topic is static content and does not initialize Splide. */
+  .splide.hero-static,
+  .hero-static .splide__slide {
+    visibility: visible;
+  }
+  .splide.hero-static {
+    padding-bottom: 20px;
+  }
   /**
     Setup for code demo only
   */
