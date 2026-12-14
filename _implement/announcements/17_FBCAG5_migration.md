@@ -94,10 +94,21 @@ Planned FBCA affiliate cross-certificate reissuances (intent and issuance action
 - XTec NFI SSP Root CA 1
 
 The following is the FBCA G4 affiliate revocation schedule (future dates are subject to change):
-- Revoked 10/5/26 - TSCP SHA256 Bridge CA, Entrust Managed Services NFI Root CA
-- Revoked 11/2/26 - CertiPath Bridge CA - G3, Xtec NFI SSP Root CA 1
-- Revoked 12/2/26 - WidePoint NFI Root 2, IdenTrust Global Common Root CA 1, STRAC Bridge Root Certification Authority, DigiCert Federated ID L3 CA, DigiCert Federated ID CA - G2
-- Planned for Revocation 1/11/27 - DoD Interoperability Root CA 2, Exostar Federated Identity Service Root CA 2
+- Revoked 10/5/26:
+  - TSCP SHA256 Bridge CA
+  - Entrust Managed Services NFI Root CA
+- Revoked 11/2/26
+  - CertiPath Bridge CA - G3
+  - Xtec NFI SSP Root CA 1
+- Revoked 12/2/26
+  - WidePoint NFI Root 2
+  - IdenTrust Global Common Root CA 1
+  - STRAC Bridge Root Certification Authority
+  - DigiCert Federated ID L3 CA
+  - DigiCert Federated ID CA - G2
+- Planned for Revocation 1/11/27
+  - DoD Interoperability Root CA 2
+  - Exostar Federated Identity Service Root CA 2
 - Planned for Revocation on 2/24/27 - FBCA G4 (issued from FCPCA G2)
 
 
