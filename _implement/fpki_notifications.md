@@ -35,7 +35,7 @@ subnav:
   </div>
 </div>
 
-{% include alert-warning.html content="**Non-DoD Applications that Authenticate CAC!** Note that in parallel with the FBCA G5 migration, DoD will be migrating from their Interoperability Root CA 2 to a newer Interoperability Root CA 3. IRCA3 will also be issuing new cross-certificates to the DoD and ECA Root CAs which may need to be included in your application trust stores for continued CAC authentication support." %}
+{% include alert-warning.html content="**Non-DoD Applications that Authenticate CAC!**<br><br> Note that in parallel with the FBCA G5 migration, DoD will be migrating from their Interoperability Root CA 2 to a newer Interoperability Root CA 3. IRCA3 will also be issuing new cross-certificates to the DoD and ECA Root CAs which may need to be included in your application trust stores for continued CAC authentication support.<br><br> The new cross-certificates from DoD IRCA 3 to the DoD and ECA Root CAs, are expected to be publicly available on January 8th, 2027 and incorporated into the FPKI consolidated p7b bundle by January 12th, 2027" %}
 
 This page contains information that is helpful in identifying changes in the Federal PKI. This includes identifying PIV issuing CA and operational changes such as URL endpoints and system outages.
 
