@@ -1048,6 +1048,7 @@
   color: #E5B548;
 }
 .usa-hero .hero-text {
+  max-width: 52ch;
   font-family: "Source Sans Pro Web", Arial, sans-serif;
   font-size: clamp(1.125rem, 1.4vw, 1.3125rem);
   line-height: 1.43;
