@@ -109,7 +109,8 @@ The following is the FBCA G4 affiliate revocation schedule (future dates are sub
 - Planned for Revocation 1/11/27
   - DoD Interoperability Root CA 2
   - Exostar Federated Identity Service Root CA 2
-- Planned for Revocation on 2/24/27 - FBCA G4 (issued from FCPCA G2)
+- Planned for Revocation on 2/24/27
+  - FBCA G4 (issued from FCPCA G2)
 
 
 If you have any questions regarding this release please contact: [fpki-help@gsa.gov](mailto:fpki-help@gsa.gov){:class="usa-link"}.
