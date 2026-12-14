@@ -1211,6 +1211,7 @@
 // Keep the controls at the bottom without changing slide typography or text width.
 .usa-hero > .gsa-responsive-hero {
   display: flex;
+  width: 100%;
   flex-direction: column;
   align-self: stretch;
 }
