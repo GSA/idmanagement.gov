@@ -38,8 +38,8 @@ A summary of the migration phases is as follows:
 | --- | --- | --- | --- |
 | Phase 1 | FBCA G5 Signature and Publication | August 27, 2026 | The FBCA G5 will receive a cross-certificate from the FCPCA G2 and it will be made publicly available |
 | Phase 2 | FBCA G5 Affiliate New Cross-Certificate Issuance | September 4, 2026 | The FBCA G5 will issue 11 new cross-certificates to affiliate CAs |
-| Phase 3 | FBCA G4 Affiliate Old Cross-Certificate Revocation | **Update** NLT January 11, 2026 | The FBCA G4 will revoke each of its issued affiliate cross-certificates at a date requested by the affiliate |
-| Phase 4 | FCPCA G2 Revokes the FBCA G4 | **Update** NLT February 24, 2026 | The FBCA G4 will publish its final long term CRL and the FCPCA G2 will revoke its cross-certificate to the FBCA G4 |
+| Phase 3 | FBCA G4 Affiliate Old Cross-Certificate Revocation | **Update**<br>NLT January 11, 2026 | The FBCA G4 will revoke each of its issued affiliate cross-certificates at a date requested by the affiliate |
+| Phase 4 | FCPCA G2 Revokes the FBCA G4 | **Update**<br>NLT February 24, 2026 | The FBCA G4 will publish its final long term CRL and the FCPCA G2 will revoke its cross-certificate to the FBCA G4 |
 
 ## Who will be Impacted?
 This FBCA key-migration and certificate replacement effort has the potential to impact all Federal relying party applications that accept DoD issued Common Access Cards (CAC), DoD External Certification Authority (ECA) credentials, PIV-Interoperable (PIV-I) or other Non-Federally Issued (NFI) certificates for authentication, digital signature, or email encryption with trusted external partner organizations.
