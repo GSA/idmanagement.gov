@@ -24,10 +24,10 @@ The FBCA G5 keys will be generated and a cross certificate will be issued from t
 2. **Phase 2: New Affiliate Cross-Certificate Issuance**<br> *August 28th - September 4th, 2026* <br> 
 The FPKIMA has coordinated to reissue 11 affiliate cross certificates which will all be signed by the new FBCA G5.  Each of these new affiliate cross-certificates will be published in the FBCA G5 SIA.  During this phase all relying party application trust stores will need to be updated to trust the new FBCA G5 chains to ensure continued interoperability of bridge affiliate subscriber certificates.<br><br>The following diagram shows that there will be two parallel trust paths during Phase 2 where bridge affiliate CA certificates issued by FBCA G4 are valid while the FBCA G5 conducts reissuance (note only some affiliates are pictured due to space limitations):<br><br>![A detailed diagram of the FBCA G4 and new FBCA G5 to include issued cross certificates.]({{site.baseurl}}/assets/fpki/FBCAG5_1.jpg)
 
-3. **Phase 3: Revocation of old Affiliate Cross-Certificates**<br> *TBD, but expected within 90 days of phase 2 completion* <br> 
+3. **Phase 3: Revocation of old Affiliate Cross-Certificates**<br> *October 5th, 2026 - January 11th, 2027* <br> 
 The FBCA G4 will begin revoking affiliate cross-certificates on dates requested by each affiliate.  For systems that conduct revocation checking, this will ensure that older certificate path building will no longer be able to be conducted through the FBCA G4.<br><br>The following diagram shows the planned FBCA G4 revocation and the revocation of its issued cross-certificates.  This will ensure path building is only conducted through the new FBCA G5.<br><br>![A detailed diagram of the revoked FBCA G4, its cross certificates and new FBCA G5 to include newly issued cross certificates.]({{site.baseurl}}/assets/fpki/FBCAG5_2.jpg)
 
-4. **Phase 4: FBCA G4 final long term CRL publication and revocation by FCPCA G2**<br> *TBD, but expected by the end of November 2026* <br> 
+4. **Phase 4: FBCA G4 final long term CRL publication and revocation by FCPCA G2**<br> *TBD, but tentatively scheduled for February 24th, 2027* <br> 
 Once the final affiliate cross-certificate has been revoked, the FBCA G4 will revoke its return cross-certificate to the FCPCA G2 and issue a final FBCA G4 signed long-term CRL valid through its natural expiration date of December 6, 2029. This final FBCA G4 CRL will be available at its CRL DP.  Additionally the FCPCA G2 will revoke the FBCA G4 certificate.<br><br>The following diagram shows the a sample trust path as it currently exists for USPTO through the FBCA G4 and the updates to CA certificates post-migration:
 
 ![A diagram showing sample old FBCA G4 and new FBCA G5 trust chains for a XTec NFI PIV-I.]({{site.baseurl}}/assets/fpki/FBCAG5_3.jpg)
@@ -38,8 +38,8 @@ A summary of the migration phases is as follows:
 | --- | --- | --- | --- |
 | Phase 1 | FBCA G5 Signature and Publication | August 27, 2026 | The FBCA G5 will receive a cross-certificate from the FCPCA G2 and it will be made publicly available |
 | Phase 2 | FBCA G5 Affiliate New Cross-Certificate Issuance | September 4, 2026 | The FBCA G5 will issue 11 new cross-certificates to affiliate CAs |
-| Phase 3 | FBCA G4 Affiliate Old Cross-Certificate Revocation | NLT November 27, 2026 | The FBCA G4 will revoke each of its issued affiliate cross-certificates at a date requested by the affiliate |
-| Phase 4 | FCPCA G2 Revokes the FBCA G4 | NLT November 30, 2026 | The FBCA G4 will publish its final long term CRL and the FCPCA G2 will revoke its cross-certificate to the FBCA G4 |
+| Phase 3 | FBCA G4 Affiliate Old Cross-Certificate Revocation | NLT January 11, 2026 | The FBCA G4 will revoke each of its issued affiliate cross-certificates at a date requested by the affiliate |
+| Phase 4 | FCPCA G2 Revokes the FBCA G4 | NLT February 24, 2026 | The FBCA G4 will publish its final long term CRL and the FCPCA G2 will revoke its cross-certificate to the FBCA G4 |
 
 ## Who will be Impacted?
 This FBCA key-migration and certificate replacement effort has the potential to impact all Federal relying party applications that accept DoD issued Common Access Cards (CAC), DoD External Certification Authority (ECA) credentials, PIV-Interoperable (PIV-I) or other Non-Federally Issued (NFI) certificates for authentication, digital signature, or email encryption with trusted external partner organizations.
@@ -62,7 +62,7 @@ It is recommended that relying parties populate their **untrusted** CA stores wi
 It is also recommended that Federal relying parties populate any return cross-certificates (e.g., FBCA G5 → FCPCA G2) to their **untrusted** CA store.  This should prevent unintended path building.
 
 Concurrent to the FBCA G5 migration, DoD will also be undergoing a migration to a new DoD Interoperability Root CA 3 (IRCA3), which will be replacing the current DoD IRCA2.
-- Relying parties that validate DoD CAC (or ECA certificates) up to Common may also need to replace other cross-certificates issued by DoD IRCA2 currently.  The DoD IRCA3 is expected to issue cross-certificates to the following CAs:
+- Relying parties that validate DoD CAC (or ECA certificates) up to Common may also need to replace other cross-certificates issued by DoD IRCA2 currently.  The DoD IRCA3 is expected to issue cross-certificates to the following CAs (expected to be publicly available at the IRCA3 SIA  below on January 8th, 2027 and consolidated in the FPKI p7b by January 12th, 2027):
   * DoD Root CA 3
   * DoD Root CA 6
   * ECA Root CA 4
@@ -91,7 +91,14 @@ Planned FBCA affiliate cross-certificate reissuances (intent and issuance action
 - TSCP SHA384 Bridge CA 
 - USPTO_INTR_CA1 
 - WidePoint NFI Root 2 
-- XTec NFI SSP Root CA 1 
+- XTec NFI SSP Root CA 1
+
+The following is the FBCA G4 affiliate revocation schedule (future dates are subject to change):
+- Revoked 10/5/26 - TSCP SHA256 Bridge CA, Entrust Managed Services NFI Root CA
+- Revoked 11/2/26 - CertiPath Bridge CA - G3, Xtec NFI SSP Root CA 1
+- Revoked 12/2/26 - WidePoint NFI Root 2, IdenTrust Global Common Root CA 1, STRAC Bridge Root Certification Authority, DigiCert Federated ID L3 CA, DigiCert Federated ID CA - G2
+- Planned for Revocation 1/11/27 - DoD Interoperability Root CA 2, Exostar Federated Identity Service Root CA 2
+- Planned for Revocation on 2/24/27 - FBCA G4 (issued from FCPCA G2)
 
 
 If you have any questions regarding this release please contact: [fpki-help@gsa.gov](mailto:fpki-help@gsa.gov){:class="usa-link"}.
