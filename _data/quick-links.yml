@@ -42,22 +42,32 @@
 ## Quote text or URLs containing YAML special characters, such as # or a colon
 # followed by a space. Keep true/false values unquoted so they remain booleans.
 
-- text: FICAM Policy Matrix Map
-  icon: assessment
-  alt_text: FICAM Policy Matrix Map
-  url: "/university/policymap/"
-  open_in_new_window: true
-  external_link: false
-  class: panel-button
-
-- text: FPKI Graph
-  icon: insights
-  alt_text: FPKI Graph
-  url: "/fpki/notifications/#fpki-graph"
+# ROW 1
+- text: Approved Products List (APL)
+  icon: add_circle
+  alt_text: Approved Products List (APL)
+  url: "/fips201/#approved-1301-topology-pacs-products"
   open_in_new_window: false
   external_link: false
-  class: panel-button
+  class: panel-button 
 
+- text: Approved Products List (PIV)
+  icon: identification
+  alt_text: Approved Products List (PIV)
+  url: "/fips201/#approved-1301-topology-piv-cards"
+  open_in_new_window: false
+  external_link: false
+  class: panel-button 
+
+- text: APL Guidance Documents
+  icon: api
+  alt_text: APL Guidance Documents
+  url: "/fips201ep/#pacs-apl-guidance-documents"
+  open_in_new_window: false
+  external_link: false
+  class: panel-button 
+
+# ROW 2
 - text: ID Management Playbooks
   icon: local_library
   alt_text: ID Management Playbooks
@@ -82,35 +92,28 @@
   external_link: false
   class: panel-button
 
+# ROW 3
+- text: FPKI Trust Graph
+  icon: language
+  alt_text: FPKI Trust Graph
+  url: "/fpki/notifications/#fpki-graph"
+  open_in_new_window: false
+  external_link: false
+  class: panel-button
+
+- text: FICAM Architecture
+  icon: account_balance
+  alt_text: FICAM Architecture
+  url: "/arch/"
+  open_in_new_window: false
+  external_link: false
+  class: panel-button  
+
 - text: FPKI Announcements
   icon: campaign
   alt_text: FPKI Announcements
   url: "/fpki/notifications/#fpki-announcements"
   url_type: internal
-  open_in_new_window: false
-  external_link: false
-  class: panel-button
-
-- text: Approved Products List (APL)
-  icon: add_circle
-  alt_text: Approved Products List (APL)
-  url: "/fpki/approved-products-list/"
-  open_in_new_window: false
-  external_link: false
-  class: panel-button 
-
-- text: Removed Products List (RPL)
-  icon: remove_circle
-  alt_text: Removed Products List (RPL)
-  url: "/fpki/removed-products-list/"
-  open_in_new_window: false
-  external_link: false
-  class: panel-button 
-
-- text: FPKI Ecosystem Changes
-  icon: notifications
-  alt_text: FPKI Ecosystem Changes
-  url: "/fpki/notifications/"
   open_in_new_window: false
   external_link: false
   class: panel-button

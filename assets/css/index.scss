@@ -847,11 +847,23 @@
   align-items: center;
   justify-content: center;
   padding: 16px 8px;
-  background-color: #1A507F;
+  background-color: var(--partner-header-color, #003c71);
   transition: background-color 450ms ease;
   color: #ffffff;
   border-radius: 6px 6px 0 0;
   text-align: center;
+}
+.partner-card--vendors {
+  --partner-header-color: #862633;
+  --partner-header-hover-color: #9b3342;
+}
+.partner-card--acquisition {
+  --partner-header-color: #006b65;
+  --partner-header-hover-color: #007a73;
+}
+.partner-card--program {
+  --partner-header-color: #5b6770;
+  --partner-header-hover-color: #65717a;
 }
 .partner-cards .usa-card__heading {
   position: relative;
@@ -888,14 +900,14 @@
 }
 .partner-card:hover .usa-card__heading,
 .partner-card:focus-visible .usa-card__heading {
-  color: #e5b548;
+  color: #ffffff;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
   font-weight: 900;
   text-decoration: none;
 }
 .partner-card:hover .usa-card__header,
 .partner-card:focus-visible .usa-card__header {
-  background-color: #365a82;
+  background-color: var(--partner-header-hover-color, #1a507f);
 }
 @media (prefers-reduced-motion: reduce) {
   .partner-cards .usa-card__header {
