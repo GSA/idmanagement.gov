@@ -44,7 +44,7 @@
 
 # ROW 1
 - text: Approved Products List (APL)
-  icon: add_circle
+  icon: check_circle
   alt_text: Approved Products List (APL)
   url: "/fips201/#approved-1301-topology-pacs-products"
   open_in_new_window: false
