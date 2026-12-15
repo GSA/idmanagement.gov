@@ -208,8 +208,8 @@ The table below lists the current test to production OID equivalent used by the 
 | 2.16.840.1.101.3.2.1.48.109 | id-fpki-common-pivAuth-derived | 2.16.840.1.101.3.2.1.3.40 |
 | 2.16.840.1.101.3.2.1.48.110 | id-fpki-common-pivAuth-derived-hardware | 2.16.840.1.101.3.2.1.3.41 |
 | 2.16.840.1.101.3.2.1.48.83 | id-fpki-common-pivi-authentication | 2.16.840.1.101.3.2.1.3.45 |
-| 2.16.840.1.101.3.2.1.48.84 | id-pki-common-pivi-cardAuth | 2.16.840.1.101.3.2.1.3.46 |
-| 2.16.840.1.101.3.2.1.48.85 | id-pki-common-pivi-contentSigning | 2.16.840.1.101.3.2.1.3.47 |
+| 2.16.840.1.101.3.2.1.48.84 | id-fpki-common-pivi-cardAuth | 2.16.840.1.101.3.2.1.3.46 |
+| 2.16.840.1.101.3.2.1.48.85 | id-fpki-common-pivi-contentSigning | 2.16.840.1.101.3.2.1.3.47 |
 
 ### Federal Agency PKI Test OIDs
 
