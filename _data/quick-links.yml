@@ -43,19 +43,19 @@
 # followed by a space. Keep true/false values unquoted so they remain booleans.
 
 # ROW 1
-- text: Approved Products List (APL)
+- text: PACS APL
   icon: check_circle
-  alt_text: Approved Products List (APL)
+  alt_text: PACS APL
   url: "/fips201/#approved-1301-topology-pacs-products"
-  open_in_new_window: false
+  open_in_new_window: true
   external_link: false
   class: panel-button 
 
-- text: Approved Products List (PIV)
+- text: PIV APL
   icon: identification
-  alt_text: Approved Products List (PIV)
+  alt_text: PIV APL
   url: "/fips201/#approved-1301-topology-piv-cards"
-  open_in_new_window: false
+  open_in_new_window: true
   external_link: false
   class: panel-button 
 
@@ -68,11 +68,11 @@
   class: panel-button 
 
 # ROW 2
-- text: ID Management Playbooks
+- text: Identity Playbooks
   icon: local_library
-  alt_text: ID Management Playbooks
+  alt_text: Identity Playbooks
   url: "/playbooks/"
-  open_in_new_window: false
+  open_in_new_window: true
   external_link: false
   class: panel-button
 
@@ -97,7 +97,7 @@
   icon: language
   alt_text: FPKI Trust Graph
   url: "/fpki/notifications/#fpki-graph"
-  open_in_new_window: false
+  open_in_new_window: true
   external_link: false
   class: panel-button
 
