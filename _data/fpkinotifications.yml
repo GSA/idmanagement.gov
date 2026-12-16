@@ -110,7 +110,22 @@
 - notice_date: December 1, 2026
   change_type: Intent to Issue CA Certificate
   system: FPKI Trust Infrastructure - Federal Common Policy CA G2
-  change_description: The Federal Common Policy CA G2 intends to issue a renewal certificate to the US Treasury Root CA 12/15/2026 and 12/21/2026.
+  change_description: The Federal Common Policy CA G2 intends to issue a new certificate to the US Treasury Root CA 12/15/2026 and 12/21/2026.
+  contact: fpki dash help at gsa dot gov
+  ca_certificate_hash: TBD
+  ca_certificate_issuer: CN=Federal Common Policy CA G2, OU=FPKI, O=U.S. Government, C=US
+  ca_certificate_subject: OU=US Treasury Root CA, OU=Certification Authorities, OU=Department of the Treasury, O=U.S. Government, C=US
+  cdp_uri: http://repo.fpki.gov/fcpca/fcpcag2.crl
+  aia_uri: http://repo.fpki.gov/fcpca/caCertsIssuedTofcpcag2.p7c
+  sia_uri: http://pki.treasury.gov/root_sia.p7c 
+  ocsp_uri: N/A
+  ee_cdp_uri: N/A
+  ee_ocsp_uri: http://pki.treasury.gov/US_Treasury_Root_CA.crl
+
+- notice_date: December 1, 2026
+  change_type: Intent to Issue CA Certificate
+  system: FPKI Trust Infrastructure - Federal Common Policy CA G2
+  change_description: The Federal Common Policy CA G2 intends to issue a renewed/modified certificate to the US Treasury Root CA 12/15/2026 and 12/21/2026.
   contact: fpki dash help at gsa dot gov
   ca_certificate_hash: TBD
   ca_certificate_issuer: CN=Federal Common Policy CA G2, OU=FPKI, O=U.S. Government, C=US
