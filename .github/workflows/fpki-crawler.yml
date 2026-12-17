@@ -293,7 +293,8 @@ jobs:
     # Alert immediately for setup, integrity and PR failures. Give scheduled
     # download and validation failures the remaining slots before escalating.
     if: >-
-      !cancelled() && github.event.repository.has_issues != false && needs.plan.result != 'skipped' &&
+      !cancelled() && needs.plan.result != 'skipped' &&
+      (github.event_name == 'schedule' || github.event.repository.has_issues) &&
       (needs.plan.result == 'failure' || needs.publish.result == 'failure' ||
        needs.publish.outputs.url != '' ||
        (needs.generate.result == 'failure' &&

@@ -44,6 +44,20 @@ class FailureTest(unittest.TestCase):
                 self.assertIn('Missing CA', reason)
                 self.assertNotIn('@', reason)
 
+    def test_history_uses_last_failure_and_actual_attempts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            first, last = Path(tmp, 'attempt-1'), Path(tmp, 'attempt-2')
+            for attempt, time in [(first, '14:30 UTC'), (last, '14:55 UTC')]:
+                attempt.mkdir()
+                (attempt / 'started').write_text(time)
+            (first / 'crawler-exit').write_text('124')
+            (last / 'summary.json').write_text(json.dumps({'problems': ['Invalid bundle']}))
+            kind, details = incident.summarize(last, None)
+            self.assertEqual(kind, 'validation')
+            self.assertTrue(details.startswith('- Invalid bundle'))
+            self.assertIn('14:30 UTC — The crawler exceeded', details)
+            self.assertIn('14:55 UTC — Invalid bundle', details)
+
     @patch.dict(os.environ, ENV, clear=True)
     def test_specific_remediation(self):
         for field, text in [('VERIFY', 'hashes'), ('PUBLISH', 'permissions')]:
