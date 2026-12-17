@@ -139,6 +139,7 @@ jobs:
             mkdir -p "$out"
             echo "::group::Attempt $attempt"
             started=$(date +%s)
+            date -u '+%Y-%m-%d %H:%M UTC' > "$out/started"
             if (cd crawler/py-crawler && set -o pipefail && PYTHONPATH="$PWD" OUTPUT_DIR="$out" \
                 timeout 30m python "$GITHUB_WORKSPACE/automation/.github/fpki-crawler/crawl.py" 2>&1 | tee "$out/console.log"); then
               echo "::notice title=Crawl finished::Attempt $attempt took $(( $(date +%s) - started )) seconds."
@@ -150,8 +151,9 @@ jobs:
               code=$?
               set -e
             else
-              echo "::error title=Crawler exited with an error::$(tail -n 8 "$out/console.log" 2>/dev/null | tr '\n' ' ' | cut -c1-900)"
-              code=crashed
+              code=$?
+              echo "$code" > "$out/crawler-exit"
+              echo "::warning title=Crawl stopped::Attempt $attempt exited with status $code. See the run summary."
             fi
             echo "::endgroup::"
             # A crash, broken output or unexplained removal always blocks the PR.
@@ -291,7 +293,7 @@ jobs:
     # Alert immediately for setup, integrity and PR failures. Give scheduled
     # download and validation failures the remaining slots before escalating.
     if: >-
-      !cancelled() && needs.plan.result != 'skipped' &&
+      !cancelled() && github.event.repository.has_issues != false && needs.plan.result != 'skipped' &&
       (needs.plan.result == 'failure' || needs.publish.result == 'failure' ||
        needs.publish.outputs.url != '' ||
        (needs.generate.result == 'failure' &&

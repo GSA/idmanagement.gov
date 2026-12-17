@@ -59,20 +59,36 @@ def describe(folder, baseline):
         reasons = summary.get('problems', []) + summary.get('rerun_reasons', [])
         if reasons:
             return 'validation', '\n'.join(f'- {clean(r)}' for r in reasons[:5])
+    if (folder / 'crawler-exit').exists() and (folder / 'crawler-exit').read_text().strip() == '124':
+        return 'crawl', 'The crawler exceeded its 30-minute time limit.'
     return 'crawl', 'The crawler or validation process stopped before producing a usable report.'
+
+
+def summarize(folder, baseline):
+    kind, reason = describe(folder, baseline)
+    history = []
+    for attempt in sorted(folder.parent.glob('attempt-*')):
+        if (attempt / 'started').exists():
+            started = (attempt / 'started').read_text().strip()
+            _, message = describe(attempt, baseline)
+            history.append(f'- {started} — {message.splitlines()[0].removeprefix("- ")}')
+    if history:
+        reason += '\n\n<details><summary>Attempts in this run</summary>\n\n' + '\n'.join(history) + '\n\n</details>'
+    return kind, reason
 
 
 def api(path, **payload):
     args = ['gh', 'api', f'repos/{os.environ["GITHUB_REPOSITORY"]}/{path}']
-    if payload:
-        args += ['--method', payload.pop('method', 'POST'), '--input', '-']
+    method = payload.pop('method', 'POST' if payload else 'GET')
+    if method != 'GET':
+        args += ['--method', method, '--input', '-']
     else:
         args += ['--paginate', '--slurp']
     result = subprocess.run(args, input=json.dumps(payload), capture_output=True, text=True)
     if result.returncode:
         sys.exit(f'GitHub API request for {path} failed. {result.stderr[:300]}')
     response = json.loads(result.stdout)
-    return response if payload else [item for page in response for item in page]
+    return response if method != 'GET' else [item for page in response for item in page]
 
 
 def open_incident(issues):
@@ -143,7 +159,7 @@ def reconcile():
 
 if __name__ == '__main__':
     if sys.argv[1] == 'describe':
-        failure = describe(Path(sys.argv[2]), Path(sys.argv[3]))
+        failure = summarize(Path(sys.argv[2]), Path(sys.argv[3]))
         with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
             print('failure=' + json.dumps(failure), file=output)
         with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
