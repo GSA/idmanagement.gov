@@ -30,7 +30,7 @@ subnav:
 Prepared By: The FPKI Technical Working Group (TWG)  <br>
 An FPKI Policy Authority Working Group
 
-Updated: April 21, 2026 <br>
+Updated: December 18, 2026 <br>
 
 ## Overview
 
@@ -162,6 +162,17 @@ The FPKIMA has developed [draft Common PQC Certificate and CRL Profiles]({{site.
 | WidePoint SSP | SIA:http://testcrl-server.orc.com/caCerts/caCertsIssuedByWPSSPIntTESTCA.p7c AIA:http://testcrl-server.orc.com/caCerts/caCertsIssuedToWPSSPIntTESTCA.p7c |
 | WidePoint NFI | SIA:http://testcrl-server.orc.com/caCerts/caCertsIssuedByWIDEPOINTTESTNFIROOT2.p7c AIA:http://testcrl-server.orc.com/caCerts/caCertsIssuedToWIDEPOINTTESTNFIROOT2.p7c |
 | XTEC SSP | SIA:http://aia.xcacompacttest.xpki.com/AIA/IssuedCertsByXTec_SSP_Test_Root_CA_1.p7c AIA:http://aia.xcacompacttest.xpki.com/AIA/IssuedCertsforXTec_SSP_Test_Root_CA_1.p7c |
+
+| BRAWL Test Partner CRLs | CRL URL |
+| ------------ | ----------- |
+| CertiPath | http://testpki.certipath.io/crl/CertiPathPQCTestBridge.crl |
+| OGP | http://repo.ogp-experiment.us/fpki/TestGSACARHCS.crl |
+
+| BRAWL Test Partner CA p7cs | p7c URLs |
+| ------------ | ----------- |
+| CertiPath | SIA:http://testpki.certipath.io/sia/IssuedBy-CertiPathPQCTestBridge.p7c AIA:http://testpki.certipath.io/aia/CertiPathPQCTestBridge.p7c |
+| OGP | SIA:http://repo.ogp-experiment.us/fpki/caCertsIssuedByTestGSACARHCS.p7c AIA:http://repo.ogp-experiment.us/fpki/caCertsIssuedToTestGSACARHCS.p7c |
+
 
 ## Appendix A - Test Policy Object Identifiers
 
