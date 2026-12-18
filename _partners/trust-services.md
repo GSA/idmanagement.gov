@@ -86,4 +86,4 @@ These organizations do not manage identities or credentials for their community 
 |:-----------:|:-----------:|:-----------:|:-----------:|  
 | [CertiPath](https://certipath.com/services/federated-trust/){:target="_blank"}{:rel="noopener noreferrer"}{:class="usa-link usa-link--external"} | Judith Spencer<br/>(301) 974-4227	| support at certipath.com<br/>(855) 758-0075	| Aerospace and Defense<br/>International |
 | [STRAC](https://www.strac.org/pki/){:target="_blank"}{:rel="noopener noreferrer"}{:class="usa-link usa-link--external"}| Eric Epley<br/>(210) 233-5850	| Ryan Ahlfors<br/>(210) 233-5850 | State and Local |
-| [TSCP, Inc.](https://www.tscp.org/){:target="_blank"}{:rel="noopener noreferrer"}{:class="usa-link usa-link--external"} | Shauna Russell<br/>(202) 769-9114 | Steve Race<br/>(703) 980-8915  | Aerospace and Defense<br/>International |
+| [TSCP, Inc.](https://www.tscp.org/){:target="_blank"}{:rel="noopener noreferrer"}{:class="usa-link usa-link--external"} | Shauna Russell<br/>(202) 769-9114 | Andrew Michael<br/>(3) 793-7056  | Aerospace and Defense<br/>International |
