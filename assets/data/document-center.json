@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-10-16T13:24:09Z",
-  "document_count": 456,
+  "generated_at": "2026-12-18T18:46:27Z",
+  "document_count": 461,
   "documents": [
     {
       "id": "docs-autopen-template-decision-document-docx",
@@ -812,17 +812,17 @@
       "type": "pdf",
       "type_label": "PDF",
       "scope": "active",
-      "size_bytes": 353096,
-      "created": "2026-09-23",
+      "size_bytes": 340787,
+      "created": "2026-11-09",
       "created_source": "embedded metadata",
-      "modified": "2026-09-23",
+      "modified": "2026-11-09",
       "modified_source": "embedded metadata",
       "signature": {
         "status": "validity_unknown",
         "label": "Signed; validity unknown",
         "count": 1,
         "signer": "DocuSign, Inc.",
-        "signing_date": "2026-09-23",
+        "signing_date": "2026-11-09",
         "validation_summary": "Signature is Valid. Unknown issue with Certificate or corrupted data."
       }
     },
@@ -889,6 +889,28 @@
         "count": 1,
         "signer": "DocuSign, Inc.",
         "signing_date": "2026-07-29",
+        "validation_summary": "Signature is Valid. Unknown issue with Certificate or corrupted data."
+      }
+    },
+    {
+      "id": "docs-archived-apl-10003-10008-26-52-85-pivclass-20261109-pdf",
+      "filename": "apl-10003-10008-26-52-85-pivclass_20261109.pdf",
+      "path": "/docs/archived/apl-10003-10008-26-52-85-pivclass_20261109.pdf",
+      "relative_path": "docs/archived/apl-10003-10008-26-52-85-pivclass_20261109.pdf",
+      "type": "pdf",
+      "type_label": "PDF",
+      "scope": "archived",
+      "size_bytes": 353096,
+      "created": "2026-09-23",
+      "created_source": "embedded metadata",
+      "modified": "2026-09-23",
+      "modified_source": "embedded metadata",
+      "signature": {
+        "status": "validity_unknown",
+        "label": "Signed; validity unknown",
+        "count": 1,
+        "signer": "DocuSign, Inc.",
+        "signing_date": "2026-09-23",
         "validation_summary": "Signature is Valid. Unknown issue with Certificate or corrupted data."
       }
     },
@@ -3511,17 +3533,17 @@
       "type": "pdf",
       "type_label": "PDF",
       "scope": "active",
-      "size_bytes": 327843,
-      "created": "2026-09-09",
+      "size_bytes": 325576,
+      "created": "2026-11-09",
       "created_source": "embedded metadata",
-      "modified": "2026-09-09",
+      "modified": "2026-11-09",
       "modified_source": "embedded metadata",
       "signature": {
         "status": "validity_unknown",
         "label": "Signed; validity unknown",
         "count": 1,
         "signer": "DocuSign, Inc.",
-        "signing_date": "2026-09-09",
+        "signing_date": "2026-11-09",
         "validation_summary": "Signature is Valid. Unknown issue with Certificate or corrupted data."
       }
     },
@@ -3588,6 +3610,28 @@
         "count": 1,
         "signer": "DocuSign, Inc.",
         "signing_date": "2026-07-29",
+        "validation_summary": "Signature is Valid. Unknown issue with Certificate or corrupted data."
+      }
+    },
+    {
+      "id": "docs-archived-apl-10134-10137-signo-20261109-pdf",
+      "filename": "apl-10134-10137-signo_20261109.pdf",
+      "path": "/docs/archived/apl-10134-10137-signo_20261109.pdf",
+      "relative_path": "docs/archived/apl-10134-10137-signo_20261109.pdf",
+      "type": "pdf",
+      "type_label": "PDF",
+      "scope": "archived",
+      "size_bytes": 327843,
+      "created": "2026-09-09",
+      "created_source": "embedded metadata",
+      "modified": "2026-09-09",
+      "modified_source": "embedded metadata",
+      "signature": {
+        "status": "validity_unknown",
+        "label": "Signed; validity unknown",
+        "count": 1,
+        "signer": "DocuSign, Inc.",
+        "signing_date": "2026-09-09",
         "validation_summary": "Signature is Valid. Unknown issue with Certificate or corrupted data."
       }
     },
@@ -4031,6 +4075,50 @@
       }
     },
     {
+      "id": "docs-apl-10201-motorola-avigilon-pdf",
+      "filename": "apl-10201-motorola-avigilon.pdf",
+      "path": "/docs/apl-10201-motorola-avigilon.pdf",
+      "relative_path": "docs/apl-10201-motorola-avigilon.pdf",
+      "type": "pdf",
+      "type_label": "PDF",
+      "scope": "active",
+      "size_bytes": 318602,
+      "created": "2026-11-09",
+      "created_source": "embedded metadata",
+      "modified": "2026-11-09",
+      "modified_source": "embedded metadata",
+      "signature": {
+        "status": "validity_unknown",
+        "label": "Signed; validity unknown",
+        "count": 1,
+        "signer": "DocuSign, Inc.",
+        "signing_date": "2026-11-09",
+        "validation_summary": "Signature is Valid. Unknown issue with Certificate or corrupted data."
+      }
+    },
+    {
+      "id": "docs-apl-10202-global-validation-system-motorola-avigilon-pdf",
+      "filename": "apl-10202-global-validation-system-motorola-avigilon.pdf",
+      "path": "/docs/apl-10202-global-validation-system-motorola-avigilon.pdf",
+      "relative_path": "docs/apl-10202-global-validation-system-motorola-avigilon.pdf",
+      "type": "pdf",
+      "type_label": "PDF",
+      "scope": "active",
+      "size_bytes": 243505,
+      "created": "2026-11-09",
+      "created_source": "embedded metadata",
+      "modified": "2026-11-09",
+      "modified_source": "embedded metadata",
+      "signature": {
+        "status": "validity_unknown",
+        "label": "Signed; validity unknown",
+        "count": 1,
+        "signer": "DocuSign, Inc.",
+        "signing_date": "2026-11-09",
+        "validation_summary": "Signature is Valid. Unknown issue with Certificate or corrupted data."
+      }
+    },
+    {
       "id": "docs-apl-1354-idone-piv-pdf",
       "filename": "apl-1354-idone-piv.pdf",
       "path": "/docs/apl-1354-idone-piv.pdf",
@@ -4355,6 +4443,28 @@
         "status": "unsigned",
         "label": "Unsigned",
         "count": 0
+      }
+    },
+    {
+      "id": "docs-apl-1515-hid-activid-pdf",
+      "filename": "apl-1515-hid-activid.pdf",
+      "path": "/docs/apl-1515-hid-activid.pdf",
+      "relative_path": "docs/apl-1515-hid-activid.pdf",
+      "type": "pdf",
+      "type_label": "PDF",
+      "scope": "active",
+      "size_bytes": 280495,
+      "created": "2026-12-10",
+      "created_source": "embedded metadata",
+      "modified": "2026-12-10",
+      "modified_source": "embedded metadata",
+      "signature": {
+        "status": "validity_unknown",
+        "label": "Signed; validity unknown",
+        "count": 1,
+        "signer": "DocuSign, Inc.",
+        "signing_date": "2026-12-10",
+        "validation_summary": "Signature is Valid. Unknown issue with Certificate or corrupted data."
       }
     },
     {
@@ -8666,7 +8776,6 @@
       "type_label": "PDF",
       "scope": "archived",
       "size_bytes": 785027,
-      "created": "2023-04-24",
       "created_source": "Git history",
       "modified": "2026-03-18",
       "modified_source": "Git history",
