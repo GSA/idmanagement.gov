@@ -55,7 +55,7 @@ These organizations operate as Federal PKI Shared Service Providers (SSPs) for f
 |-----------|:-----------:|:-----------:|:-----------:|  
 | [Department of the Treasury](https://pki.treasury.gov/about_ssp.htm){:target="_blank"}{:rel="noopener noreferrer"}{:class="usa-link"}| FPKI SSP |  Greg Elspas or<br/>Joe Gribble<br/>_DL_PKIPolicy at treasury.gov | pki.pmo at fiscal.treasury.gov or<br/>_DL_PKIPolicy at treasury.gov |  
 | Entrust Federal Shared Service Provider |	GSA SSP | Patrick Garritty<br/>(703) 901-1388 |	support at entrust.com |
-| WidePoint Federal Shared Service Provider	| GSA SSP | Jason Holloway or<br/>Caroline Godfrey<br/>(800) 816-5548<br/>WCSC-PKIPolicy at WidePoint.com	| Jim Manchester<br/>(571) 816-591-6338<br/>WCSC-PKIPolicy at WidePoint.com |
+| WidePoint Federal Shared Service Provider	| GSA SSP | Luther Deyo or<br/>Caroline Godfrey<br/>(800) 816-5548<br/>WCSC-PKIPolicy at WidePoint.com	| Jim Manchester<br/>(571) 571-591-6338<br/>WCSC-PKIPolicy at WidePoint.com |
 
 ## Business Identity Services
 
@@ -74,7 +74,7 @@ For each, we identify whether the services include:
 | [Exostar](https://www.exostar.com/resources/){:target="_blank"}{:rel="noopener noreferrer"}{:class="usa-link usa-link--external"} | info at exostar.com	| (703) 793-7800<br/>[Open a case online](https://www.myexostar.com/?page_id=32){:target="_blank"}{:rel="noopener noreferrer"}{:class="usa-link usa-link--external"}	| Other PKI Credentials |
 | [Foundation for Trusted Identity (FTI)](https://www.foundationfortrustedidentity.org/){:target="_blank"}{:rel="noopener noreferrer"}{:class="usa-link usa-link--external"}	| Kenneth Boley<br/>(210) 704-1650<br/>info at fti.org	| Sam Dibrell, Jr.<br/>(210) 704-1650	| PIV-I Credentials |
 | [IdenTrust](https://www.identrust.com/igc/){:target="_blank"}{:rel="noopener noreferrer"}{:class="usa-link usa-link--external"}	| IdenTrust Customer Support<br/>Support at IdenTrust.com<br/>(800) 748-5360	| IdenTrust Customer Support<br/>Support at IdenTrust.com<br/>(800) 748-5360	| PIV-I Credentials<br/>Other PKI Credentials
-| [WidePoint](https://orc.widepoint.com/){:target="_blank"}{:rel="noopener noreferrer"}{:class="usa-link usa-link--external"}	| Jason Holloway, Caroline Godfrey<br/>(800) 816-5548<br/>WCSC-PKIPolicy at WidePoint.com | Jim Manchester <br/>(571) 591-6338<br/>WCSC-PKIPolicy at WidePoint.com | PIV-I Credentials<br/>Other PKI Credentials |
+| [WidePoint](https://orc.widepoint.com/){:target="_blank"}{:rel="noopener noreferrer"}{:class="usa-link usa-link--external"}	| Luther Deyo, Caroline Godfrey<br/>(800) 816-5548<br/>WCSC-PKIPolicy at WidePoint.com | Jim Manchester <br/>(571) 591-6338<br/>WCSC-PKIPolicy at WidePoint.com | PIV-I Credentials<br/>Other PKI Credentials |
 
 ## Private Sector PKI Trust Framework
 
