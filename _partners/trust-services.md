@@ -55,7 +55,7 @@ These organizations operate as Federal PKI Shared Service Providers (SSPs) for f
 |-----------|:-----------:|:-----------:|:-----------:|  
 | [Department of the Treasury](https://pki.treasury.gov/about_ssp.htm){:target="_blank"}{:rel="noopener noreferrer"}{:class="usa-link"}| FPKI SSP |  Greg Elspas or<br/>Joe Gribble<br/>_DL_PKIPolicy at treasury.gov | pki.pmo at fiscal.treasury.gov or<br/>_DL_PKIPolicy at treasury.gov |  
 | Entrust Federal Shared Service Provider |	GSA SSP | Patrick Garritty<br/>(703) 901-1388 |	support at entrust.com |
-| WidePoint Federal Shared Service Provider	| GSA SSP | Jason Holloway or<br/>Caroline Godfrey<br/>(800) 816-5548<br/>WCSC-pkipolicy at widepoint.com	| Jim Manchester<br/>(800) 816-5548<br/>WCSC-pkipolicy at widepoint.com |
+| WidePoint Federal Shared Service Provider	| GSA SSP | Jason Holloway or<br/>Caroline Godfrey<br/>(800) 816-5548<br/>WCSC-PKIPolicy at WidePoint.com	| Jim Manchester<br/>(571) 816-591-6338<br/>WCSC-PKIPolicy at WidePoint.com |
 
 ## Business Identity Services
 
@@ -74,11 +74,11 @@ For each, we identify whether the services include:
 | [Exostar](https://www.exostar.com/resources/){:target="_blank"}{:rel="noopener noreferrer"}{:class="usa-link usa-link--external"} | info at exostar.com	| (703) 793-7800<br/>[Open a case online](https://www.myexostar.com/?page_id=32){:target="_blank"}{:rel="noopener noreferrer"}{:class="usa-link usa-link--external"}	| Other PKI Credentials |
 | [Foundation for Trusted Identity (FTI)](https://www.foundationfortrustedidentity.org/){:target="_blank"}{:rel="noopener noreferrer"}{:class="usa-link usa-link--external"}	| Kenneth Boley<br/>(210) 704-1650<br/>info at fti.org	| Sam Dibrell, Jr.<br/>(210) 704-1650	| PIV-I Credentials |
 | [IdenTrust](https://www.identrust.com/igc/){:target="_blank"}{:rel="noopener noreferrer"}{:class="usa-link usa-link--external"}	| IdenTrust Customer Support<br/>Support at IdenTrust.com<br/>(800) 748-5360	| IdenTrust Customer Support<br/>Support at IdenTrust.com<br/>(800) 748-5360	| PIV-I Credentials<br/>Other PKI Credentials
-| [WidePoint](https://orc.widepoint.com/){:target="_blank"}{:rel="noopener noreferrer"}{:class="usa-link usa-link--external"}	| Jason Holloway, Caroline Godfrey<br/>(800) 816-5548<br/>WCSC-Info at ORC.com | Jim Manchester <br/>(800) 816-5548<br/>PKIPolicy at ORC.com | PIV-I Credentials<br/>Other PKI Credentials |
+| [WidePoint](https://orc.widepoint.com/){:target="_blank"}{:rel="noopener noreferrer"}{:class="usa-link usa-link--external"}	| Jason Holloway, Caroline Godfrey<br/>(800) 816-5548<br/>WCSC-PKIPolicy at WidePoint.com | Jim Manchester <br/>(571) 591-6338<br/>WCSC-PKIPolicy at WidePoint.com | PIV-I Credentials<br/>Other PKI Credentials |
 
 ## Private Sector PKI Trust Framework
 
-The FPKI Policy Authority reviews the PKI trust frameworks of a small number of non-government organizations to determine whether the policies, processes, legal agreements, privacy protections, security  controls, and audit requirements are comparable with the U.S. government Federal PKI requirements. If comparable, the organizations that manage their communities’ rules act as a PKI bridge.
+The FPKI Policy Authority reviews the PKI trust frameworks of a small number of non-government organizations to determine whether the policies, processes, legal agreements, privacy protections, security controls, and audit requirements are comparable with the U.S. government Federal PKI requirements. If comparable, the organizations that manage their communities’ rules act as a PKI bridge.
 
 These organizations do not manage identities or credentials for their community directly. Services that are certified and audited by these organizations provide federated PKI identity and credentials. These services are listed above the Business credentials section.
 
@@ -86,4 +86,4 @@ These organizations do not manage identities or credentials for their community 
 |:-----------:|:-----------:|:-----------:|:-----------:|  
 | [CertiPath](https://certipath.com/services/federated-trust/){:target="_blank"}{:rel="noopener noreferrer"}{:class="usa-link usa-link--external"} | Judith Spencer<br/>(301) 974-4227	| support at certipath.com<br/>(855) 758-0075	| Aerospace and Defense<br/>International |
 | [STRAC](https://www.strac.org/pki/){:target="_blank"}{:rel="noopener noreferrer"}{:class="usa-link usa-link--external"}| Eric Epley<br/>(210) 233-5850	| Ryan Ahlfors<br/>(210) 233-5850 | State and Local |
-| [TSCP, Inc.](https://www.tscp.org/){:target="_blank"}{:rel="noopener noreferrer"}{:class="usa-link usa-link--external"} | Shauna Russell<br/>(202) 769-9114 | Andrew Michael<br/>(3) 793-7056  | Aerospace and Defense<br/>International |
+| [TSCP, Inc.](https://www.tscp.org/){:target="_blank"}{:rel="noopener noreferrer"}{:class="usa-link usa-link--external"} | Shauna Russell<br/>(202) 769-9114 | Andrew Michael<br/>(301) 793-7056  | Aerospace and Defense<br/>International |
