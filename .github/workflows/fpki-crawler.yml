@@ -5,7 +5,10 @@ name: FPKI crawler update
 on:
   # Mondays at 14:30 UTC (9:30 a.m. Eastern in winter, 10:30 a.m. in summer).
   schedule:
-    - cron: '30 14 * * 1'
+    - cron: '30 14,20 * * 1'
+    - cron: '30 2 * * 2'
+    # Keep the final slot separate so a delayed start still triggers the alert.
+    - cron: '30 14 * * 2'
   # Run workflow on the Actions tab does the same as the weekly run.
   workflow_dispatch:
 
@@ -25,30 +28,67 @@ env:
   RETRY_WAIT_SECONDS: '900'
 
 jobs:
+  plan:
+    if: github.event_name == 'workflow_dispatch' || github.repository == 'GSA/idmanagement.gov'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+    outputs:
+      run: ${{ steps.plan.outputs.run }}
+      week: ${{ steps.plan.outputs.week }}
+      run_date: ${{ steps.plan.outputs.run_date }}
+    steps:
+      - name: Check for a completed update this week
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TZ: America/New_York
+        run: |
+          week=$(date +%G-W%V)
+          echo "week=$week" >> "$GITHUB_OUTPUT"
+          echo "run_date=$(date +%F)" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            # A branch can exist after PR creation failed. Require the actual bot PR.
+            url=$(gh api "repos/$GITHUB_REPOSITORY/pulls?head=$GITHUB_REPOSITORY_OWNER:fpki-crawler/$week&base=staging&state=all" \
+              --jq '[.[] | select(.user.login == "github-actions[bot]" and (.state == "open" or .merged_at != null))][0].html_url // empty')
+            if [ -n "$url" ]; then
+              echo "Already updated this week. [Review the PR]($url)." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          fi
+          echo "run=true" >> "$GITHUB_OUTPUT"
+
   generate:
+    needs: plan
+    if: needs.plan.outputs.run == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     permissions:
       contents: read
     outputs:
       result: ${{ steps.crawl.outputs.result }}
-      week: ${{ steps.week.outputs.week }}
-      run_date: ${{ steps.week.outputs.run_date }}
-      staging: ${{ steps.week.outputs.staging }}
+      week: ${{ needs.plan.outputs.week }}
+      run_date: ${{ needs.plan.outputs.run_date }}
+      staging: ${{ steps.site.outputs.commit }}
+      failure: ${{ steps.crawl.outputs.failure }}
+      verify: ${{ steps.verify.outcome }}
+      crawl: ${{ steps.crawl.outcome }}
     steps:
+      - name: Check out the automation for this workflow revision
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/fpki-crawler
+          path: automation
+          persist-credentials: false
+
       - name: Check out the website
+        id: site
         uses: actions/checkout@v7
         with:
           ref: staging
           path: site
           persist-credentials: false
-
-      - name: Name this week's branch
-        id: week
-        run: |
-          echo "week=$(TZ=America/New_York date +%G-W%V)" >> "$GITHUB_OUTPUT"
-          echo "run_date=$(TZ=America/New_York date +%F)" >> "$GITHUB_OUTPUT"
-          echo "staging=$(git -C site rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Check out the crawler at the pinned commit
         uses: actions/checkout@v7
@@ -59,6 +99,7 @@ jobs:
           persist-credentials: false
 
       - name: Verify the root certificate and Java helper
+        id: verify
         run: |
           echo "$JAR_SHA256  crawler/py-crawler/py_crawler/data/pathbuilder-1.2.jar" | sha256sum -c -
           echo "$ROOT_SHA256  crawler/py-crawler/py_crawler/data/fcpcag2.crt" | sha256sum -c -
@@ -73,7 +114,7 @@ jobs:
           java-version: '17'
 
       - name: Install locked Python dependencies
-        run: pip install --require-hashes --no-deps -r site/.github/fpki-crawler/requirements.txt
+        run: pip install --require-hashes --no-deps -r automation/.github/fpki-crawler/requirements.txt
 
       - name: Crawl and check the result
         id: crawl
@@ -98,45 +139,47 @@ jobs:
             mkdir -p "$out"
             echo "::group::Attempt $attempt"
             started=$(date +%s)
+            date -u '+%Y-%m-%d %H:%M UTC' > "$out/started"
             if (cd crawler/py-crawler && set -o pipefail && PYTHONPATH="$PWD" OUTPUT_DIR="$out" \
-                timeout 30m python "$GITHUB_WORKSPACE/site/.github/fpki-crawler/crawl.py" 2>&1 | tee "$out/console.log"); then
+                timeout 30m python "$GITHUB_WORKSPACE/automation/.github/fpki-crawler/crawl.py" 2>&1 | tee "$out/console.log"); then
               echo "::notice title=Crawl finished::Attempt $attempt took $(( $(date +%s) - started )) seconds."
               set +e
-              python site/.github/fpki-crawler/check_run.py "$out" site/_implement/tools \
+              python automation/.github/fpki-crawler/check_run.py "$out" site/_implement/tools \
                 --inventory "$out/accepted-certificates.json" \
                 --exclusions crawler/py-crawler/exclude_thumbprints.txt "${extra[@]}" \
                 --note "Crawler ${CRAWLER_REPOSITORY}@${CRAWLER_COMMIT:0:7}. [Workflow run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})"
               code=$?
               set -e
             else
-              echo "::error title=Crawler exited with an error::$(tail -n 8 "$out/console.log" 2>/dev/null | tr '\n' ' ' | cut -c1-900)"
-              code=crashed
+              code=$?
+              echo "$code" > "$out/crawler-exit"
+              echo "::warning title=Crawl stopped::Attempt $attempt exited with status $code. See the run summary."
             fi
             echo "::endgroup::"
-            # Only a crash or broken output stops the run. A result that still needs a rerun
-            # after the last attempt opens the PR anyway, with the concerns listed at the top.
-            case "$code" in
-              0)  result=publish; break ;;
-              1)  result=fail; break ;;
-              10) result=publish ;;
-              *)  result=fail ;;
-            esac
+            # A crash, broken output or unexplained removal always blocks the PR.
+            if [ "$code" = 0 ]; then
+              result=publish
+              break
+            fi
             if [ "$attempt" -lt "$ATTEMPTS" ]; then sleep "$RETRY_WAIT_SECONDS"; fi
           done
           echo "result=$result" >> "$GITHUB_OUTPUT"
           mkdir -p "$RUNNER_TEMP/final"
           cp -R "$out/." "$RUNNER_TEMP/final/"
-          { echo "Result: **$result** after $attempt attempt(s)."; echo
-            [ -f "$out/pr-body.md" ] && cat "$out/pr-body.md"; } >> "$GITHUB_STEP_SUMMARY"
-          [ "$result" != fail ]
+          echo "Result: **$result** after $attempt attempt(s)." >> "$GITHUB_STEP_SUMMARY"
+          if [ "$result" = fail ]; then
+            python automation/.github/fpki-crawler/incident.py describe "$out" site/_implement/tools/crawler-lastrun.json
+            exit 1
+          fi
+          cat "$out/pr-body.md" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Package outputs and logs
-        if: always()
+        if: always() && steps.crawl.outputs.result != ''
         # Log and report file names contain colons, which artifact uploads reject.
         run: tar -czf "$RUNNER_TEMP/crawler-run.tar.gz" -C "$RUNNER_TEMP" $(cd "$RUNNER_TEMP" && ls -d attempt-* final 2>/dev/null)
 
       - uses: actions/upload-artifact@v7
-        if: always()
+        if: always() && steps.crawl.outputs.result != ''
         with:
           name: crawler-run
           path: ${{ runner.temp }}/crawler-run.tar.gz
@@ -147,6 +190,8 @@ jobs:
     if: needs.generate.outputs.result == 'publish'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    outputs:
+      url: ${{ steps.pr.outputs.url }}
     permissions:
       contents: write
       pull-requests: write
@@ -176,6 +221,7 @@ jobs:
           [ -n "$changed" ] && [ -z "$(comm -23 <(echo "$changed") <(echo "$allowed"))" ]
 
       - name: Commit, push the branch and open or update the PR
+        id: pr
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -214,6 +260,7 @@ jobs:
             gh pr edit "$number" --title "$title" --body-file "$body"
             echo "::notice title=PR updated::$url now shows commit $commit."
             echo "[PR #$number]($url) updated with the new commit and summary." >> "$GITHUB_STEP_SUMMARY"
+            echo "url=$url" >> "$GITHUB_OUTPUT"
             exit 0
           fi
 
@@ -234,8 +281,41 @@ jobs:
           if url="$(gh pr create --base staging --head "$branch" --title "$title" --body-file "$body")"; then
             echo "::notice title=PR opened::$url"
             echo "[PR opened]($url)." >> "$GITHUB_STEP_SUMMARY"
+            echo "url=$url" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           echo "::error title=Could not open the PR::The branch is pushed. Open the PR with the link in the run summary. If the error says Actions may not create pull requests, the repository setting is off."
           echo "Could not open the PR. [Open it here]($link): the title and description are filled in." >> "$GITHUB_STEP_SUMMARY"
           exit 1
+
+  incident:
+    needs: [plan, generate, publish]
+    # Alert immediately for setup, integrity and PR failures. Give scheduled
+    # download and validation failures the remaining slots before escalating.
+    if: >-
+      !cancelled() && needs.plan.result != 'skipped' &&
+      (github.event_name == 'schedule' || github.event.repository.has_issues) &&
+      (needs.plan.result == 'failure' || needs.publish.result == 'failure' ||
+       needs.publish.outputs.url != '' ||
+       (needs.generate.result == 'failure' &&
+        (needs.generate.outputs.crawl != 'failure' || github.event_name == 'workflow_dispatch' ||
+         github.event.schedule == '30 14 * * 2')))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/fpki-crawler
+          persist-credentials: false
+      - name: Open, refresh or resolve the crawler issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_URL: ${{ needs.publish.outputs.url }}
+          PUBLISH: ${{ needs.publish.result }}
+          FAILURE: ${{ needs.generate.outputs.failure }}
+          VERIFY: ${{ needs.generate.outputs.verify }}
+          MAINTAINER: ${{ vars.FPKI_CRAWLER_MAINTAINER }}
+        run: python3 .github/fpki-crawler/incident.py reconcile

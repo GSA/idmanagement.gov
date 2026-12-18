@@ -6,8 +6,8 @@ RUN_DIR and BASELINE_DIR each hold the three crawler files. BASELINE_DIR is what
 website publishes now. Writes summary.json and pr-body.md to --out (default RUN_DIR).
 
 A published certificate that is gone must be explained: it expired, the crawler rejected it,
-or its issuer's signed revocation list lists it. Unexplained removals ask for a rerun. If the
-rerun still has them, the PR opens anyway and lists them under "Check before merging".
+or its issuer's signed revocation list lists it. Unexplained removals ask for a rerun. Only a
+clean check allows a pull request. Review notes alone do not block publication.
 
 Exit codes: 0 publish, 10 rerun, 1 fail.
 """
@@ -438,7 +438,7 @@ def main():
         print('removed:', entry['subject'], '|', entry['reason'])
     if os.environ.get('GITHUB_ACTIONS'):
         # Annotations are readable on public repositories without signing in.
-        # Only a fail stops the run. Anything else opens the PR, with any concerns listed in it.
+        # A rerun blocks publication until a later attempt passes.
         reasons = summary['problems'] + summary['rerun_reasons'] + summary['review_reasons']
         level = 'error' if summary['outcome'] == 'fail' else 'warning' if reasons else 'notice'
         print(f"::{level} title=Check result: {summary['outcome']}::"
