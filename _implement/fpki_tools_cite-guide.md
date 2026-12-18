@@ -171,7 +171,7 @@ The FPKIMA has developed [draft Common PQC Certificate and CRL Profiles]({{site.
 | BRAWL Test Partner CA p7cs | p7c URLs |
 | ------------ | ----------- |
 | CertiPath | SIA:http://testpki.certipath.io/sia/IssuedBy-CertiPathPQCTestBridge.p7c AIA:http://testpki.certipath.io/aia/CertiPathPQCTestBridge.p7c |
-| OGP | SIA:http://repo.ogp-experiment.us/fpki/caCertsIssuedByTestGSACARHCS.p7c AIA:http://repo.ogp-experiment.us/fpki/caCertsIssuedToTestGSACARHCS.p7c |
+| OGP | SIA:http://repo.ogp-experiment.us/fpki/caCertsIssuedByTestGSACARHCS.p7c <br> AIA:http://repo.ogp-experiment.us/fpki/caCertsIssuedToTestGSACARHCS.p7c |
 
 
 ## Appendix A - Test Policy Object Identifiers
@@ -317,13 +317,9 @@ See [Federal PKI Federal Common Policy](#federal-pki-federal-common-policy){:cla
 
 | Test OID                    | Policy                 | Production OID     |
 | --------------------------- | ---------------------- | ------------------ |
-| 2.16.840.1.114412.99.4.1.1 | DigiCert Level 1 Client Certificate - Personal | 2.16.840.1.114412.4.1.1 |
-| 2.16.840.1.114412.99.4.1.2 | DigiCert Level 1 Client Certificate - Enterprise | 2.16.840.1.114412.4.1.2 |
+| 2.16.840.1.114412.99.1.11 | DigiCert Level 1 Client Certificate - Personal | 2.16.840.1.114412.1.11 |
 | 2.16.840.1.114412.99.4.2 | DigiCert Level 2 Client Certificate - Basic | 2.16.840.1.114412.4.2 |
-| 2.16.840.1.114412.99.4.3.1 | DigiCert Level 3 Client Certificate - US - Medium | 2.16.840.1.114412.4.3.1 |  
 | 2.16.840.1.114412.99.4.3.2 | DigiCert Level 3 Client Certificate - CBP - Medium | 2.16.840.1.114412.4.3.2 |
-| 2.16.840.1.114412.99.4.4.1 | Digicert Level 4 Client Certificate - US - Hardware | 2.16.840.1.114412.4.4.1 |
-| 2.16.840.1.114412.99.4.4.2 | Digicert Level 4 Client Certificate - CBP - Hardware | 2.16.840.1.114412.4.4.2 |
 
 #### Exostar
 
