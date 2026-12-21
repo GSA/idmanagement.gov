@@ -22,7 +22,7 @@
 - orderNumber: 0
   initialState:
   delay: 10000
-  heroHeading: FICAM Drives Federal Quantum Readiness
+  heroHeading: FICAM Drives Federal Quantum Transition
   heroText: Implementing quantum-resistant cryptographic standards that protect digital identities against future quantum computing capabilities.  
   actionButtonText: Learn more about Post Quantum Cryptography
   actionLocation: pqc/
