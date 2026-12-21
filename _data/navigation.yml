@@ -4,7 +4,7 @@ arch:
     href: /arch/
   - text: Post Quantum Cryptography
     href: /pqc/
-  - text: Phase 2
+  - text: Quantum PKI
     href: /quantum-pki/
   - text: Zero Trust Alignment
     href: /zero-trust/
