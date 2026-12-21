@@ -30,7 +30,7 @@ subnav:
 Prepared By: The FPKI Technical Working Group (TWG)  <br>
 An FPKI Policy Authority Working Group
 
-Updated: April 21, 2026 <br>
+Updated: December 18, 2026 <br>
 
 ## Overview
 
@@ -142,27 +142,37 @@ The FPKIMA has developed [draft Common PQC Certificate and CRL Profiles]({{site.
 | ------------ | ----------- | ----------- | 
 | Test FCPCA G2 | http://cite.fpki.gov/fcpca/caCertsIssuedByTestfcpcag2.p7c | http://cite.fpki.gov/fcpca/caCertsIssuedToTestfcpcag2.p7c |
 | Test FBCA G5 | http://cite.fpki.gov/bridge/caCertsIssuedByTestfbcag5.p7c | http://cite.fpki.gov/bridge/caCertsIssuedToTestfbcag5.p7c |
-| Test FBCA G4 | http://cite.fpki.gov/bridge/caCertsIssuedByTestfbcag4.p7c | http://cite.fpki.gov/bridge/caCertsIssuedToTestfbcag4.p7c |
 | Dev FCPCA D1 | http://repo.brawl.fpki-lab.gov/fcpca/caCertsIssuedByDevfcpcaD1.p7c | http://repo.brawl.fpki-lab.gov/fcpca/caCertsIssuedToDevfcpcaD1.p7c |
 | Dev FBCA D1 | http://repo.brawl.fpki-lab.gov/bridge/caCertsIssuedByDevfbcaD1.p7c | http://repo.brawl.fpki-lab.gov/bridge/caCertsIssuedToDevfbcaD1.p7c |
 
 | Test Partner CRLs | CRL URL |
 | ------------ | ----------- |
 | Treasury | http://devpki.treasury.gov/Dev_US_Treasury_Root_CA.crl |
-| DoD | http://crl.nit.disa.mil/crl/DODJITCINTEROPERABILITYROOTCA2.crl http://crl.nit.disa.mil/crl/DODJITCINTEROPERABILITYROOTCA3.crl |
+| DoD | http://crl.nit.disa.mil/crl/DODJITCINTEROPERABILITYROOTCA3.crl |
 | Entrust SSP | http://dsspweb.managed.entrust.com/CRLs/EMSDemoFRootCA2.crl | 
-| WidePoint SSP | http://testcrl-server.orc.com/CRLs/WPSSPIntTESTCA.crl |
+| WidePoint SSP | http://testcrl-server.orc.com/CRLs/WPSSPIntTESTCA.crl <br> http://testcrl-server.orc.com/CRLs/WPTESTSSPIntCA2.crl |
 | WidePoint NFI | http://testcrl-server.orc.com/CRLs/WIDEPOINTTESTNFIROOT2.crl |
 | XTEC SSP |  http://crl.xcacompacttest.xpki.com/CRLs/XTec_SSP_Test_Root_CA_1.crl |
 
 | Test Partner CA p7cs | p7c URLs |
 | ------------ | ----------- |
-| Treasury | SIA:http://devpki.treasury.gov/devroot_sia.p7c AIA:http://devpki.treasury.gov/cacertsissuedtodevtrca.p7c |
-| DoD | SIA:http://crl.nit.disa.mil/issuedby/DODJITCINTEROPERABILITYROOTCA2_IB.p7c AIA:http://crl.nit.disa.mil/issuedto/DODJITCINTEROPERABILITYROOTCA2_IT.p7c SIA:http://crl.nit.disa.mil/issuedby/DODJITCINTEROPERABILITYROOTCA3_IB.p7c AIA:http://crl.nit.disa.mil/issuedto/DODJITCINTEROPERABILITYROOTCA3_IT.p7c |
+| Treasury | SIA:http://devpki.treasury.gov/devroot_sia.p7c <br> AIA:http://devpki.treasury.gov/cacertsissuedtodevtrca.p7c |
+| DoD | SIA:http://crl.nit.disa.mil/issuedby/DODJITCINTEROPERABILITYROOTCA3_IB.p7c AIA:http://crl.nit.disa.mil/issuedto/DODJITCINTEROPERABILITYROOTCA3_IT.p7c |
 | Entrust SSP | SIA:http://dsspweb.managed.entrust.com/SIA/CAcertsIssuedByEMSDemoFRootCA.p7c AIA:http://dsspweb.managed.entrust.com/AIA/CertsIssuedToEMSDemoFRootCA.p7c |
-| WidePoint SSP | SIA:http://testcrl-server.orc.com/caCerts/caCertsIssuedByWPSSPIntTESTCA.p7c AIA:http://testcrl-server.orc.com/caCerts/caCertsIssuedToWPSSPIntTESTCA.p7c |
-| WidePoint NFI | SIA:http://testcrl-server.orc.com/caCerts/caCertsIssuedByWIDEPOINTTESTNFIROOT2.p7c AIA:http://testcrl-server.orc.com/caCerts/caCertsIssuedToWIDEPOINTTESTNFIROOT2.p7c |
+| WidePoint SSP | SIA:http://testcrl-server.orc.com/caCerts/caCertsIssuedByWPSSPIntTESTCA.p7c<br>AIA:http://testcrl-server.orc.com/caCerts/caCertsIssuedToWPSSPIntTESTCA.p7c<br>SIA:http://testcrl-server.orc.com/caCerts/caCertsIssuedByWPTESTSSPIntCA2.p7c <br> AIA:http://testcrl-server.orc.com/caCerts/caCertsIssuedToWPTESTSSPIntCA2.p7c |
+| WidePoint NFI | SIA:http://testcrl-server.orc.com/caCerts/caCertsIssuedByWIDEPOINTTESTNFIROOT2.p7c <br> AIA:http://testcrl-server.orc.com/caCerts/caCertsIssuedToWIDEPOINTTESTNFIROOT2.p7c |
 | XTEC SSP | SIA:http://aia.xcacompacttest.xpki.com/AIA/IssuedCertsByXTec_SSP_Test_Root_CA_1.p7c AIA:http://aia.xcacompacttest.xpki.com/AIA/IssuedCertsforXTec_SSP_Test_Root_CA_1.p7c |
+
+| BRAWL Test Partner CRLs | CRL URL |
+| ------------ | ----------- |
+| CertiPath | http://testpki.certipath.io/crl/CertiPathPQCTestBridge.crl |
+| OGP | http://repo.ogp-experiment.us/fpki/TestGSACARHCS.crl |
+
+| BRAWL Test Partner CA p7cs | p7c URLs |
+| ------------ | ----------- |
+| CertiPath | SIA:http://testpki.certipath.io/sia/IssuedBy-CertiPathPQCTestBridge.p7c AIA:http://testpki.certipath.io/aia/CertiPathPQCTestBridge.p7c |
+| OGP | SIA:http://repo.ogp-experiment.us/fpki/caCertsIssuedByTestGSACARHCS.p7c <br> AIA:http://repo.ogp-experiment.us/fpki/caCertsIssuedToTestGSACARHCS.p7c |
+
 
 ## Appendix A - Test Policy Object Identifiers
 
@@ -275,22 +285,6 @@ The table below lists the current test to production OID equivalent used by the 
 | 2.16.840.1.101.3.2.1.48.251 | APL test lab Golden PIV-I Digital Signature | N/A |
 | 2.16.840.1.101.3.2.1.48.252 | APL test lab Golden PIV-I Content Signing | N/A |
 
-#### Government Printing Office (GPO)
-
-| Test OID                    | Policy                 | Production OID     |
-| --------------------------- | ---------------------- | ------------------ |
-| 2.16.840.1.101.3.2.1.48.37 | id-gpo-certpcy-mediumAssurance | 2.16.840.1.101.3.2.1.17.1 |
-| N/A | id-gpo-certpcy-mediumHardware | 2.16.840.1.101.3.2.1.17.2 |
-| N/A | id-gpo-certpcy-devices | 2.16.840.1.101.3.2.1.17.3 |
-
-#### U.S. Patent and Trademark Office (USPTO)
-
-| Test OID                    | Policy                 | Production OID     |
-| --------------------------- | ---------------------- | ------------------ |
-| 2.16.840.1.101.3.2.1.48.66 | id-pto-basic-2003 | 2.16.840.1.101.3.2.1.2.7 |
-| 2.16.840.1.101.3.2.1.48.67 | id-pto-medium-2003 | 2.16.840.1.101.3.2.1.2.8 |
-| 2.16.840.1.101.3.2.1.48.65 | id-pto-mediumHardware | 2.16.840.1.101.3.2.1.2.9 |
-
 #### National Aeronautics and Space Administration (NASA)
 
 | Test OID                    | Policy                 | Production OID     |
@@ -323,23 +317,9 @@ See [Federal PKI Federal Common Policy](#federal-pki-federal-common-policy){:cla
 
 | Test OID                    | Policy                 | Production OID     |
 | --------------------------- | ---------------------- | ------------------ |
-| 2.16.840.1.114412.99.4.1.1 | DigiCert Level 1 Client Certificate - Personal | 2.16.840.1.114412.4.1.1 |
-| 2.16.840.1.114412.99.4.1.2 | DigiCert Level 1 Client Certificate - Enterprise | 2.16.840.1.114412.4.1.2 |
+| 2.16.840.1.114412.99.1.11 | DigiCert Level 1 Client Certificate - Personal | 2.16.840.1.114412.1.11 |
 | 2.16.840.1.114412.99.4.2 | DigiCert Level 2 Client Certificate - Basic | 2.16.840.1.114412.4.2 |
-| 2.16.840.1.114412.99.4.3.1 | DigiCert Level 3 Client Certificate - US - Medium | 2.16.840.1.114412.4.3.1 |  
 | 2.16.840.1.114412.99.4.3.2 | DigiCert Level 3 Client Certificate - CBP - Medium | 2.16.840.1.114412.4.3.2 |
-| 2.16.840.1.114412.99.4.4.1 | Digicert Level 4 Client Certificate - US - Hardware | 2.16.840.1.114412.4.4.1 |
-| 2.16.840.1.114412.99.4.4.2 | Digicert Level 4 Client Certificate - CBP - Hardware | 2.16.840.1.114412.4.4.2 |
-| 2.16.840.1.113733.1.7.21.1.1 | Class 1-VTN SSP-rudimentary | 2.16.840.1.113733.1.7.23.1.1.1 |
-| 2.16.840.1.113733.1.7.21.2.1 | Class 2-VTN SSP-basic | 2.16.840.1.113733.1.7.23.2.1.1 |
-| 2.16.840.1.113733.1.7.21.3.6 | Class 3-VTN SSP-medium | 2.16.840.1.113733.1.7.23.3.1.6 |
-| 2.16.840.1.113733.1.7.21.3.7 | Class 3-VTN SSP-mediumHardware | 2.16.840.1.113733.1.7.23.3.1.7 |
-| 2.16.840.1.113733.1.7.21.3.8 | Class 3-VTN SSP-Devices | 2.16.840.1.113733.1.7.23.3.1.8 |
-| 2.16.840.1.113733.1.7.21.3.13 | Class 3-VTN SSP-PIV-I Hardware | 2.16.840.1.113733.1.7.23.3.1.13 |
-| 2.16.840.1.113733.1.7.21.3.14 | Class 3-VTN SSP-Medium CBP | 2.16.840.1.113733.1.7.23.3.1.14 |
-| 2.16.840.1.113733.1.7.21.3.15 | Class 3-VTN SSP-Medium Hardware CBP | 2.16.840.1.113733.1.7.23.3.1.15 |
-| 2.16.840.1.113733.1.7.21.3.17 | Class 3-VTN SSP-PIV-I CardAuth | 2.16.840.1.113733.1.7.23.3.1.17 |
-| 2.16.840.1.113733.1.7.21.3.20 | Class 3-VTN SSP-PIV-I ContentSigning | 2.16.840.1.113733.1.7.23.3.1.20 |
 
 #### Exostar
 
@@ -401,14 +381,6 @@ See [Federal PKI Federal Common Policy](#federal-pki-federal-common-policy){:cla
 
 
 ### Commercial PKI Bridge Test OIDs
-
-#### SAFE Bio-Pharma Bridge
-
-| Test OID                    | Policy                 | Production OID     |
-| --------------------------- | ---------------------- | ------------------ |
-| N/A | Safe basic | 1.3.6.1.4.1.23165.1.1 |
-| N/A | Safe med software | 1.3.6.1.4.1.23165.1.2 |
-| N/A | Safe med HW | 1.3.6.1.4.1.23165.1.3 |
 
 #### CertiPath Bridge
 
