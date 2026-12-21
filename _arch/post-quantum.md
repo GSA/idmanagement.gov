@@ -41,7 +41,7 @@ GSA’s PQC experimentation aligns with federal priorities to prepare for the ad
   </div>
 </div>
 
-Phase 1 piloted next-generation PIV technology to improve secure digital identity, with a focus on secure, quantum-resilient issuance and management of PIV credentials. It involved testing the use of 3K, 4K, ED25519, X25519, Dilithium 4, 5, and 6 algorithms for PIV credential issuance, authentication, digital signing, and full certificate lifecycle management.
+<!-- Phase 1 piloted next-generation PIV technology to improve secure digital identity, with a focus on secure, quantum-resilient issuance and management of PIV credentials. It involved testing the use of 3K, 4K, ED25519, X25519, Dilithium 4, 5, and 6 algorithms for PIV credential issuance, authentication, digital signing, and full certificate lifecycle management. -->
 
 ## **Phase 2**
 
@@ -54,7 +54,7 @@ Phase 1 piloted next-generation PIV technology to improve secure digital identit
   </div>
 </div>
 
-Phase 2 seeks to deliver a deployable, standards-aligned, PQC PKI CA service blueprint and an operational pilot that can scale across agencies while maintaining compatibility with Federal PKI trust expectations and existing PIV workflows.
+<!-- Phase 2 seeks to deliver a deployable, standards-aligned, PQC PKI CA service blueprint and an operational pilot that can scale across agencies while maintaining compatibility with Federal PKI trust expectations and existing PIV workflows. -->
 
 ## FPKI Bridge & Root Authority Working Lab
 
