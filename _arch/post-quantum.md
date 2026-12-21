@@ -50,7 +50,7 @@ GSA’s PQC experimentation aligns with federal priorities to prepare for the ad
   <div class="usa-alert__body">
     <h4 class="usa-alert__heading">Complete</h4>
     <p class="usa-alert__text">
-      Click <a href="{{site.baseurl}}/quantum-pki/">here</a> to review the executive summary for Phase 2.</a>.
+      Click <a href="{{site.baseurl}}/quantum-pki/"  target="_blank">here</a> to review the executive summary for Phase 2.
     </p>
   </div>
 </div>
