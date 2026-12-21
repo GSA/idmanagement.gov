@@ -45,11 +45,11 @@ GSA’s PQC experimentation aligns with federal priorities to prepare for the ad
 
 ## **Phase 2**
 
-<div class="usa-alert usa-alert--warning">
+<div class="usa-alert usa-alert--success">
   <div class="usa-alert__body">
-    <h4 class="usa-alert__heading">In Progress</h4>
+    <h4 class="usa-alert__heading">Complete</h4>
     <p class="usa-alert__text">
-      Agencies interested in learning more about the ongoing Phase 2 experimentation should contact <a href="mailto:icam@gsa.gov">icam@gsa.gov</a>.
+      Click <a href="https://www.idmanagement.gov/quantum-pki/">here</a> to review the executive summary for Phase 2.</a>.
     </p>
   </div>
 </div>
