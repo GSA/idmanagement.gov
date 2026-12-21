@@ -37,7 +37,7 @@ GSA’s PQC experimentation aligns with federal priorities to prepare for the ad
   <div class="usa-alert__body">
     <h4 class="usa-alert__heading">Complete</h4>
     <p class="usa-alert__text">
-      OGP published its <a href="https://www.idmanagement.gov/experiments/gsa-pqc-experiment/" target="_blank">findings from Phase 1</a> of the PQC experiment in June 2025.
+      OGP published its <a href="{{site.baseurl}}/gsa-pqc-experiment/" target="_blank">findings from Phase 1</a> of the PQC experiment in June 2025.
     </p>
   </div>
 </div>
@@ -50,7 +50,7 @@ GSA’s PQC experimentation aligns with federal priorities to prepare for the ad
   <div class="usa-alert__body">
     <h4 class="usa-alert__heading">Complete</h4>
     <p class="usa-alert__text">
-      Click <a href="https://www.idmanagement.gov/quantum-pki/">here</a> to review the executive summary for Phase 2.</a>.
+      Click <a href="{{site.baseurl}}/quantum-pki/">here</a> to review the executive summary for Phase 2.</a>.
     </p>
   </div>
 </div>
