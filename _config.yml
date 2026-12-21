@@ -49,7 +49,7 @@ primary_navigation:
         url: /arch/
       - name: Post Quantum Cryptography
         url: /pqc/
-      - name: "Quantum PKI: Phase 2"
+      - name: Quantum PKI
         url: /quantum-pki/
       - name: Zero Trust
         url: /zero-trust/
