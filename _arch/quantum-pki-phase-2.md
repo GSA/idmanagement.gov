@@ -1,7 +1,7 @@
 ---
 layout: page
 collection: arch
-title: "PQC Phase 2 Quantum PKI"  
+title: "Quantum PKI"  
 permalink: /quantum-pki/
 pubdate: November 2026
 division: Federal Identity and Cybersecurity Division

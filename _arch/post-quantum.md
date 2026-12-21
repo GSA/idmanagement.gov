@@ -1,7 +1,7 @@
 ---
 layout: page
 collection: arch
-title:  FICAM Drives Federal Quantum Readiness
+title:  FICAM Drives Federal Quantum Transition
 permalink: /pqc/
 sidenav: arch
 sticky_sidenav: true
