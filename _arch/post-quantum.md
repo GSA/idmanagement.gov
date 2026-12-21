@@ -50,7 +50,7 @@ GSA’s PQC experimentation aligns with federal priorities to prepare for the ad
   <div class="usa-alert__body">
     <h4 class="usa-alert__heading">Complete</h4>
     <p class="usa-alert__text">
-      Click <a href="{{site.baseurl}}/quantum-pki/"  target="_blank">here</a> to review the executive summary for Phase 2.
+      Click <a href="{{site.baseurl}}/quantum-pki/">here</a> to review the executive summary for Phase 2.
     </p>
   </div>
 </div>
@@ -61,4 +61,4 @@ GSA’s PQC experimentation aligns with federal priorities to prepare for the ad
 
 Federal PKI has recently introduced the Bridge & Root Authority Working Lab (BRAWL). The initial iteration of BRAWL facilitates partner PQC experiments by providing a ML-DSA-87 self-signed Root CA certificate and Bridge CA from which PKI issuing partners can request intermediate CA certificates, issuing CA certificates, or cross-certificates. This allows PKI partners to conduct end entity certificate PQC tests (e.g., application usage, processing times, etc.) with full path discovery and validation capabilities, as expected in a PQC pure FPKI environment.
 
-Please see [this link](https://www.idmanagement.gov/implement/fpkicite/) for additional information to include the [FPKI draft PQC certificate and CRL profiles](https://www.idmanagement.gov/docs/fpki-x509-cert-profile-common-pqc.pdf) as well as contact information for requesting a CA certificate from BRAWL.
+Please see [this link]({{site.baseurl}}/implement/fpkicite/){:rel="noopener noreferrer"}{:class="usa-link"} for additional information to include the [FPKI draft PQC certificate and CRL profiles]({{site.baseurl}}/docs/fpki-x509-cert-profile-common-pqc.pdf){:rel="noopener noreferrer"}{:class="usa-link"} as well as contact information for requesting a CA certificate from BRAWL.
