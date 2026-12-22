@@ -613,7 +613,8 @@ Subject:  FPKI System Notification - System Name
 To add a new year, first copy a previous year's code and pasting it above the previous years entry, but below the current: from coment 
 to coment, update the year to the current year (if not in the new year yet), and update the aria-contols, and div id of the same name, 
 but incrementing them both by +1, this completed the preious year entry. Then update the year inside the aria-controls tag, and update the
-nnd-last variable to the new year. This will complete updating this code, the reason this is done this way is to provide the most flexibility
+nnd-last variable to the new year. To adjust the older range, update the nnd.last variable to the Older Notification section to the year of the last visible 
+accordion, just before the Older accordion. This will complete updating this code, the reason this is done this way is to provide the most flexibility
 and configurability on these notifications and to keep them front of mind and keep a human in the loop. This also helps with Knowing your Content/Data. -->
 <!-- start of notifications accordion  -->
 <div class="usa-accordion usa-accordion--bordered">
