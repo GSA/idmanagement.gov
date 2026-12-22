@@ -1060,7 +1060,7 @@ The following certificates are published in the Federal Common Policy CA certifi
 
 | Certificate Attribute | Value |
 | :--------  | :-------- |
-| Distinguished Name | CN= XTec SSP Root CA 1, OU= Certification Authorities, O=XTec Incorporated, C=US |
+| Distinguished Name | CN=XTec SSP Root CA 1, OU=Certification Authorities, O=XTec Incorporated, C=US |
 | Validity | November 30, 2026 to November 30, 2036  |
 | Serial Number | 562d882fbefc16bd86fcea334ba93d17 |
 | SHA-1 Thumbprint | 4463679e687764871bd3c4ffcbb1dd8deaafc275 |
