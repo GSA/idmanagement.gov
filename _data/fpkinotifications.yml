@@ -62,7 +62,7 @@
   ee_cdp_uri: N/A
   ee_ocsp_uri: http://pki.treasury.gov/US_Treasury_Root_CA.crl
 
-- notice_date: December 9, 2025
+- notice_date: December 9, 2026
   change_type: CA Certificate Revocation
   system: FPKI Trust Infrastructure - Federal Bridge CA G4
   change_description: The Federal Bridge CA G4 revoked a cross-certificate to the WidePoint NFI Root 2 CA.
@@ -77,7 +77,7 @@
   ee_cdp_uri: N/A
   ee_ocsp_uri: N/A
 
-- notice_date: December 9, 2025
+- notice_date: December 9, 2026
   change_type: CA Certificate Revocation
   system: FPKI Trust Infrastructure - Federal Bridge CA G4
   change_description: The Federal Bridge CA G4 revoked a certificate to the STRAC Bridge Root Certification Authority.
@@ -92,7 +92,7 @@
   ee_cdp_uri: N/A
   ee_ocsp_uri: http://pki.strac.org/bridge/crl/STRACBridgeRootCA.crl
 
-- notice_date: December 9, 2025
+- notice_date: December 9, 2026
   change_type: CA Certificate Revocation
   system: FPKI Trust Infrastructure - Federal Bridge CA G4
   change_description: The Federal Bridge CA G4 revoked a certificate to IdenTrust Global Common Root CA 1.
@@ -107,7 +107,7 @@
   ee_cdp_uri: N/A
   ee_ocsp_uri: N/A
   
-- notice_date: December 9, 2025
+- notice_date: December 9, 2026
   change_type: CA Certificate Revocation
   system: FPKI Trust Infrastructure - Federal Bridge CA G4
   change_description: The Federal Bridge CA G4 revoked a certificate to the DigiCert Federated ID L3 CA.
@@ -122,7 +122,7 @@
   ee_cdp_uri: N/A
   ee_ocsp_uri: N/A
 
-- notice_date: December 9, 2025
+- notice_date: December 9, 2026
   change_type: CA Certificate Revocation
   system: FPKI Trust Infrastructure - Federal Bridge CA G4
   change_description: The Federal Bridge CA G4 revoked a cross certificate to the DigiCert Federated ID CA - G2.
