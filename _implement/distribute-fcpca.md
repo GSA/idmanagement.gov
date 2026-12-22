@@ -945,11 +945,20 @@ The following certificates are published in the Federal Common Policy CA certifi
 | Certificate Attribute | Value |
 | :--------  | :-------- |
 | Distinguished Name | OU=US Treasury Root CA, OU=Certification Authorities, OU=Department of the Treasury, O=U.S. Government, C=US |
-| Validity | January 7, 2025 to January 7, 2028 |
-| Serial Number | 26dfcc2930c52fd5d909c228dbeab3ea057b4ad7 |
-| SHA-1 Thumbprint | acf3948806eda1ea966a4d484f7ce0d1b7bbce20 |
-| SHA-256 Thumbprint | 3927ed6e8e16f782d8106ed877d0d14fd1173f01938369b0052d036d992c177b |
-| Download Location | Click [here]({{site.baseurl}}/implement/certs/US_Treasury_Root_CA.cer){:class="usa-link"}|
+| Validity | December 15, 2026 to December 15, 2036 |
+| Serial Number | 008951f3a1aeb470b7aaf2776fd1832868 |
+| SHA-1 Thumbprint | aefe9e191702f63ce61cc1cbdd23cd8b2b94618e |
+| SHA-256 Thumbprint | 54b6796a310fca315b461ad056519c0d466d9ecf652a51565f8d9c94342303b6 |
+| Download Location | Click [here]({{site.baseurl}}/implement/certs/US_Treasury_Root_CA_rekey.cer){:class="usa-link"}|
+
+| Certificate Attribute | Value |
+| :--------  | :-------- |
+| Distinguished Name | OU=US Treasury Root CA, OU=Certification Authorities, OU=Department of the Treasury, O=U.S. Government, C=US |
+| Validity | December 15, 2026 to June 30, 2030 |
+| Serial Number | 7951b699337381484e0e2ecf12a2a6df |
+| SHA-1 Thumbprint | 4179c32e20ae4f7c2818b80e2229cf26c30cb552 |
+| SHA-256 Thumbprint | 089c8e9952ef123a8f7efdd4e9300d52ea244091d202232dee80986c3455a749 |
+| Download Location | Click [here]({{site.baseurl}}/implement/certs/US_Treasury_Root_CA_renewal.cer){:class="usa-link"}|
 
 #### Issued to: DigiCert Federal SSP Intermediate CA - G6 (Maintenance Mode)
 
