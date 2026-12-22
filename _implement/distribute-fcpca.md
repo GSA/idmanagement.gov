@@ -895,6 +895,7 @@ The following certificates are published in the Federal Common Policy CA certifi
 - [Issued to: WidePoint ORC SSP CA 5](#issued-to-widepoint-orc-ssp-ca-5){:class="usa-link"}
 - [Issued to: WidePoint SSP Intermediate CA](#issued-to-widepoint-ssp-intermediate-ca){:class="usa-link"}
 - [Issued to: WidePoint SSP Intermediate CA](#issued-to-widepoint-ssp-intermediate-ca-2){:class="usa-link"}
+- [Issued to: XTec SSP Root CA](#issued-to-xtec-ssp-root-ca-1){:class="usa-link"}
 
 {% include alert-warning.html content="**Important!** To ensure PIV credentials are accepted by systems that are unable to perform dynamic path validation, you'll need to distribute additional intermediate CA certificates. Learn more on our [Frequently Asked Questions](#frequently-asked-questions){:class=\"usa-link\"} page." %}
 
@@ -1054,6 +1055,17 @@ The following certificates are published in the Federal Common Policy CA certifi
 | SHA-1 Thumbprint | 9ddaea4fa63e9813b04ae4918e438d69ccdfdadd |
 | SHA-256 Thumbprint | 8b501cc59de687dee540b809d5ddbc9e81719d8aecf7139b21d3f4271ea82447 |
 | Download Location | Click [here]({{site.baseurl}}/implement/certs/WidePoint_SSP_Intermediate_CA_2.cer){:class="usa-link"}|
+
+#### Issued to: XTec SSP Root CA 1
+
+| Certificate Attribute | Value |
+| :--------  | :-------- |
+| Distinguished Name | CN= XTec SSP Root CA 1, OU= Certification Authorities, O=XTec Incorporated, C=US |
+| Validity | November 30, 2026 to November 30, 2036  |
+| Serial Number | 562d882fbefc16bd86fcea334ba93d17 |
+| SHA-1 Thumbprint | 4463679e687764871bd3c4ffcbb1dd8deaafc275 |
+| SHA-256 Thumbprint | 2d2bd92f98386933acc284d6552b8129d9d8e7fff19986c43112fa6de2813362 |
+| Download Location | Click [here]({{site.baseurl}}/implement/certs/XTec_SSP_Root_CA_1.cer){:class="usa-link"}|
 
 ### Certificates issued to the Federal Common Policy CA
 
