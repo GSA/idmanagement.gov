@@ -741,7 +741,7 @@ and configurability on these notifications and to keep them front of mind and ke
    <div class="usa-width-one-whole">
       {% for notification in site.data.fpkinotifications %}
         {% assign nnd = notification.notice_date | split:" " %}
-        {% if nnd.last < '2024' %}
+        {% if nnd.last < '2025' %}
         <ul class="usa-unstyled-list">
           <li><strong>Notice Date: </strong>{{ notification.notice_date }} </li>
           <li><strong>System:</strong> {{ notification.system }} </li>
