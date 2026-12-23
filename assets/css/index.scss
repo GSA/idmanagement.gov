@@ -103,6 +103,10 @@
 .usa-layout-docs h1 {
   color:#005ea2;
 }
+#main-content h1 {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #e5e5e5;
+}
 .usa-layout-docs h2 {
   color:#005ea2;
 }
@@ -171,11 +175,28 @@
 }
 
 
+// .usa-hero {
+//   //background-image: asset_url("new-header-graphic.png");
+//   background-image: url("{{site.baseurl}}/assets/images/new-background-30-fade.webp");
+//   background-position: 50%;
+//   background-size: cover;
+//   // height: 380px;
+//   height: auto;
+//   margin: 0px;
+// }
+// DESKTOP HERO: viewport widths of 1650px and above.
+// Shared background rules also apply to tablet and mobile overrides below.
+// Cover the full hero at every width; the badge uses an independent centered layer.
 .usa-hero {
-  //background-image: asset_url("new-header-graphic.png");
-  background-image: url("{{site.baseurl}}/assets/images/new-background-30-fade.webp");
-  background-position: 50%;
-  background-size: cover;
+  // Use the full artwork canvas without padded edges.
+  // Cover fills the hero while preserving image proportions.
+  background-color: #003C71;
+  background-image: url("{{site.baseurl}}/assets/images/hero/idm-hero-badge.svg"), url("{{site.baseurl}}/assets/images/hero/idm-hero-background-desktop.svg");
+  // Separate badge layer stays vertically centered as the full-width background crops.
+  background-position: right 7% center, center center;
+  background-repeat: no-repeat;
+  // Add 16px to the badge height and width; its square aspect ratio stays intact.
+  background-size: auto calc(84% + 16px), cover;
   // height: 380px;
   height: auto;
   margin: 0px;
@@ -194,20 +215,41 @@
   right: 30px;
   z-index: 99;
   font-size: 18px;
-  border: 1px;
+  border: 1px solid #FFFFFF;
   outline: none;
-  background-color: #00bde3; 
-  // color: black;
-  color: #212121;
-  font-weight:600;
+  background-color: var(--gsa-blue);
+  color: #E5B548;
+  font-weight:900;
   cursor: pointer;
-  padding: 15px;
+  width: 64px;
+  height: 64px;
+  padding: 16px;
   border-radius: 100%;
 }
+.gsa-back-to-top.shadow-3 {
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
+}
+.gsa-back-to-top-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  // Thicken the rendered icon outside its mask so the added weight isn't clipped.
+  filter: drop-shadow(1px 0 0 currentColor) drop-shadow(-1px 0 0 currentColor) drop-shadow(0 1px 0 currentColor) drop-shadow(0 -1px 0 currentColor);
+}
+.gsa-back-to-top-icon::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: currentColor;
+  mask: url("{{ '/assets/img/usa-icons/arrow_upward.svg' | relative_url }}") center / contain no-repeat;
+  -webkit-mask: url("{{ '/assets/img/usa-icons/arrow_upward.svg' | relative_url }}") center / contain no-repeat;
+}
 
-// Back-to-top button hover background color
-.gsa-back-to-top:hover {
-  background-color: #555;
+// Back-to-top button hover and keyboard focus text color.
+.gsa-back-to-top:hover,
+.gsa-back-to-top:focus-visible {
+  background-color: var(--gsa-gray);
   color:#ffffff;
 }
 
@@ -284,6 +326,94 @@
 }
 
 // Sticky Navigation fix
+.usa-sidenav > .usa-sidenav__item > .usa-current {
+  background-color: #f0f0f0;
+  color: #005ea2;
+}
+.site-sidenav-toggle {
+  display: block;
+  position: relative;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 2.25rem 0.5rem 1rem;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.site-sidenav-toggle[aria-expanded="false"]::before {
+  content: "+";
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.375rem;
+  font-weight: 400;
+  line-height: 1;
+}
+.site-sidenav-toggle:focus-visible {
+  outline: 3px solid #2491ff;
+  outline-offset: -3px;
+}
+.usa-sidenav .usa-sidenav__sublist.site-sidenav-process {
+  position: relative;
+  padding: 8px 0 12px;
+  margin: 0;
+}
+.site-sidenav-process[hidden] { display: none; }
+.usa-sidenav .site-sidenav-process > .usa-process-list__item {
+  position: relative;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 300;
+}
+.usa-sidenav .site-sidenav-process > .usa-process-list__item::before {
+  content: "";
+  counter-increment: none;
+  position: absolute;
+  left: 18px;
+  top: 17px;
+  margin: 0;
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--gsa-gray-light);
+  box-shadow: none;
+  z-index: 1;
+}
+.usa-sidenav .site-sidenav-process > .usa-process-list__item:hover::before {
+  background-color: var(--gsa-gray);
+}
+.usa-sidenav .site-sidenav-process > .usa-process-list__item:hover > a {
+  color: var(--gsa-gray);
+  font-weight: normal;
+}
+.usa-sidenav .site-sidenav-process > .usa-process-list__item.is-selected-section::before {
+  background-color: #E5B548;
+}
+.usa-sidenav .site-sidenav-process > .usa-process-list__item.is-selected-section > a {
+  color: #005ea2;
+  font-weight: normal;
+}
+.usa-sidenav .site-sidenav-process > .usa-process-list__item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 22px;
+  top: 27px;
+  bottom: -17px;
+  width: 2px;
+  background-color: var(--gsa-gray-light);
+  pointer-events: none;
+}
+.usa-sidenav .site-sidenav-process > .usa-process-list__item > a {
+  padding: 12px 8px 12px 38px;
+  line-height: 1.35;
+}
+
 .usa-sticky-sidenav {
   position: -webkit-sticky !important; 
   position: sticky !important; 
@@ -456,11 +586,13 @@
     font-size: 2rem;
   }
 
+  // MOBILE HERO: viewport widths of 755px and below.
+  // Use the full mobile artwork canvas with cover sizing; no padded edges.
+  // Hide the decorative badge on narrow screens; keep the waves full width.
   .usa-hero {
-  //background-image: asset_url("new-header-graphic.png");
-  background-image: url("{{site.baseurl}}/assets/images/new-background-30-fade-mobile.webp");
-  background-position: 50%;
-  background-size: cover;
+  background-image: url("{{site.baseurl}}/assets/images/hero/idm-hero-background-mobile.svg");
+    background-size: cover;
+    background-position: right center;
   // height: 380px;
   height: auto;
   margin: 0px;
@@ -517,4 +649,1036 @@
     display: none;
   }
 
+}
+/*
+ * GSA corporate color standards — homepage theme.
+ * Source: GSA Graphic Standards (2026), corporate colors.
+ * https://www.gsa.gov/system/files/2026%20GSA%20Graphic%20Standards.pdf
+ *
+ * GSA Blue: #003C71; RGB 0,60,113; PMS 541 C / PMS 2945 U.
+ * Coated and uncoated process: C100 M61 Y0 K43.
+ * GSA Red: #862633; RGB 134,38,51; PMS 202 C / PMS 201 U.
+ * Process: C1 M98 Y58 K44.
+ * GSA Gray: #5B6770; RGB 91,103,112; PMS 431 / PMS 431 U.
+ * Process: C63 M45 Y34 K25.
+ * Black: #000000; RGB 0,0,0; PMS Black; C0 M0 Y0 K100.
+ * Use six-digit #000000 for opaque black, not transparent #0000.
+ *
+ * GSA Blue anchors homepage headings, blue card surfaces, and illustrations.
+ * Lighter blue gradients are supporting tints, not official corporate colors.
+ * A light tint of GSA Gray (#D6D9DB) is the Functions panel background.
+ * Existing gold #E5B548 and partner hover #365A82 are retained UI accents,
+ * not additional official corporate colors. Red is documented for future use.
+ */
+:root {
+  --site-breadcrumb-content-gap: 0.9375rem;
+  --gsa-blue: #003c71;
+  --gsa-red: #862633;
+  --gsa-gray: #5b6770;
+  --gsa-gray-light: #d6d9db; // GSA Gray mixed with 75% white.
+  --gsa-black: #000000;
+}
+
+// Standard USWDS Functions cards with image headers and quiet footers.
+.function-cards {
+  max-width: 920px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.function-cards .function-card {
+  border-color: #c9d4df;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  color: #1b1b1b;
+  text-decoration: none;
+  transition: transform 450ms ease, box-shadow 450ms ease;
+}
+.function-cards .function-card:hover,
+.function-cards .function-card:focus-visible {
+  text-decoration: none;
+  transform: translateY(-5px);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.22);
+}
+.function-cards .function-card:focus-visible {
+  outline: 3px solid #005ea2;
+  outline-offset: 4px;
+}
+.function-cards .usa-card__heading {
+  margin: 0 0 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #adb3b8; // GSA Gray lightened with 50% white.
+  color: var(--gsa-blue);
+  font-size: 1.375rem;
+  font-weight: 900;
+  line-height: 1.3;
+}
+.function-cards .usa-card__img {
+  border-radius: 0;
+  aspect-ratio: 16 / 7;
+  background-color: var(--gsa-blue);
+}
+.function-cards .usa-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: none;
+}
+.function-cards .usa-card__body {
+  padding: 20px;
+  color: #3d4551; // USWDS base-darker: softer body text with strong contrast on white.
+  font-weight: 400;
+  line-height: 1.5;
+}
+.function-cards .usa-card__body p {
+  margin: 0;
+}
+.function-cards .usa-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+  border-top: 1px solid #dfe6ed;
+  background-color: #ffffff;
+  color: #3d4551;
+  font-size: 0.9375rem;
+}
+.function-cards .usa-card__footer .usa-tag {
+  border-radius: 6px;
+  background-color: #e5b548;
+  color: #292929;
+}
+@media (prefers-reduced-motion: reduce) {
+  .function-cards .function-card {
+    transition: none;
+  }
+  .function-cards .function-card:hover,
+  .function-cards .function-card:focus-visible {
+    transform: none;
+  }
+}
+
+.playbook-cards {
+  margin-top: 1.5rem;
+}
+.playbook-cards .function-card {
+  background-color: var(--gsa-blue);
+  border-color: var(--gsa-blue);
+  box-shadow: 0 5px 5px -3px rgba(0, 0, 0, 0.65);
+}
+.playbook-cards .function-card:hover,
+.playbook-cards .function-card:focus-visible {
+  box-shadow: 0 10px 10px -5px rgba(0, 0, 0, 0.70);
+}
+.playbook-cards .usa-card__body,
+.playbook-cards .usa-card__footer {
+  background-color: var(--gsa-blue);
+  color: #FFFFFF;
+}
+.playbook-cards .usa-card__body {
+  border-top: 2px solid #E5B548;
+}
+.playbook-cards .usa-card__heading {
+  color: #E5B548;
+  border-bottom-color: rgba(255, 255, 255, 0.25);
+}
+.playbook-cards .usa-card__footer {
+  border-top-color: rgba(255, 255, 255, 0.25);
+}
+.playbook-cards .usa-card__footer .usa-tag {
+  border-radius: 999px;
+  padding: 0.25rem 0.625rem;
+}
+.playbook-cards .usa-card__img {
+  // Reduce the Functions image height (7 / 16) by 10%.
+  aspect-ratio: 16 / 6.3;
+}
+.playbook-cards .usa-card__img img {
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(1.05) contrast(0.95);
+}
+
+// Compact, equal-height USWDS partner cards on the homepage.
+.partner-section {
+  padding: 24px 0 8px;
+  background-color: #f0f0f0;
+  // Circuit paths, fine grid, and geometric overlays in muted GSA Gray.
+  background-image: url("{{ '/assets/img/homepage-partner-digital-gray.svg' | relative_url }}");
+  background-repeat: repeat;
+  background-size: 1000px 520px;
+  background-position: center top;
+}
+.partner-section__heading {
+  margin: 0 0 12px;
+  color: var(--gsa-blue);
+  text-align: center;
+}
+.partner-cards {
+  margin-top: 20px;
+  margin-bottom: 0;
+}
+.partner-cards .partner-card {
+  color: #1b1b1b;
+  text-decoration: none;
+  border-color: #dfe6ed;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+  transition: transform 450ms ease, box-shadow 450ms ease;
+}
+.partner-cards .partner-card:hover,
+.partner-cards .partner-card:focus-visible {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.22);
+}
+@media (prefers-reduced-motion: reduce) {
+  .partner-cards .partner-card {
+    transition: none;
+  }
+  .partner-cards .partner-card:hover,
+  .partner-cards .partner-card:focus-visible {
+    transform: none;
+  }
+}
+.partner-cards .usa-card__header {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 8px;
+  background-color: var(--partner-header-color, #003c71);
+  transition: background-color 450ms ease;
+  color: #ffffff;
+  border-radius: 6px 6px 0 0;
+  text-align: center;
+}
+.partner-card--vendors {
+  --partner-header-color: #862633;
+  --partner-header-hover-color: #9b3342;
+}
+.partner-card--acquisition {
+  --partner-header-color: #006b65;
+  --partner-header-hover-color: #007a73;
+}
+.partner-card--program {
+  --partner-header-color: #5b6770;
+  --partner-header-hover-color: #65717a;
+}
+.partner-cards .usa-card__heading {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: clamp(1.375rem, 3vw, 1.5rem);
+  font-weight: 900;
+  line-height: 1.3;
+  text-align: center;
+  white-space: normal;
+  letter-spacing: -0.02em;
+}
+.partner-card__icon {
+  position: absolute;
+  left: -36px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 160px;
+  height: 160px;
+  max-width: none;
+  opacity: 0.12;
+  filter: brightness(0) invert(1);
+  pointer-events: none;
+}
+.partner-cards .usa-card__body {
+  padding: 16px;
+  color: #3d4551; // Match the Functions cards' USWDS base-darker body text.
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.partner-cards .usa-card__body p {
+  margin: 0;
+}
+.partner-card:hover .usa-card__heading,
+.partner-card:focus-visible .usa-card__heading {
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  font-weight: 900;
+  text-decoration: none;
+}
+.partner-card:hover .usa-card__header,
+.partner-card:focus-visible .usa-card__header {
+  background-color: var(--partner-header-hover-color, #1a507f);
+}
+@media (prefers-reduced-motion: reduce) {
+  .partner-cards .usa-card__header {
+    transition: none;
+  }
+}
+.partner-card:focus-visible {
+  outline: 3px solid #005ea2;
+  outline-offset: 4px;
+}
+@media (min-width: 640px) {
+  .partner-cards .usa-card__header {
+    min-height: 96px;
+  }
+}
+
+// Lighter blue Quick Links panel with flowing SVG signal lines.
+.gsa-icon-panel.homepage-lower {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--gsa-blue);
+  background-image: url("{{ '/assets/img/homepage-signal-lines.svg' | relative_url }}"), linear-gradient(130deg, var(--gsa-blue), #265986 60%, #386790);
+  background-repeat: repeat-y, no-repeat;
+  background-size: 100% auto, 100% 100%;
+  background-position: center top;
+}
+// Faint terminology only near the transition between the blue and gray panels.
+.gsa-icon-panel.homepage-lower::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("{{ '/assets/img/homepage-cyber-terms.svg' | relative_url }}");
+  background-repeat: repeat-y;
+  background-size: 100% auto;
+  background-position: center -120px;
+  mask-image: linear-gradient(to bottom, transparent calc(100% - 520px), #000000 calc(100% - 240px));
+  pointer-events: none;
+  z-index: -1;
+}
+.homepage-functions {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--gsa-gray-light);
+  color: #1b1b1b;
+}
+.homepage-functions::before,
+.homepage-functions::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  // Keep a solid gray gap even if the panel becomes shorter.
+  height: min(clamp(160px, 41.8182vw, 460px), calc(50% - 64px));
+  background-image: url("{{ '/assets/img/homepage-signal-lines-gray.svg' | relative_url }}");
+  background-repeat: repeat-y;
+  background-size: 100% auto;
+  background-position: center var(--homepage-signal-offset, 0px);
+  mask-image: linear-gradient(to bottom, #000000 45%, transparent);
+  pointer-events: none;
+  z-index: -1;
+}
+.homepage-functions::after {
+  inset: auto 0 24px;
+  mask-image: linear-gradient(to top, #000000 45%, transparent);
+}
+.homepage-functions::before {
+  background-image: url("{{ '/assets/img/homepage-cyber-terms-gray.svg' | relative_url }}"), url("{{ '/assets/img/homepage-signal-lines-gray.svg' | relative_url }}");
+  background-position: center calc(var(--homepage-signal-offset, 0px) - 120px), center var(--homepage-signal-offset, 0px);
+  background-repeat: no-repeat, repeat-y;
+}
+.homepage-functions > .grid-container > .hero-heading {
+  color: var(--gsa-blue);
+  margin-top: 0;
+}
+.homepage-functions > .grid-container > hr {
+  border: 0;
+  border-top: 1px solid var(--gsa-blue);
+}
+
+
+// TABLET HERO: viewport widths from 756px through 1649px (including landscape).
+// Use the full tablet artwork canvas with cover sizing; no padded edges.
+// Reserve a right-hand badge column while the background still covers the hero.
+@media (min-width: 756px) and (max-width: 1649px) {
+  .usa-hero {
+    background-image: url("{{site.baseurl}}/assets/images/hero/idm-hero-badge.svg"), url("{{site.baseurl}}/assets/images/hero/idm-hero-background-tablet.svg");
+    // Keep the badge at least 260px near mobile, then grow toward desktop.
+    --tablet-badge-size: clamp(260px, 20vw, 328px);
+    min-height: calc(var(--tablet-badge-size) + 24px);
+    background-size: var(--tablet-badge-size) var(--tablet-badge-size), cover;
+    background-position: right 12px center, right center;
+  }
+  .usa-hero > .gsa-responsive-hero {
+    // Match the growing badge column, including a 20px clearance.
+    padding-right: calc(clamp(260px, 20vw, 328px) + 20px);
+  }
+}
+
+// TABLET ROTATOR: let any heading, description, or button label wrap
+// within the text column, leaving the badge column unobstructed.
+@media (min-width: 756px) and (max-width: 1649px) {
+  .usa-hero .hero-heading,
+  .usa-hero .hero-text,
+  .usa-hero .usa-button {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+
+
+
+// Rotator presentation: white and gold headings, soft gray copy, and gold CTA.
+.usa-hero .hero-topic {
+  font-family: "Source Sans Pro Web", Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: #E5B548;
+  margin: 6px 0 20px;
+}
+.usa-hero .hero-topic::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  border-radius: 2px;
+  background: #E5B548;
+  margin-top: 12px;
+}
+.usa-hero .hero-heading {
+  font-family: "Merriweather Web", Georgia, serif;
+  font-size: clamp(2rem, 3vw, 3.125rem);
+  line-height: 1.32;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+.usa-hero .hero-heading-highlight {
+  display: block;
+  color: #E5B548;
+}
+.usa-hero .hero-text {
+  max-width: 52ch;
+  font-family: "Source Sans Pro Web", Arial, sans-serif;
+  font-size: clamp(1.125rem, 1.4vw, 1.3125rem);
+  line-height: 1.43;
+  color: #DFE6ED;
+  margin: 24px 0;
+}
+.usa-hero .usa-button {
+  background-color: #E5B548;
+  color: #2a4e76;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  border-radius: 6px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.4;
+  padding: 16px 26px;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.usa-hero .usa-button:hover {
+  background-color: #D8A536;
+  color: #FFFFFF;
+}
+.usa-hero .usa-button:active {
+  background-color: #C79529;
+  color: #FFFFFF;
+}
+.usa-hero .usa-button:focus-visible {
+  outline: 3px solid #FFFFFF;
+  outline-offset: 4px;
+}
+
+
+// Rotator controls: fixed transport group and a separate expanding indicator area.
+.usa-hero .carousel { padding-bottom: 0; }
+.usa-hero .splide__slide {
+  padding-bottom: 8px;
+  margin-bottom: 0;
+}
+.usa-hero .rotator-controls {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  margin: 0 50px 0 70px;
+}
+
+.usa-hero .rotator-transport {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+}
+.usa-hero .rotator-controls .is-control {
+  position: static;
+  display: inline-flex;
+  flex: 0 0 48px;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #DFE6ED;
+  font-size: 24px;
+}
+.usa-hero .rotator-controls .is-control:hover { color: #FFFFFF; }
+.usa-hero .rotation-button .pause-container { color: #FFFFFF; }
+.usa-hero .rotation-button .resume-container { color: #FFFFFF; }
+.usa-hero .rotator-controls .usa-icon { fill: currentColor; width: 28px; height: 28px; }
+.usa-hero .rotator-indicators {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  width: 100%;
+  overflow-x: auto;
+  padding: 4px;
+}
+.usa-hero .rotator-controls .splide__pagination {
+  position: static;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  gap: 8px;
+}
+.usa-hero .rotator-controls .splide__pagination li {
+  flex: 1 1 0;
+  min-width: 48px;
+  margin: 0;
+}
+.usa-hero .rotator-controls .splide__pagination li button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 48px;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  opacity: 1;
+  transform: none;
+}
+.usa-hero .rotator-controls .splide__pagination li button::after {
+  content: "";
+  width: calc(100% - 8px);
+  height: 3px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  opacity: 1;
+  transition: width 150ms ease, background-color 150ms ease;
+}
+.usa-hero .rotator-controls .splide__pagination li button.is-active::after {
+  width: calc(100% - 8px);
+  // Lightened GSA Gray fills the white indicator as the autoplay timer advances.
+  background: linear-gradient(to right,
+    var(--gsa-gray-light) 0%, var(--gsa-gray-light) var(--slide-progress, 0%),
+      #FFFFFF var(--slide-progress, 0%),
+    #FFFFFF 100%);
+  opacity: 1;
+}
+.usa-hero .rotator-controls .splide__pagination li button:hover {
+  background: transparent;
+}
+.usa-hero .rotator-controls .is-control:focus-visible,
+.usa-hero .rotator-controls .splide__pagination li button:focus-visible {
+  outline: 3px solid #FFFFFF;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+@media (max-width: 755px) {
+  .usa-hero .rotator-controls { margin: 0; gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .usa-hero .rotator-controls .splide__pagination li button::after { transition: none; }
+}
+
+
+// Slightly strengthen the filled USWDS chevrons without filling their transparent bounds.
+.usa-hero .previous-button .usa-icon path:not([fill="none"]),
+.usa-hero .next-button .usa-icon path:not([fill="none"]) {
+  stroke: currentColor;
+  stroke-width: 0.65px;
+  stroke-linejoin: round;
+}
+
+
+// Keep the controls at the bottom without changing slide typography or text width.
+.usa-hero > .gsa-responsive-hero {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-self: stretch;
+}
+.usa-hero .carousel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.usa-hero .rotator-controls {
+  margin-top: auto;
+}
+
+
+// Center icons and indicator lines on the same axis within their 48px targets.
+.usa-hero .rotator-controls .is-control,
+.usa-hero .rotator-controls .splide__pagination li button {
+  align-items: center;
+  padding-bottom: 0;
+}
+.usa-hero .rotation-button .pause-container,
+.usa-hero .rotation-button .resume-container {
+  line-height: 0;
+}
+.usa-hero .rotator-controls .usa-icon {
+  display: block;
+}
+
+
+// Inset the control pill visually while retaining full-size transparent click targets.
+.usa-hero .rotator-transport::before {
+  content: "";
+  position: absolute;
+  inset: 8px 4px;
+  z-index: -1;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+}
+
+
+// Center both playback states; compensate for the USWDS play triangle's offset path.
+.usa-hero .rotation-button .pause-container.is-visible,
+.usa-hero .rotation-button .resume-container.is-visible {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 36px;
+}
+.usa-hero .rotation-button .resume-container .usa-icon {
+  transform: translateX(-1.75px);
+}
+
+
+// Playback icon feedback is specific to the action currently displayed.
+.usa-hero .rotation-button:hover .pause-container { color: #E5B548; }
+.usa-hero .rotation-button:hover .resume-container { color: #70E17B; }
+
+// Mark the current primary section without changing its label color.
+.usa-header--extended .usa-nav__primary-item > .usa-current {
+  position: relative;
+}
+.usa-header--extended .usa-nav__primary-item > a.usa-current {
+  color: #565c65;
+}
+.usa-header--extended .usa-nav__primary-item > .usa-current::after {
+  background-color: #E5B548;
+}
+@media (min-width: 64em) {
+  .usa-header--extended .usa-nav__primary-item > .usa-current::after,
+  .usa-header--extended .usa-nav__primary-item > .usa-current:hover::after,
+  .usa-header--extended .usa-nav__primary-item > .usa-current[aria-expanded="true"]::after,
+  .usa-header--extended .usa-nav__primary-item > .usa-current[aria-expanded="true"]:hover::after {
+    content: "";
+    display: block;
+    position: absolute;
+    background-color: #E5B548;
+    border-radius: 0;
+    height: 4px;
+    top: auto;
+    bottom: 0;
+    left: 1rem;
+    right: 1rem;
+    width: auto;
+  }
+}
+
+// Connected dropdown surfaces; retain USWDS disclosure and focus behavior.
+.usa-header--extended .usa-nav__primary-item {
+  position: relative;
+}
+.site-nav-scroll-hint {
+  position: absolute;
+  // USWDS positions the dropdown at z-index 400.
+  z-index: 401;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  height: 40px;
+  padding: 8px 1rem;
+  pointer-events: none;
+  background: var(--gsa-blue);
+  color: #E5B548;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  border-top: 0.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0 0 12px 12px;
+}
+.site-nav-scroll-hint[hidden] {
+  display: none;
+}
+.site-nav-scroll-arrow {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  background-color: #FFFFFF;
+  mask: url("{{ '/assets/img/usa-icons/navigate_before.svg' | relative_url }}") center / contain no-repeat;
+  -webkit-mask: url("{{ '/assets/img/usa-icons/navigate_before.svg' | relative_url }}") center / contain no-repeat;
+  transform: rotate(-90deg);
+  animation: site-nav-footer-bounce 2.4s ease-in-out infinite;
+}
+@keyframes site-nav-footer-bounce {
+  0%, 100% { transform: translateY(-3px) rotate(-90deg); }
+  50% { transform: translateY(3px) rotate(-90deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-nav-scroll-arrow { animation: none; }
+}
+.usa-header--extended .usa-nav__submenu.has-scroll-footer {
+  padding-bottom: 48px;
+  scroll-padding-bottom: 40px;
+}
+.usa-header--extended .usa-nav__primary-item > button[aria-expanded="true"],
+.usa-header--extended .usa-nav__primary-item > button[aria-expanded="true"]:hover {
+  background-color: var(--gsa-blue);
+  color: #FFFFFF;
+  border-radius: 10px 10px 0 0;
+  // Draw the separator without changing the button's height when opened.
+  box-shadow: inset 0 -0.5px 0 rgba(255, 255, 255, 0.12);
+}
+.usa-header--extended .usa-nav__submenu {
+  background-color: var(--gsa-blue);
+  border-top: 0;
+  border-radius: 0 12px 12px 12px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.24), 0 3px 6px rgba(0, 0, 0, 0.16);
+  padding: 8px 0;
+  scrollbar-width: none;
+}
+.usa-header--extended .usa-nav__submenu::-webkit-scrollbar {
+  display: none;
+}
+.usa-header--extended .usa-nav__submenu-item {
+  border-top: 0;
+}
+.usa-header--extended .usa-nav__submenu-item + .usa-nav__submenu-item::before {
+  content: "";
+  display: block;
+  height: 0.5px;
+  margin: 0 1rem;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+.usa-header--extended .usa-nav__submenu .usa-nav__submenu-item a {
+  color: #FFFFFF;
+  padding: 0.875rem 1rem;
+  min-height: 44px;
+  line-height: 1.35;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.usa-header--extended .usa-nav__submenu .usa-nav__submenu-item a:hover {
+  color: #E5B548;
+  font-weight: 600;
+  text-decoration: none;
+  background-color: transparent;
+}
+.usa-header--extended .usa-nav__submenu .usa-nav__submenu-item a:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: -4px;
+}
+.usa-header--extended .usa-nav__submenu .usa-nav__submenu-item a.is-touch-selected {
+  background-color: #E5B548;
+  color: #162E51;
+  font-weight: 900;
+}
+.usa-header--extended .usa-nav__submenu a[aria-current="page"] {
+  font-weight: 700;
+}
+@media (min-width: 64em) {
+  .usa-header--extended .usa-nav__submenu {
+    max-height: calc(100vh - 14rem);
+    max-height: calc(100dvh - 14rem);
+    overflow-y: auto;
+  }
+  // The button border separates the trigger from the menu below.
+  .usa-header--extended .usa-nav__primary-item > button.usa-nav__link[aria-expanded="true"]::after,
+  .usa-header--extended .usa-nav__primary-item > button.usa-nav__link[aria-expanded="true"]:hover::after {
+    display: none;
+  }
+}
+@media (max-width: 63.99em) {
+  .usa-header--extended .usa-nav__primary > .usa-nav__primary-item > a {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    line-height: 1.1;
+    font-size: 1.06rem;
+  }
+  .usa-header--extended .usa-nav__submenu {
+    border-radius: 0 0 12px 12px;
+    margin: 0 0 0.5rem;
+  }
+}
+
+// Keep the mobile logo inside the branding row with room for the Menu button.
+@media (max-width: 63.99em) {
+  .usa-header--extended .usa-logo {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .usa-header--extended .usa-logo__text a {
+    display: flex;
+    align-items: center;
+  }
+  .usa-header--extended .gsa-logo {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 40px;
+    object-fit: contain;
+  }
+  .usa-header--extended .usa-menu-btn {
+    flex-shrink: 0;
+  }
+}
+
+// Compact breadcrumb row below the main navigation divider.
+.usa-header--extended {
+  position: relative;
+  border-bottom: 1px solid #dfe1e2;
+}
+.usa-header--extended::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 8px;
+  z-index: 1;
+  box-shadow: 0 4px 7px rgba(0, 0, 0, 0.22);
+  // Keep the bar shadow below its edge, clear of menu labels and highlights.
+  clip-path: inset(100% -1rem -1rem);
+  pointer-events: none;
+}
+@media (min-width: 64em) {
+  html {
+    scroll-padding-top: calc(var(--site-sticky-stack-height, 78px) + 12px);
+  }
+  .usa-header--extended {
+    position: sticky;
+    top: calc(-1 * var(--site-navbar-height, 0px));
+    z-index: 300;
+    background-color: #FFFFFF;
+  }
+  .usa-sticky-sidenav {
+    top: calc(var(--site-sticky-stack-height, 78px) + var(--site-breadcrumb-content-gap)) !important;
+    max-height: calc(100vh - var(--site-sticky-stack-height, 78px) - 24px);
+    max-height: calc(100dvh - var(--site-sticky-stack-height, 78px) - 24px);
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-width: none;
+  }
+  .usa-sticky-sidenav::-webkit-scrollbar {
+    display: none;
+  }
+  .site-breadcrumb-band {
+    position: sticky;
+    top: var(--site-main-menu-height, 46px);
+    z-index: 299;
+  }
+}
+.site-breadcrumb-band {
+  background-color: #f7f7f7;
+  border-bottom: 1px solid #e5e5e5;
+}
+.site-breadcrumb-row,
+.site-breadcrumb {
+  --site-breadcrumb-size: 0.8125rem;
+  background-color: transparent;
+}
+.site-breadcrumb-row {
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-top: 0;
+}
+.usa-layout-docs__main {
+  padding-top: 5px;
+}
+@media (min-width: 64em) {
+  .grid-container.site-breadcrumb-row {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+.site-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0;
+  font-size: var(--site-breadcrumb-size);
+  line-height: 1.4;
+  color: var(--gsa-gray);
+  margin-left: 0;
+}
+.site-breadcrumb .site-breadcrumb-home {
+  color: #454F57;
+}
+.site-breadcrumb-home-icon {
+  display: inline-block;
+  width: var(--site-breadcrumb-size);
+  height: var(--site-breadcrumb-size);
+  vertical-align: -1px;
+  background-color: #454F57;
+  mask: url("{{ '/assets/img/usa-icons/home.svg' | relative_url }}") center / contain no-repeat;
+  -webkit-mask: url("{{ '/assets/img/usa-icons/home.svg' | relative_url }}") center / contain no-repeat;
+}
+.site-breadcrumb .usa-breadcrumb__list {
+  min-width: 0;
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+.site-breadcrumb .usa-breadcrumb__link,
+.site-breadcrumb .usa-breadcrumb__link:visited,
+.site-breadcrumb .usa-breadcrumb__link:hover,
+.site-breadcrumb .usa-breadcrumb__link:active {
+  color: var(--gsa-gray);
+  text-decoration: none;
+}
+.site-breadcrumb .usa-breadcrumb__link:hover,
+.site-breadcrumb .usa-breadcrumb__link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.site-breadcrumb-band + .usa-section,
+.site-breadcrumb-band + #main-content {
+  padding-top: var(--site-breadcrumb-content-gap);
+}
+.site-breadcrumb-band + .usa-section .usa-layout-docs__main {
+  padding-top: 0;
+}
+.site-breadcrumb-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--gsa-gray);
+  opacity: 0;
+  cursor: pointer;
+}
+.site-breadcrumb-copy[hidden] { display: none; }
+.site-breadcrumb-copy span {
+  width: var(--site-breadcrumb-size);
+  height: var(--site-breadcrumb-size);
+  background-color: currentColor;
+  mask: url("{{ '/assets/img/usa-icons/content_copy.svg' | relative_url }}") center / contain no-repeat;
+  -webkit-mask: url("{{ '/assets/img/usa-icons/content_copy.svg' | relative_url }}") center / contain no-repeat;
+}
+.site-breadcrumb-row:hover .site-breadcrumb-copy,
+.site-breadcrumb:focus-within .site-breadcrumb-copy {
+  opacity: 1;
+}
+@media (hover: none) {
+  .site-breadcrumb-copy {
+    opacity: 1;
+    flex-basis: 44px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+// Rounded search field with a flat join to the search icon button.
+#search_form .usa-input {
+  border-radius: 10px 0 0 10px;
+  padding-left: 1rem;
+}
+#search_form .usa-input::placeholder {
+  color: #71767a;
+  opacity: 1;
+}
+#search_form .usa-input:focus::placeholder {
+  opacity: 0;
+}
+#search_form .usa-button {
+  border-radius: 0 10px 10px 0;
+  background-color: var(--gsa-blue);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+#search_form .usa-button:hover,
+#search_form .usa-button:focus-visible {
+  background-color: var(--gsa-blue);
+  color: #E5B548;
+}
+#search_form .usa-search__submit-icon {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  background-color: currentColor;
+  mask: url("{{ '/assets/img/usa-icons/search.svg' | relative_url }}") center / contain no-repeat;
+  -webkit-mask: url("{{ '/assets/img/usa-icons/search.svg' | relative_url }}") center / contain no-repeat;
+}
+
+// Center utility links over the search field in the desktop header.
+.usa-header--extended .usa-nav__secondary-links a {
+  font-family: "Source Sans Pro Web", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
+  font-size: 0.93rem;
+  font-weight: 700;
+  color: #565c65;
+  text-decoration: none;
+}
+.usa-header--extended .usa-nav__secondary-links a:hover {
+  color: #005ea2;
+}
+@media (min-width: 64em) {
+  .usa-header--extended .usa-nav__secondary {
+    width: 20rem;
+    min-width: 0;
+    align-items: stretch;
+  }
+  .usa-header--extended .usa-nav__secondary #search_form,
+  .usa-header--extended .usa-nav__secondary #search_form > div {
+    width: 100%;
+    max-width: none;
+    float: none;
+  }
+  .usa-header--extended .usa-nav__secondary-links {
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    column-gap: 0.75rem;
+  }
+  .usa-header--extended .usa-nav__secondary-links .usa-nav__secondary-item {
+    padding-left: 0;
+  }
+  .usa-header--extended .usa-nav__secondary-links .usa-nav__secondary-item + .usa-nav__secondary-item {
+    border-left: 0;
+    padding-left: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .usa-header--extended .usa-nav__secondary-links .usa-nav__secondary-item + .usa-nav__secondary-item::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: var(--gsa-gray-light);
+    flex-shrink: 0;
+  }
 }
