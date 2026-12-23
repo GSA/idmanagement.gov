@@ -1,6 +1,6 @@
 ---
 layout: base
-title: Document Center for IDManagement
+title: Document Center
 permalink: /doccenter/
 extra_stylesheet: /assets/css/document-center.css
 extra_script: /assets/js/document-center.js
@@ -35,51 +35,54 @@ extra_script: /assets/js/document-center.js
       </section>
     </div>
 
-    <div class="grid-row grid-gap flex-align-start">
-      <section class="tablet:grid-col-8" aria-labelledby="dc-heading">
+    <div class="grid-row grid-gap flex-align-start dc-results-row">
+      <section class="tablet:grid-col-8 dc-search-column" aria-labelledby="dc-heading">
         <div class="dc-controls">
-          <div class="dc-search-control">
-            <div class="dc-search-heading-row">
-              <label class="usa-label dc-control-heading" for="dc-search">Search documents</label>
-              <a class="dc-help-link" href="{{ site.baseurl }}/doccenter/help/" aria-label="Document Center help and instructions">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M9.8 9a2.4 2.4 0 1 1 3.4 2.2c-.8.4-1.2 1-1.2 1.8v.4M12 17h.01"></path></svg>
-              </a>
-            </div>
-            <div class="dc-search-input-frame">
-              <input class="usa-input" id="dc-search" type="search" autocomplete="off" placeholder="Search file names and metadata">
-            </div>
-            <div class="dc-search-summary">
-              <div class="usa-checkbox dc-exclude-archived-control">
-                <input class="usa-checkbox__input" id="dc-exclude-archived" type="checkbox" data-exclude-archived checked>
-                <label class="usa-checkbox__label" for="dc-exclude-archived">Exclude Archived</label>
+          <div class="dc-search-toolbar">
+            <div class="dc-search-control">
+              <div class="dc-search-heading-row">
+                <label class="usa-label dc-control-heading" for="dc-search">Search documents</label>
+                <a class="dc-help-link" href="{{ site.baseurl }}/doccenter/help/" aria-label="Document Center help and instructions">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M9.8 9a2.4 2.4 0 1 1 3.4 2.2c-.8.4-1.2 1-1.2 1.8v.4M12 17h.01"></path></svg>
+                </a>
               </div>
-              <div class="dc-search-statistics">
-                <p class="dc-total-files" data-total-files aria-live="polite">Loading file count…</p>
-                <button type="button" class="dc-statistics-toggle" data-statistics-toggle aria-expanded="false" aria-controls="dc-document-statistics" aria-label="Show document inventory statistics" title="Document inventory statistics">
-                  <svg class="dc-statistics-icon dc-statistics-icon--show" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V10h4v10H4Zm6 0V4h4v16h-4Zm6 0v-7h4v7h-4Z"></path></svg>
-                  <svg class="dc-statistics-icon dc-statistics-icon--hide" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V10h4v10H4Zm6 0V4h4v16h-4Zm6 0v-7h4v7h-4Z"></path><path class="dc-statistics-icon-slash" d="M3 3l18 18"></path></svg>
+              <div class="dc-search-input-frame">
+                <input class="usa-input" id="dc-search" type="search" autocomplete="off" placeholder="Search file names and metadata">
+              </div>
+              <div class="dc-search-summary">
+                <div class="usa-checkbox dc-exclude-archived-control">
+                  <input class="usa-checkbox__input" id="dc-exclude-archived" type="checkbox" data-exclude-archived checked>
+                  <label class="usa-checkbox__label" for="dc-exclude-archived">Exclude Archived</label>
+                </div>
+                <div class="dc-search-statistics">
+                  <p class="dc-total-files" data-total-files aria-live="polite">Loading file count…</p>
+                  <button type="button" class="dc-statistics-toggle" data-statistics-toggle aria-expanded="false" aria-controls="dc-document-statistics" aria-label="Show document inventory statistics" title="Document inventory statistics">
+                    <svg class="dc-statistics-icon dc-statistics-icon--show" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V10h4v10H4Zm6 0V4h4v16h-4Zm6 0v-7h4v7h-4Z"></path></svg>
+                    <svg class="dc-statistics-icon dc-statistics-icon--hide" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V10h4v10H4Zm6 0V4h4v16h-4Zm6 0v-7h4v7h-4Z"></path><path class="dc-statistics-icon-slash" d="M3 3l18 18"></path></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="dc-type-cards" role="group" aria-label="Filter by document file type">
+              {% assign dc_types = "pdf:PDF:file-pdf.svg,docx:Word:file-word.svg,xlsx:Excel:file-excel.svg,pptx:PowerPoint:file.svg" | split: "," %}
+              {% for item in dc_types %}
+                {% assign parts = item | split: ":" %}
+                <button class="dc-type-card" type="button" aria-pressed="false" data-type="{{ parts[0] }}">
+                  <img src="{{ site.baseurl }}/assets/img/{{ parts[2] }}" alt="" width="36" height="48">
+                  <span>{{ parts[1] }}</span>
+                  <span class="dc-type-count" data-count-for="{{ parts[0] }}">—</span>
+                  <span class="dc-scope-count" data-scope-count-for="{{ parts[0] }}" hidden></span>
                 </button>
-              </div>
+              {% endfor %}
             </div>
+            <p class="dc-status" role="status" aria-live="polite">Loading documents…</p>
           </div>
-        </div>
 
-        <div class="dc-type-cards" role="group" aria-label="Filter by document file type">
-          {% assign dc_types = "pdf:PDF:file-pdf.svg,docx:Word:file-word.svg,xlsx:Excel:file-excel.svg,pptx:PowerPoint:file.svg" | split: "," %}
-          {% for item in dc_types %}
-            {% assign parts = item | split: ":" %}
-            <button class="dc-type-card" type="button" aria-pressed="false" data-type="{{ parts[0] }}">
-              <img src="{{ site.baseurl }}/assets/img/{{ parts[2] }}" alt="" width="36" height="48">
-              <span>{{ parts[1] }}</span>
-              <span class="dc-type-count" data-count-for="{{ parts[0] }}">—</span>
-              <span class="dc-scope-count" data-scope-count-for="{{ parts[0] }}" hidden></span>
-            </button>
-          {% endfor %}
+          <div class="dc-results" data-panels tabindex="0" role="region" aria-label="Document results"></div>
+          <div class="dc-results-footer" aria-hidden="true"></div>
+          <noscript><div class="usa-alert usa-alert--warning"><div class="usa-alert__body"><p class="usa-alert__text">JavaScript is required to search and filter this document index. Files remain available directly in the <code>/docs/</code> directory.</p></div></div></noscript>
         </div>
-
-        <p class="dc-status" role="status" aria-live="polite">Loading documents…</p>
-        <div data-panels></div>
-        <noscript><div class="usa-alert usa-alert--warning"><div class="usa-alert__body"><p class="usa-alert__text">JavaScript is required to search and filter this document index. Files remain available directly in the <code>/docs/</code> directory.</p></div></div></noscript>
       </section>
 
       <aside class="tablet:grid-col-4 dc-details" aria-labelledby="dc-details-heading">
@@ -95,7 +98,7 @@ extra_script: /assets/js/document-center.js
 <div class="usa-modal dc-document-modal" id="dc-document-modal" aria-labelledby="dc-modal-heading" aria-describedby="dc-modal-body">
   <div class="usa-modal__content">
     <div class="usa-modal__main">
-      <h2 class="usa-modal__heading" id="dc-modal-heading">Document preview</h2>
+      <h2 class="usa-modal__heading" id="dc-modal-heading" data-focus tabindex="-1">Document preview</h2>
       <div id="dc-modal-body" data-modal-body></div>
     </div>
     <button type="button" class="usa-button usa-modal__close" aria-label="Close this window" data-close-modal>

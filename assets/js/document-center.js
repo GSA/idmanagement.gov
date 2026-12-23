@@ -214,7 +214,7 @@
 
   function render() {
     if (!hasActiveFilters()) {
-      status.textContent = "Search documents or select one or more filters to display files.";
+      status.textContent = "Search documents or select one or more filters above to display files.";
       panels.innerHTML = "";
       selectedId = null;
       details.innerHTML = '<p>No document is selected.</p>';
@@ -316,6 +316,7 @@
       modalWrapper = document.querySelector("#dc-document-modal");
       modalObserver.disconnect();
       modalObserver.observe(modalWrapper, { attributes: true, attributeFilter: ["class"] });
+      // USWDS binds triggers at initialization; result buttons are created later.
       modalOpener.click();
       return;
     }
@@ -365,7 +366,7 @@
   }
 
   // Observe completion of the USWDS close operation, including removal of
-  // aria-hidden from page content. The hidden proxy opener cannot receive focus.
+  // aria-hidden from page content. Restore focus even if results were refreshed.
   var previewWasVisible = false;
   var modalObserver = new MutationObserver(function () {
     var visible = modalWrapper.classList.contains("is-visible");
