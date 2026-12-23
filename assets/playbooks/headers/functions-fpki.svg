@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 228" role="img" aria-labelledby="title">
+<title id="title">A root certificate branching into intermediate and agency certificates</title>
+<defs><linearGradient id="background" x2="1" y2="1"><stop stop-color="#003c71"/><stop offset="1" stop-color="#265986"/></linearGradient></defs>
+<style>.line{fill:none;stroke:#8ec4e4;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.soft{fill:#80b9dc;opacity:.07}.panel{fill:#124b7c;stroke:#9dc9e4;stroke-width:1.5}.gold{fill:#e5b548;stroke:none}.goldline{fill:none;stroke:#e5b548;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.white{fill:none;stroke:#edf6ff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.muted{opacity:.35}.micro{font-family:Arial,sans-serif;font-size:10px;letter-spacing:1.5px;fill:#b8d6eb}.label{font-family:Arial,sans-serif;font-size:11px;fill:#edf6ff}</style>
+<path fill="url(#background)" d="M0 0h520v228H0z"/>
+<g transform="translate(260 119) scale(.86) translate(-260 -105)">
+<circle class="soft" cx="260" cy="106" r="128"/>
+<path class="line" d="M260 78v24H153v24M260 102h107v24"/>
+<rect class="panel" x="222" y="34" width="76" height="48" rx="5"/><path class="white" d="M235 46h28M235 54h22M235 64h16"/><circle class="goldline" cx="282" cy="61" r="7"/><path class="goldline" d="M277 67v10l5-3 5 3V67"/>
+<rect class="panel" x="115" y="126" width="76" height="48" rx="5"/><path class="white" d="M128 138h28M128 147h22M128 157h16"/><circle class="goldline" cx="175" cy="153" r="7"/>
+<rect class="panel" x="329" y="126" width="76" height="48" rx="5"/><path class="white" d="M342 138h28M342 147h22M342 157h16"/><circle class="goldline" cx="389" cy="153" r="7"/>
+<circle class="gold" cx="260" cy="102" r="4"/><text class="label" x="314" y="62">Root trust</text><text class="label" x="117" y="194">Agency trust</text><text class="label" x="331" y="194">Agency trust</text>
+
+</g>
+<text class="micro" x="25" y="29">CERTIFICATES · TRUST · OVERSIGHT</text>
+</svg>

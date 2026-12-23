@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 228" role="img" aria-labelledby="title">
+<title id="title">A shared certificate service distributing credentials to agency systems</title>
+<defs><linearGradient id="background" x2="1" y2="1"><stop stop-color="#003c71"/><stop offset="1" stop-color="#265986"/></linearGradient></defs>
+<style>.line{fill:none;stroke:#8ec4e4;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.soft{fill:#80b9dc;opacity:.07}.panel{fill:#124b7c;stroke:#9dc9e4;stroke-width:1.5}.gold{fill:#e5b548;stroke:none}.goldline{fill:none;stroke:#e5b548;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.white{fill:none;stroke:#edf6ff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.muted{opacity:.35}.micro{font-family:Arial,sans-serif;font-size:10px;letter-spacing:1.5px;fill:#b8d6eb}.label{font-family:Arial,sans-serif;font-size:11px;fill:#edf6ff}</style>
+<path fill="url(#background)" d="M0 0h520v228H0z"/>
+<g transform="translate(260 119) scale(.86) translate(-260 -105)">
+<circle class="soft" cx="260" cy="105" r="127"/>
+<path class="line" d="M260 130v32H119v-13M260 162h142v-13M260 162v19"/>
+<path class="panel" d="M212 126c-18 0-28-12-28-26 0-15 11-26 25-27 7-27 48-37 65-12 23-10 48 7 47 28 29 3 29 37 5 37z"/>
+<circle class="goldline" cx="248" cy="95" r="11"/><path class="goldline" d="M259 95h33M281 95v9M290 95v6"/>
+<rect class="panel" x="86" y="115" width="66" height="35" rx="4"/><path class="white" d="M95 124h48M95 133h35M112 155h14"/>
+<rect class="panel" x="369" y="115" width="66" height="35" rx="4"/><path class="white" d="M378 124h48M378 133h35M395 155h14"/>
+<circle class="gold" cx="260" cy="162" r="4"/><circle class="gold" cx="260" cy="185" r="5"/>
+<text class="label" x="75" y="181">Agency systems</text><text class="label" x="359" y="181">Agency systems</text>
+</g>
+<text class="micro" x="25" y="29">SHARED SERVICES · CREDENTIALS · SIGNATURES</text>
+</svg>
