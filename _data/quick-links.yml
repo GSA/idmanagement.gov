@@ -69,7 +69,6 @@
   external_link: false
   class: panel-button
 
-
 # ROW 2
 - text: PACS APL
   icon: check_circle
