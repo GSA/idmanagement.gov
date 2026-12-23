@@ -53,8 +53,8 @@
 
 - text: FPKI Common Policy
   icon: local_police
-  alt_text: "U.S. Federal PKI Common Policy Framework"
-  url: https://www.idmanagement.gov/docs/fpki-x509-cert-policy-common.pdf
+  alt_text: "Federal PKI Policies and Profiles"
+  url: "/fpki/#federal-pki-policies-and-profiles"
   url_type: internal
   open_in_new_window: true
   external_link: false
