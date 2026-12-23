@@ -51,7 +51,7 @@
   external_link: false
   class: panel-button  
 
-- text: FPKI Common Policy
+- text: FPKI Policies
   icon: local_police
   alt_text: "Federal PKI Policies and Profiles"
   url: "/fpki/#federal-pki-policies-and-profiles"
