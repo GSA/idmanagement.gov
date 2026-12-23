@@ -49,6 +49,8 @@ primary_navigation:
         url: /arch/
       - name: Post Quantum Cryptography
         url: /pqc/
+      - name: Quantum PKI
+        url: /quantum-pki/
       - name: Zero Trust
         url: /zero-trust/
       - name: GSA ICAM Solutions Roadmap
