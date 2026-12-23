@@ -43,6 +43,34 @@
 # followed by a space. Keep true/false values unquoted so they remain booleans.
 
 # ROW 1
+- text: FICAM Architecture
+  icon: account_balance
+  alt_text: FICAM Architecture
+  url: "/arch/"
+  open_in_new_window: false
+  external_link: false
+  class: panel-button  
+
+- text: FPKI Common Policy
+  icon: local_police
+  alt_text: "U.S. Federal PKI Common Policy Framework"
+  url: https://www.idmanagement.gov/docs/fpki-x509-cert-policy-common.pdf
+  url_type: internal
+  open_in_new_window: true
+  external_link: false
+  class: panel-button
+
+- text: FPKI Announcements
+  icon: campaign
+  alt_text: FPKI Announcements
+  url: "/fpki/notifications/#fpki-announcements"
+  url_type: internal
+  open_in_new_window: false
+  external_link: false
+  class: panel-button
+
+
+# ROW 2
 - text: PACS APL
   icon: check_circle
   alt_text: PACS APL
@@ -67,7 +95,7 @@
   external_link: false
   class: panel-button 
 
-# ROW 2
+# ROW 3
 - text: Identity Playbooks
   icon: local_library
   alt_text: Identity Playbooks
@@ -92,29 +120,8 @@
   external_link: false
   class: panel-button
 
-# ROW 3
-- text: FPKI Trust Graph
-  icon: language
-  alt_text: FPKI Trust Graph
-  url: "/fpki/notifications/#fpki-graph"
-  open_in_new_window: true
-  external_link: false
-  class: panel-button
 
-- text: FICAM Architecture
-  icon: account_balance
-  alt_text: FICAM Architecture
-  url: "/arch/"
-  open_in_new_window: false
-  external_link: false
-  class: panel-button  
 
-- text: FPKI Announcements
-  icon: campaign
-  alt_text: FPKI Announcements
-  url: "/fpki/notifications/#fpki-announcements"
-  url_type: internal
-  open_in_new_window: false
-  external_link: false
-  class: panel-button
+
+
 
