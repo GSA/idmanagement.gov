@@ -895,6 +895,7 @@ The following certificates are published in the Federal Common Policy CA certifi
 - [Issued to: WidePoint ORC SSP CA 5](#issued-to-widepoint-orc-ssp-ca-5){:class="usa-link"}
 - [Issued to: WidePoint SSP Intermediate CA](#issued-to-widepoint-ssp-intermediate-ca){:class="usa-link"}
 - [Issued to: WidePoint SSP Intermediate CA](#issued-to-widepoint-ssp-intermediate-ca-2){:class="usa-link"}
+- [Issued to: XTec SSP Root CA](#issued-to-xtec-ssp-root-ca-1){:class="usa-link"}
 
 {% include alert-warning.html content="**Important!** To ensure PIV credentials are accepted by systems that are unable to perform dynamic path validation, you'll need to distribute additional intermediate CA certificates. Learn more on our [Frequently Asked Questions](#frequently-asked-questions){:class=\"usa-link\"} page." %}
 
@@ -945,11 +946,20 @@ The following certificates are published in the Federal Common Policy CA certifi
 | Certificate Attribute | Value |
 | :--------  | :-------- |
 | Distinguished Name | OU=US Treasury Root CA, OU=Certification Authorities, OU=Department of the Treasury, O=U.S. Government, C=US |
-| Validity | January 7, 2025 to January 7, 2028 |
-| Serial Number | 26dfcc2930c52fd5d909c228dbeab3ea057b4ad7 |
-| SHA-1 Thumbprint | acf3948806eda1ea966a4d484f7ce0d1b7bbce20 |
-| SHA-256 Thumbprint | 3927ed6e8e16f782d8106ed877d0d14fd1173f01938369b0052d036d992c177b |
-| Download Location | Click [here]({{site.baseurl}}/implement/certs/US_Treasury_Root_CA.cer){:class="usa-link"}|
+| Validity | December 15, 2026 to December 15, 2036 |
+| Serial Number | 008951f3a1aeb470b7aaf2776fd1832868 |
+| SHA-1 Thumbprint | aefe9e191702f63ce61cc1cbdd23cd8b2b94618e |
+| SHA-256 Thumbprint | 54b6796a310fca315b461ad056519c0d466d9ecf652a51565f8d9c94342303b6 |
+| Download Location | Click [here]({{site.baseurl}}/implement/certs/US_Treasury_Root_CA_rekey.cer){:class="usa-link"}|
+
+| Certificate Attribute | Value |
+| :--------  | :-------- |
+| Distinguished Name | OU=US Treasury Root CA, OU=Certification Authorities, OU=Department of the Treasury, O=U.S. Government, C=US |
+| Validity | December 15, 2026 to June 30, 2030 |
+| Serial Number | 7951b699337381484e0e2ecf12a2a6df |
+| SHA-1 Thumbprint | 4179c32e20ae4f7c2818b80e2229cf26c30cb552 |
+| SHA-256 Thumbprint | 089c8e9952ef123a8f7efdd4e9300d52ea244091d202232dee80986c3455a749 |
+| Download Location | Click [here]({{site.baseurl}}/implement/certs/US_Treasury_Root_CA_renewal.cer){:class="usa-link"}|
 
 #### Issued to: DigiCert Federal SSP Intermediate CA - G6 (Maintenance Mode)
 
@@ -1045,6 +1055,17 @@ The following certificates are published in the Federal Common Policy CA certifi
 | SHA-1 Thumbprint | 9ddaea4fa63e9813b04ae4918e438d69ccdfdadd |
 | SHA-256 Thumbprint | 8b501cc59de687dee540b809d5ddbc9e81719d8aecf7139b21d3f4271ea82447 |
 | Download Location | Click [here]({{site.baseurl}}/implement/certs/WidePoint_SSP_Intermediate_CA_2.cer){:class="usa-link"}|
+
+#### Issued to: XTec SSP Root CA 1
+
+| Certificate Attribute | Value |
+| :--------  | :-------- |
+| Distinguished Name | CN=XTec SSP Root CA 1, OU=Certification Authorities, O=XTec Incorporated, C=US |
+| Validity | November 30, 2026 to November 30, 2036  |
+| Serial Number | 562d882fbefc16bd86fcea334ba93d17 |
+| SHA-1 Thumbprint | 4463679e687764871bd3c4ffcbb1dd8deaafc275 |
+| SHA-256 Thumbprint | 2d2bd92f98386933acc284d6552b8129d9d8e7fff19986c43112fa6de2813362 |
+| Download Location | Click [here]({{site.baseurl}}/implement/certs/XTec_SSP_Root_CA_1.cer){:class="usa-link"}|
 
 ### Certificates issued to the Federal Common Policy CA
 

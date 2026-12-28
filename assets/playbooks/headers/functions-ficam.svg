@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 228" role="img" aria-labelledby="title">
+<title id="title">An identity credential connected to federal policy, agencies, and guidance</title>
+<defs><linearGradient id="background" x2="1" y2="1"><stop stop-color="#003c71"/><stop offset="1" stop-color="#265986"/></linearGradient></defs>
+<style>.line{fill:none;stroke:#8ec4e4;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.soft{fill:#80b9dc;opacity:.07}.panel{fill:#124b7c;stroke:#9dc9e4;stroke-width:1.5}.gold{fill:#e5b548;stroke:none}.goldline{fill:none;stroke:#e5b548;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.white{fill:none;stroke:#edf6ff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.muted{opacity:.35}.micro{font-family:Arial,sans-serif;font-size:10px;letter-spacing:1.5px;fill:#b8d6eb}.label{font-family:Arial,sans-serif;font-size:11px;fill:#edf6ff}</style>
+<path fill="url(#background)" d="M0 0h520v228H0z"/>
+<g transform="translate(260 119) scale(.86) translate(-260 -105)">
+<circle class="soft" cx="260" cy="105" r="122"/><circle class="line muted" cx="260" cy="105" r="87" stroke-dasharray="3 9"/>
+<path class="line" d="M209 103H143M311 103H377M260 61V33M260 148V180"/>
+<rect class="panel" x="207" y="60" width="106" height="90" rx="9"/><rect class="gold" x="244" y="54" width="32" height="12" rx="4"/>
+<circle class="white" cx="238" cy="93" r="9"/><path class="white" d="M223 120v-4c0-12 30-12 30 0v4M267 86h27M267 98h20M267 110h23M224 134h69"/>
+<circle class="panel" cx="116" cy="103" r="26"/><path class="white" d="M99 99l17-10 17 10M102 102h28M105 104v13m11-13v13m11-13v13M100 120h32"/>
+<circle class="panel" cx="404" cy="103" r="26"/><path class="white" d="M393 89h22v27h-22zM398 96h12M398 102h12"/><path class="goldline" d="M401 113l5 5 10-12"/>
+<circle class="gold" cx="260" cy="33" r="5"/><circle class="gold" cx="260" cy="180" r="5"/>
+
+</g>
+<text class="micro" x="25" y="29">IDENTITY · POLICY · GUIDANCE</text>
+</svg>
