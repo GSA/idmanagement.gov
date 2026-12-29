@@ -26,6 +26,8 @@ env:
   # A run that needs a rerun waits RETRY_WAIT_SECONDS and crawls once more before failing.
   ATTEMPTS: '2'
   RETRY_WAIT_SECONDS: '900'
+  # Asked to review each update, but not required to. Separate GitHub usernames with spaces.
+  REVIEWERS: maxwellfunk dproudGSA
 
 jobs:
   plan:
@@ -247,6 +249,18 @@ jobs:
             fi
           fi
 
+          # Ask one person at a time, so someone who has left doesn't block the others. A failed
+          # request is only a warning, because the PR is already open.
+          request_reviews() {
+            local reviewer
+            for reviewer in $REVIEWERS; do
+              if ! gh api --silent --method POST "repos/$GH_REPO/pulls/$1/requested_reviewers" \
+                  -f "reviewers[]=$reviewer"; then
+                echo "::warning title=Review not requested::Could not ask $reviewer to review PR #$1. Check their access and REVIEWERS in the workflow."
+              fi
+            done
+          }
+
           # GitHub signs the commit. The helper moves the branch only if its head still matches.
           changed="$(git status --porcelain | sed 's/^...//')"
           paths=()
@@ -261,6 +275,7 @@ jobs:
             echo "::notice title=PR updated::$url now shows commit $commit."
             echo "[PR #$number]($url) updated with the new commit and summary." >> "$GITHUB_STEP_SUMMARY"
             echo "url=$url" >> "$GITHUB_OUTPUT"
+            request_reviews "$number"
             exit 0
           fi
 
@@ -282,6 +297,7 @@ jobs:
             echo "::notice title=PR opened::$url"
             echo "[PR opened]($url)." >> "$GITHUB_STEP_SUMMARY"
             echo "url=$url" >> "$GITHUB_OUTPUT"
+            request_reviews "${url##*/}"
             exit 0
           fi
           echo "::error title=Could not open the PR::The branch is pushed. Open the PR with the link in the run summary. If the error says Actions may not create pull requests, the repository setting is off."
