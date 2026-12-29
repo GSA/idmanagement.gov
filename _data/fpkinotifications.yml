@@ -32,7 +32,37 @@
 # ee_ocsp_uri:
 #
 
-- notice_date: December 9, 2025
+- notice_date: December 21, 2026
+  change_type: CA Certificate Issuance
+  system: FPKI Trust Infrastructure - Federal Common Policy CA G2
+  change_description: The Federal Common Policy CA G2 issued a new certificate to the US Treasury Root CA valid from 12/15/2026 to 12/15/2036.
+  contact: fpki dash help at gsa dot gov
+  ca_certificate_hash: aefe9e191702f63ce61cc1cbdd23cd8b2b94618e
+  ca_certificate_issuer: CN=Federal Common Policy CA G2, OU=FPKI, O=U.S. Government, C=US
+  ca_certificate_subject: OU=US Treasury Root CA, OU=Certification Authorities, OU=Department of the Treasury, O=U.S. Government, C=US
+  cdp_uri: http://repo.fpki.gov/fcpca/fcpcag2.crl
+  aia_uri: http://repo.fpki.gov/fcpca/caCertsIssuedTofcpcag2.p7c
+  sia_uri: http://pki.treasury.gov/root_sia.p7c 
+  ocsp_uri: N/A
+  ee_cdp_uri: N/A
+  ee_ocsp_uri: http://pki.treasury.gov/US_Treasury_Root_CA.crl
+
+- notice_date: December 21, 2026
+  change_type: CA Certificate Issuance
+  system: FPKI Trust Infrastructure - Federal Common Policy CA G2
+  change_description: The Federal Common Policy CA G2 issued a renewed/modified certificate to the US Treasury Root CA valid from 12/15/2026 to 6/30/2030.
+  contact: fpki dash help at gsa dot gov
+  ca_certificate_hash: 4179c32e20ae4f7c2818b80e2229cf26c30cb552
+  ca_certificate_issuer: CN=Federal Common Policy CA G2, OU=FPKI, O=U.S. Government, C=US
+  ca_certificate_subject: OU=US Treasury Root CA, OU=Certification Authorities, OU=Department of the Treasury, O=U.S. Government, C=US
+  cdp_uri: http://repo.fpki.gov/fcpca/fcpcag2.crl
+  aia_uri: http://repo.fpki.gov/fcpca/caCertsIssuedTofcpcag2.p7c
+  sia_uri: http://pki.treasury.gov/root_sia.p7c 
+  ocsp_uri: N/A
+  ee_cdp_uri: N/A
+  ee_ocsp_uri: http://pki.treasury.gov/US_Treasury_Root_CA.crl
+
+- notice_date: December 9, 2026
   change_type: CA Certificate Revocation
   system: FPKI Trust Infrastructure - Federal Bridge CA G4
   change_description: The Federal Bridge CA G4 revoked a cross-certificate to the WidePoint NFI Root 2 CA.
@@ -47,7 +77,7 @@
   ee_cdp_uri: N/A
   ee_ocsp_uri: N/A
 
-- notice_date: December 9, 2025
+- notice_date: December 9, 2026
   change_type: CA Certificate Revocation
   system: FPKI Trust Infrastructure - Federal Bridge CA G4
   change_description: The Federal Bridge CA G4 revoked a certificate to the STRAC Bridge Root Certification Authority.
@@ -62,7 +92,7 @@
   ee_cdp_uri: N/A
   ee_ocsp_uri: http://pki.strac.org/bridge/crl/STRACBridgeRootCA.crl
 
-- notice_date: December 9, 2025
+- notice_date: December 9, 2026
   change_type: CA Certificate Revocation
   system: FPKI Trust Infrastructure - Federal Bridge CA G4
   change_description: The Federal Bridge CA G4 revoked a certificate to IdenTrust Global Common Root CA 1.
@@ -77,7 +107,7 @@
   ee_cdp_uri: N/A
   ee_ocsp_uri: N/A
   
-- notice_date: December 9, 2025
+- notice_date: December 9, 2026
   change_type: CA Certificate Revocation
   system: FPKI Trust Infrastructure - Federal Bridge CA G4
   change_description: The Federal Bridge CA G4 revoked a certificate to the DigiCert Federated ID L3 CA.
@@ -92,7 +122,7 @@
   ee_cdp_uri: N/A
   ee_ocsp_uri: N/A
 
-- notice_date: December 9, 2025
+- notice_date: December 9, 2026
   change_type: CA Certificate Revocation
   system: FPKI Trust Infrastructure - Federal Bridge CA G4
   change_description: The Federal Bridge CA G4 revoked a cross certificate to the DigiCert Federated ID CA - G2.

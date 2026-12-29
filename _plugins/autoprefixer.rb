@@ -11,15 +11,13 @@ module Autoprefixer
         end
 
         def process()
-            options = @site.config['autoprefixer'] || {}
+            options = (@site.config['autoprefixer'] || {}).transform_keys(&:to_sym)
             @batch.each do |item|
                 path = item.destination(@site.dest)
-                File.open(path, 'r+') do |file|
-                    content = file.read
-                    file.truncate(0)
-                    file.rewind
-                    file.write(AutoprefixerRails.process(content, options))
-                end
+                # Autoprefixer consumes option keys; give every file its own copy.
+                # Finish processing before replacing the generated CSS.
+                content = AutoprefixerRails.process(File.read(path), options.dup)
+                File.write(path, content)
             end
 
             @batch.clear
