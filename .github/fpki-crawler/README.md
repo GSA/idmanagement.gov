@@ -12,8 +12,9 @@ To run again, open **Actions → FPKI crawler update → Run workflow** and choo
 Review the certificate changes before merging. No job merges a PR.
 
 Each new or updated PR asks the people listed in `REVIEWERS` in the workflow for a review.
-Their review is optional. They need write access to be asked, and a failed request only
-adds a warning to the run.
+Only one of them needs to check it, and their review is optional. The PR says what to look
+for and how to rerun. They need write access to be asked, and a failed request only adds a
+warning to the run.
 
 ## When a run fails
 

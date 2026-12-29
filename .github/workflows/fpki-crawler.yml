@@ -135,6 +135,7 @@ jobs:
           if [ -n "$latest" ] && [ "$latest" != "$CRAWLER_COMMIT" ]; then
             extra=(--warning "$CRAWLER_REPOSITORY has changed since the pinned commit ${CRAWLER_COMMIT:0:7} (now ${latest:0:7}). Review its changes and update CRAWLER_COMMIT in the workflow.")
           fi
+          review_note="**Review:** only one of ${REVIEWERS// / or } needs to check this. Confirm that each removed certificate should be gone, because a bad crawl can drop one that returns later. If something looks wrong, [run the crawler again]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/workflows/fpki-crawler.yml) before merging: choose **Run workflow** on \`staging\`. A successful run in the same week updates this PR. A later run opens a new one."
           result=fail
           for attempt in $(seq 1 "$ATTEMPTS"); do
             out="$RUNNER_TEMP/attempt-$attempt"
@@ -149,6 +150,7 @@ jobs:
               python automation/.github/fpki-crawler/check_run.py "$out" site/_implement/tools \
                 --inventory "$out/accepted-certificates.json" \
                 --exclusions crawler/py-crawler/exclude_thumbprints.txt "${extra[@]}" \
+                --review-note "$review_note" \
                 --note "Crawler ${CRAWLER_REPOSITORY}@${CRAWLER_COMMIT:0:7}. [Workflow run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})"
               code=$?
               set -e
