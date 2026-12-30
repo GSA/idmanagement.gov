@@ -1,6 +1,7 @@
 """Check one crawler run against the published files, and write the PR summary.
 
-Usage: check_run.py RUN_DIR BASELINE_DIR [--exclusions FILE] [--inventory FILE] [--out DIR] [--note TEXT]
+Usage: check_run.py RUN_DIR BASELINE_DIR [--exclusions FILE] [--inventory FILE] [--out DIR]
+                    [--note TEXT] [--review-note TEXT]
 
 RUN_DIR and BASELINE_DIR each hold the three crawler files. BASELINE_DIR is what the
 website publishes now. Writes summary.json and pr-body.md to --out (default RUN_DIR).
@@ -379,7 +380,7 @@ def describe(entry):
     return f"- {name}, issued by {entry['issuer_name']}: {what}."
 
 
-def body(summary, note):
+def body(summary, note, review_note=''):
     lines = []
     reasons = summary['rerun_reasons'] + summary['review_reasons']
     counts = summary['counts']
@@ -396,6 +397,8 @@ def body(summary, note):
         lines += ['Left out by the exclusion list: ' + '; '.join(summary['left_out_by_exclusions']) + '.', '']
     if summary.get('warnings'):
         lines += ['**Warnings:**', ''] + [f'- {w}' for w in summary['warnings']] + ['']
+    if review_note:
+        lines += [review_note, '']
     footer = (f'{counts["accepted"]} accepted, {counts["rejected"]} rejected. Graph: {counts["graph_nodes"]} '
               f'authorities, {counts["graph_edges"]} relationships.')
     lines.append(f'<sub>{footer} {note}</sub>' if note else f'<sub>{footer}</sub>')
@@ -410,6 +413,7 @@ def main():
     parser.add_argument('--inventory', help='accepted certificate fingerprints from crawl.py')
     parser.add_argument('--out')
     parser.add_argument('--note', default='')
+    parser.add_argument('--review-note', default='', help='what reviewers should check, shown above the footer')
     parser.add_argument('--warning', action='append', default=[], help='extra warning for the summary')
     parser.add_argument('--today', help='YYYY-MM-DD, for testing')
     args = parser.parse_args()
@@ -428,7 +432,7 @@ def main():
         return FAIL
     summary['warnings'] += args.warning
     (out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
-    (out / 'pr-body.md').write_text(body(summary, args.note))
+    (out / 'pr-body.md').write_text(body(summary, args.note, args.review_note))
     print(summary['outcome'], '|', '; '.join(summary['problems'] + summary['rerun_reasons']
                                             + summary['review_reasons']) or 'no issues',
           '| added', len(summary['added']), 'removed', len(summary['removed']))
