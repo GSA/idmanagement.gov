@@ -12,23 +12,49 @@ where we provide an easy way to manage your navigation system
     <div class="usa-nav__inner">
       <button class="usa-nav__close"><img src="{{site.baseurl}}/assets/img/usa-icons/close.svg" alt="close"></button>
       <ul class="usa-nav__primary usa-accordion">
+        {% assign current_path = page.url | replace: 'index.html', '' | append: '/' | replace: '//', '/' %}
+        {% assign current_menu_index = 0 %}
+        {% assign longest_match = 0 %}
+        {% for nav_item in include.primary_navigation %}
+          {% assign menu_index = forloop.index %}
+          {% if nav_item.children %}
+            {% for child in nav_item.children %}
+              {% assign candidate_path = child.url | append: '/' | replace: '//', '/' %}
+              {% assign candidate_length = candidate_path | size %}
+              {% assign path_prefix = current_path | slice: 0, candidate_length %}
+              {% if path_prefix == candidate_path and candidate_length > longest_match %}
+                {% assign current_menu_index = menu_index %}
+                {% assign longest_match = candidate_length %}
+              {% endif %}
+            {% endfor %}
+          {% else %}
+            {% assign candidate_path = nav_item.url | append: '/' | replace: '//', '/' %}
+            {% assign candidate_length = candidate_path | size %}
+            {% assign path_prefix = current_path | slice: 0, candidate_length %}
+            {% if current_path == candidate_path or candidate_path != '/' and path_prefix == candidate_path %}
+              {% if candidate_length > longest_match %}
+                {% assign current_menu_index = menu_index %}
+                {% assign longest_match = candidate_length %}
+              {% endif %}
+            {% endif %}
+          {% endif %}
+        {% endfor %}
         {% for nav_item in include.primary_navigation %}
         {% unless nav_item.children %}
-        {% assign basedir = page.url | remove_first: '/' | split: '/' | first | lstrip %}
-        {% assign linkdir = nav_item.url |  replace: "/", ""  | lstrip %}
         <li class="usa-nav__primary-item">
-          <a class="usa-nav__link{% if basedir == linkdir %} usa-current{% endif %}"
+          <a class="usa-nav__link{% if forloop.index == current_menu_index %} usa-current{% endif %}"
+            {% if page.url == nav_item.url %}aria-current="page"{% endif %}
             href="{{ nav_item.url | prepend: site.baseurl}}" aria-label="{{ nav_item.name | escape }}"><span>{{ nav_item.name | escape }}</span></a>
         </li>
         {% else %}
         {% assign nav_id = 'primary-nav-' | append: forloop.index %}
         <li class="usa-nav__primary-item" role="listitem">
-          <button class="usa-accordion__button usa-nav__link" aria-expanded="false"
+          <button class="usa-accordion__button usa-nav__link{% if forloop.index == current_menu_index %} usa-current{% endif %}" aria-expanded="false"
             aria-controls="{{ nav_id }}"><span>{{ nav_item.name | escape }}</span></button>
           <ul id="{{ nav_id }}" class="usa-nav__submenu">
             {% for subnav_item in nav_item.children %}
             <li class="usa-nav__submenu-item">
-              <a href="{{ subnav_item.url | prepend: site.baseurl }}" aria-label="{{ subnav_item.name | escape }}">{{ subnav_item.name | escape }}</a>
+              <a href="{{ subnav_item.url | prepend: site.baseurl }}" {% if page.url == subnav_item.url %}aria-current="page"{% endif %}aria-label="{{ subnav_item.name | escape }}">{{ subnav_item.name | escape }}</a>
             </li>
             {% endfor %}
           </ul>

@@ -1,15 +1,16 @@
 ---
 layout: page
 collection: arch
-title:  FICAM Drives Federal Quantum Readiness
+title:  FICAM Drives Federal Quantum Transition
 permalink: /pqc/
 sidenav: arch
 sticky_sidenav: true
 
 subnav:
-  - text: Resources
-    href: '#resources'
-
+  - text: Phase 1
+    href: '#phase-1'
+  - text: Phase 2
+    href: '#phase-2'
 ---
 
 The Federal Identity, Cybersecurity, and Access Management (FICAM) program is helping to lead federal efforts to prepare for post-quantum cryptography (PQC) to protect identities, credentials, and access at enterprise scale. 
@@ -30,34 +31,34 @@ To date, our initial experiments have identified viable pathways for integrating
 
 GSA’s PQC experimentation aligns with federal priorities to prepare for the advent of quantum computing, which poses significant risks to the security of classical public key cryptographic systems used in both physical and logical access controls.
 
-**Phase 1**
+## **Phase 1**
 
 <div class="usa-alert usa-alert--success">
   <div class="usa-alert__body">
     <h4 class="usa-alert__heading">Complete</h4>
     <p class="usa-alert__text">
-      OGP published its <a href="https://www.idmanagement.gov/experiments/gsa-pqc-experiment/" target="_blank">findings from Phase 1</a> of the PQC experiment in June 2025.
+      OGP published its <a href="{{site.baseurl}}/gsa-pqc-experiment/" target="_blank">findings from Phase 1</a> of the PQC experiment in June 2025.
     </p>
   </div>
 </div>
 
-Phase 1 piloted next-generation PIV technology to improve secure digital identity, with a focus on secure, quantum-resilient issuance and management of PIV credentials. It involved testing the use of 3K, 4K, ED25519, X25519, Dilithium 4, 5, and 6 algorithms for PIV credential issuance, authentication, digital signing, and full certificate lifecycle management.
+<!-- Phase 1 piloted next-generation PIV technology to improve secure digital identity, with a focus on secure, quantum-resilient issuance and management of PIV credentials. It involved testing the use of 3K, 4K, ED25519, X25519, Dilithium 4, 5, and 6 algorithms for PIV credential issuance, authentication, digital signing, and full certificate lifecycle management. -->
 
-**Phase 2**
+## **Phase 2**
 
-<div class="usa-alert usa-alert--warning">
+<div class="usa-alert usa-alert--success">
   <div class="usa-alert__body">
-    <h4 class="usa-alert__heading">In Progress</h4>
+    <h4 class="usa-alert__heading">Complete</h4>
     <p class="usa-alert__text">
-      Agencies interested in learning more about the ongoing Phase 2 experimentation should contact <a href="mailto:icam@gsa.gov">icam@gsa.gov</a>.
+      Click <a href="{{site.baseurl}}/quantum-pki/">here</a> to review the executive summary for Phase 2.
     </p>
   </div>
 </div>
 
-Phase 2 seeks to deliver a deployable, standards-aligned, PQC PKI CA service blueprint and an operational pilot that can scale across agencies while maintaining compatibility with Federal PKI trust expectations and existing PIV workflows.
+<!-- Phase 2 seeks to deliver a deployable, standards-aligned, PQC PKI CA service blueprint and an operational pilot that can scale across agencies while maintaining compatibility with Federal PKI trust expectations and existing PIV workflows. -->
 
 ## FPKI Bridge & Root Authority Working Lab
 
 Federal PKI has recently introduced the Bridge & Root Authority Working Lab (BRAWL). The initial iteration of BRAWL facilitates partner PQC experiments by providing a ML-DSA-87 self-signed Root CA certificate and Bridge CA from which PKI issuing partners can request intermediate CA certificates, issuing CA certificates, or cross-certificates. This allows PKI partners to conduct end entity certificate PQC tests (e.g., application usage, processing times, etc.) with full path discovery and validation capabilities, as expected in a PQC pure FPKI environment.
 
-Please see [this link](https://www.idmanagement.gov/implement/fpkicite/) for additional information to include the [FPKI draft PQC certificate and CRL profiles](https://www.idmanagement.gov/docs/fpki-x509-cert-profile-common-pqc.pdf) as well as contact information for requesting a CA certificate from BRAWL.
+Please see [this link]({{site.baseurl}}/implement/fpkicite/){:rel="noopener noreferrer"}{:class="usa-link"} for additional information to include the [FPKI draft PQC certificate and CRL profiles]({{site.baseurl}}/docs/fpki-x509-cert-profile-common-pqc.pdf){:rel="noopener noreferrer"}{:class="usa-link"} as well as contact information for requesting a CA certificate from BRAWL.

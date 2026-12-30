@@ -1,0 +1,36 @@
+{% if page.url != '/' and page.title and page.breadcrumbs != false %}
+<div class="site-breadcrumb-band">
+<div class="grid-container site-breadcrumb-row">
+  <nav class="usa-breadcrumb site-breadcrumb" aria-label="Breadcrumbs">
+    <ol class="usa-breadcrumb__list">
+      <li class="usa-breadcrumb__list-item"><a class="usa-breadcrumb__link site-breadcrumb-home" href="{{ '/' | relative_url }}" aria-label="Home"><span class="site-breadcrumb-home-icon" aria-hidden="true"></span></a></li>
+      {% assign breadcrumb_parts = page.url | split: '/' %}
+      {% assign breadcrumb_path = '' %}
+      {% assign breadcrumb_current = page.url | replace: 'index.html', '' | append: '/' | replace: '//', '/' %}
+      {% for part in breadcrumb_parts %}
+        {% if part != '' and part != 'index.html' %}
+          {% assign breadcrumb_path = breadcrumb_path | append: '/' | append: part %}
+          {% assign ancestor_url = breadcrumb_path | append: '/' %}
+          {% unless ancestor_url == breadcrumb_current %}
+            {% assign ancestor_page = site.pages | where: 'url', ancestor_url | first %}
+            {% unless ancestor_page %}{% assign ancestor_page = site.documents | where: 'url', ancestor_url | first %}{% endunless %}
+            {% if ancestor_page.title %}
+              {% assign ancestor_title = ancestor_page.title %}
+              {% for item in site.primary_navigation %}
+                {% if item.url == ancestor_url %}{% assign ancestor_title = item.name %}{% endif %}
+              {% endfor %}
+              <li class="usa-breadcrumb__list-item"><a class="usa-breadcrumb__link" href="{{ ancestor_url | relative_url }}"><span>{{ ancestor_title | escape }}</span></a></li>
+            {% endif %}
+          {% endunless %}
+        {% endif %}
+      {% endfor %}
+      <li class="usa-breadcrumb__list-item usa-current" aria-current="page"><span>{{ page.title | escape }}</span></li>
+    </ol>
+    <button type="button" class="site-breadcrumb-copy" aria-label="Copy current page link" title="Copy current page link" hidden>
+      <span aria-hidden="true"></span>
+    </button>
+    <span class="usa-sr-only" data-breadcrumb-copy-status role="status"></span>
+  </nav>
+</div>
+</div>
+{% endif %}
