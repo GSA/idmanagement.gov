@@ -286,10 +286,26 @@ These CAs associated with these CA certificates are actively issuing PIV , PIV-I
 #### Entrust Managed Services SSP CA
 - Subject: OU = Entrust Managed Services SSP CA, OU = Certification Authorities, O = Entrust, C = US
 - Issuer: OU = Entrust Managed Services Root CA, OU = Certification Authorities, O = Entrust, C = US
+- Serial #: 44823a31
+- Validity: July 7, 2026 to November 7, 2035
+- SHA-1 Hash: dc09bdb8290be0e23dd566c52ee444f9a59233be
+- CRL DP: [http://sspweb.managed.entrust.com/CRLs/EMSSSPCA5.crl](http://sspweb.managed.entrust.com/CRLs/EMSSSPCA5.crl){:target="_blank"}{:rel="noopener noreferrer"}{:class="usa-link"}
+
+#### Entrust Managed Services SSP CA
+- Subject: OU = Entrust Managed Services SSP CA, OU = Certification Authorities, O = Entrust, C = US
+- Issuer: OU = Entrust Managed Services Root CA, OU = Certification Authorities, O = Entrust, C = US
 - Serial #: 4481b22f
 - Validity: July 11, 2023 to November 11, 2030
 - SHA-1 Hash: 19fea49c468760edce9600a9da9657b484734d24
 - CRL DP: [http://sspweb.managed.entrust.com/CRLs/EMSSSPCA4.crl](http://sspweb.managed.entrust.com/CRLs/EMSSSPCA4.crl){:target="_blank"}{:rel="noopener noreferrer"}{:class="usa-link"}
+
+#### Entrust Derived Credential SSP CA
+- Subject: OU = Entrust Derived Credential SSP CA, OU = Certification Authorities, O = Entrust, C = US
+- Issuer: OU = Entrust Managed Services Root CA, OU = Certification Authorities, O = Entrust, C = US
+- Serial #: 44823af5
+- Validity: July 13, 2026 to Noember 13, 2035
+- SHA-1 Hash: a88724dc6c95d3aaa022e5cf117a4ffe82bf91e9
+- CRL DP: [http://feddcsweb.managed.entrust.com/CRLs/FedDCSCA1.crl](http://feddcsweb.managed.entrust.com/CRLs/FedDCSCA1.crl){:target="_blank"}{:rel="noopener noreferrer"}{:class="usa-link"}
 
 #### Entrust Derived Credential SSP CA
 - Subject: OU = Entrust Derived Credential SSP CA, OU = Certification Authorities, O = Entrust, C = US
@@ -302,18 +318,18 @@ These CAs associated with these CA certificates are actively issuing PIV , PIV-I
 #### FTI Certification Authority
 - Subject: OU = FTI Certification Authority, OU = FTI PKI Trust Infrastructure, O = Foundation for Trusted Identity, C = US
 - Issuer: OU = STRAC Bridge Root Certification Authority, OU = STRAC PKI Trust Infrastructure, O = STRAC, C = US
-- Serial #: 0141
-- Validity: January 7, 2023 to January 6, 2026
-- SHA-1 Hash: cbbc028fae9da429e1b34a4ccadd9cd815b40d9c
+- Serial #: 01c1
+- Validity: December31, 2025 to December 30, 2028
+- SHA-1 Hash: 2250753763ec64033c1b19d6ddb897583fda8e59
 - CRL DP: [http://pki.fti.org/fti_ca/crl/FTICA.crl](http://pki.fti.org/fti_ca/crl/FTICA.crl){:target="_blank"}{:rel="noopener noreferrer"}{:class="usa-link"}
 
 #### HHS-FPKI-Intermediate-CA-E1
 - Subject: CN = HHS-FPKI-Intermediate-CA-E1, OU = Certification Authorities, OU = HHS, O = U.S. Government, C = US 
 - Issuer: OU = Entrust Managed Services Root CA, OU = Certification Authorities, O = Entrust, C = US
-- Serial #: 44817282 
-- Validity: February 23, 2022 to July 23, 2029 
-- SHA-1 Hash: 492a40e6477eed5c39a58c24d6f3d5bffb0e1083 
-- CRL DP: [http://hhspkicrl.managed.entrust.com/CRLs/HHSEntrustCA2.crl](http://hhspkicrl.managed.entrust.com/CRLs/HHSEntrustCA2.crl){:target="_blank"}{:rel="noopener noreferrer"}{:class="usa-link"}
+- Serial #: 448223b1 
+- Validity: January 8, 2026 to December 8, 2030 
+- SHA-1 Hash: 07b025b237400a87182b30d6233c7a6c6a472d9d 
+- CRL DP: [http://hhspkicrl.managed.entrust.com/CRLs/HHSEntrustCA3.crl](http://hhspkicrl.managed.entrust.com/CRLs/HHSEntrustCA3.crl){:target="_blank"}{:rel="noopener noreferrer"}{:class="usa-link"}
 
 #### NASA Operational CA  
 - Subject: OU = NASA Operational CA, OU = Certification Authorities, OU = NASA, O = U.S. Government, C = US  
@@ -378,14 +394,6 @@ These CAs associated with these CA certificates are actively issuing PIV , PIV-I
 - Validity: May 17, 2025 to February 13, 2035
 - SHA-1 Hash: 4078fe87dc2f655ce2b3220c2ff7fb25c29e1772
 - CRL DP: [http://crl-server.orc.com/CRLs/DoTAgencyCAG7.crl](http://crl-server.orc.com/CRLs/DoTAgencyCAG7.crl){:target="_blank"}{:rel="noopener noreferrer"}{:class="usa-link"}
-
-#### USPTO INTR CA1
-- Subject: CN = USPTO_INTR_CA1, CN = AIA, CN = Public Key Services, CN = Services, CN = Configuration, DC = uspto, DC = gov
-- Issuer: CN = USPTO_INTR_CA1, CN = AIA, CN = Public Key Services, CN = Services, CN = Configuration, DC = uspto, DC = gov
-- Serial #: 162a8a8ddfb79fa3460a7a92765926fb108fd6aa
-- Validity: October 19, 2023 to October 19, 2026
-- SHA-1 Hash: 02ecec9eb7229055c57caeaade6f1ae056fb4327
-- CRL DP: [http://ipki.uspto.gov/IPKI/CRLs/CombinedCRL4.crl](http://ipki.uspto.gov/IPKI/CRLs/CombinedCRL4.crl){:target="_blank"}{:rel="noopener noreferrer"}{:class="usa-link"}
 
 #### WidePoint ORC NFI 4
 - Subject: CN = WidePoint ORC NFI 4, OU = Certification Authorities, O = WidePoint, C = US
@@ -456,6 +464,14 @@ These CA certificates have issued PIV, PIV-I and/or Derived PIV authentication c
 - Validity: August 13, 2019 to July 13, 2029
 - SHA-1 Hash: 722e8abbe6b66e47d1bcec3c7ec47aa5bbe4d3c5
 - CRL DP: [http://sspweb.managed.entrust.com/CRLs/EMSSSPCA3.crl](http://sspweb.managed.entrust.com/CRLs/EMSSSPCA3.crl){:target="_blank"}{:rel="noopener noreferrer"}{:class="usa-link"}
+
+#### HHS-FPKI-Intermediate-CA-E1
+- Subject: CN = HHS-FPKI-Intermediate-CA-E1, OU = Certification Authorities, OU = HHS, O = U.S. Government, C = US 
+- Issuer: OU = Entrust Managed Services Root CA, OU = Certification Authorities, O = Entrust, C = US
+- Serial #: 44817282 
+- Validity: February 23, 2022 to July 23, 2029 
+- SHA-1 Hash: 492a40e6477eed5c39a58c24d6f3d5bffb0e1083 
+- CRL DP: [http://hhspkicrl.managed.entrust.com/CRLs/HHSEntrustCA2.crl](http://hhspkicrl.managed.entrust.com/CRLs/HHSEntrustCA2.crl){:target="_blank"}{:rel="noopener noreferrer"}{:class="usa-link"}
 
 #### NASA Operational CA 
 - Subject: OU = NASA Operational CA, OU = Certification Authorities, OU = NASA, O = U.S. Government, C = US  
@@ -540,10 +556,10 @@ These CA certificates have issued PIV, PIV-I and/or Derived PIV authentication c
 #### USPTO INTR CA1
 - Subject: CN = USPTO_INTR_CA1, CN = AIA, CN = Public Key Services, CN = Services, CN = Configuration, DC = uspto, DC = gov
 - Issuer: CN = USPTO_INTR_CA1, CN = AIA, CN = Public Key Services, CN = Services, CN = Configuration, DC = uspto, DC = gov
-- Serial #: 4c296f47
+- Serial #: 638d2953
 - Validity: April 7, 2018 to December 7, 2029
-- SHA-1 Hash: bc67b9e65ee05c3742c27187259ded3e6112a587
-- CRL DP: [http://ipki.uspto.gov/IPKI/CRLs/CombinedCRL3.crl](http://ipki.uspto.gov/IPKI/CRLs/CombinedCRL3.crl){:target="_blank"}{:rel="noopener noreferrer"}{:class="usa-link"}
+- SHA-1 Hash: 0728decec95f9b7f9c37471d765828998b929b55
+- CRL DP: [http://ipki.uspto.gov/IPKI/CRLs/CombinedCRL4.crl](http://ipki.uspto.gov/IPKI/CRLs/CombinedCRL4.crl){:target="_blank"}{:rel="noopener noreferrer"}{:class="usa-link"}
 
 #### Veterans Affairs User CA B1 (Decommissioned 3/14/2025, all issuing CAs and subscriber certificates revoked)
 - Subject: CN = Veterans Affairs User CA B1, OU = PKI, OU = Services, DC = va, DC = gov
