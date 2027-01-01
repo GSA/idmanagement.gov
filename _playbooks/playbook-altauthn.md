@@ -29,7 +29,7 @@ subnav:
   - text: Appendix A. References
     href: '#appendix-a---references'
   - text: Appendix B. Resources
-    href: '#appendix-b---resources'
+    href: '#appendix-b---external-resources'
 ---
 
 <img src="{{site.baseurl}}/assets/logo/logo-gsa.png" width="64" height='64' align="left" alt="U.S. General Services Administration Logo">

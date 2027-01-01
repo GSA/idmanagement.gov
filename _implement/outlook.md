@@ -11,7 +11,7 @@ subnav:
     - text: Before You Begin
       href: '#before-you-begin'
     - text: Configure S/MIME in Outlook
-      href: '#configure-s-mime-in-outlook'
+      href: '#configure-smime-in-outlook'
     - text: Certificate Publication in Modern Microsoft 365
       href: '#certificate-publication-in-modern-microsoft-365'
     - text: Send a Digitally Signed Email

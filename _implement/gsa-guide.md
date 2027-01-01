@@ -21,7 +21,7 @@ subnav:
   - text: FIDO2 Passkeys Fundamentals
     href: "#fido2-passkeys-fundamentals"
   - text: FIDO2 Passkeys Implementation Using the Unifyia Platform
-    href: "#fido2-passkeys-implementation-using-the-unifyia-platform"
+    href: "#passkeys-implementation-using-the-unifyia-platform"
   - text: System Configurations
     href: "#system-configurations"
   - text: User Self-Issuance of Passkeys
@@ -39,7 +39,7 @@ subnav:
   - text: Enroll User
     href: "#enroll-user"
   - text: Issue Passkeys
-    href: "#issue-passkeys"
+    href: "#issue-fido2-passkeys"
   - text: Issue Derived FIDO2 Credential
     href: "#issue-derived-fido2-credential"
   - text: Operator Issuing Mobile Credentials on the Unifyia ID Wallet App
@@ -59,7 +59,7 @@ subnav:
   - text: PKI Credential
     href: "#pki-credential"
   - text: Consent Credential - Push Verify
-    href: "#consent-credential-push-verify"
+    href: "#consent-credential---push-verify"
   - text: OTP Credential
     href: "#otp-credential"
   - text: Granular Lifecycle Management of the Passkeys
@@ -117,32 +117,32 @@ subnav:
 <li><a class="usa-link" href="#executive-summary">Executive Summary</a></li>
 <li><a class="usa-link" href="#scope">Scope</a></li>
 <li><a class="usa-link" href="#unifyia-platform">Unifyia Platform</a></li>
-<li><a class="usa-link" href="#passkeys-fido2-fundamentals">FIDO2 Passkeys Fundamentals</a></li>
-<li><a class="usa-link" href="#passkeys-fido2-implementation-using-the-unifyia-platform">FIDO2 Passkeys Implementation Using the Unifyia Platform</a>
+<li><a class="usa-link" href="#fido2-passkeys-fundamentals">FIDO2 Passkeys Fundamentals</a></li>
+<li><a class="usa-link" href="#passkeys-implementation-using-the-unifyia-platform">FIDO2 Passkeys Implementation Using the Unifyia Platform</a>
   <ol type="a">
     <li><a class="usa-link" href="#system-configurations">System Configurations</a></li> 
   </ol>
 </li>
-<li><a class="usa-link" href="#user-self-issuance-of-passkeys-fido2">User Self-Issuance of Passkeys</a>
+<li><a class="usa-link" href="#user-self-issuance-of-passkeys">User Self-Issuance of Passkeys</a>
   <ol type="a">
-    <li><a class="usa-link" href="#log-in-using-idp-credentials-to-issue-passkeys-fido2">Log In Using IDP Credentials to Issue Passkeys</a></li>
-    <li><a class="usa-link" href="#log-in-using-piv-id-to-issue-derived-passkeys-dfcs">Log In Using PIV ID to Issue Derived Passkeys</a></li>
+    <li><a class="usa-link" href="#log-in-using-idp-credentials-to-issue-passkeys">Log In Using IDP Credentials to Issue Passkeys</a></li>
+    <li><a class="usa-link" href="#log-in-using-piv-id-to-issue-derived-passkeys">Log In Using PIV ID to Issue Derived Passkeys</a></li>
     <li><a class="usa-link" href="#fido2-provisioning-on-behalf-of-relying-parties">FIDO2 Provisioning on Behalf of Relying Parties</a></li>
 </ol>
 </li>
 <li><a class="usa-link" href="#user-issuing-mobile-credentials-on-the-unifyia-id-wallet-app">User Issuing Mobile Credentials on the Unifyia ID Wallet App</a></li>
-<li><a class="usa-link" href="#operator-issuance-of-passkeys-fido2">Operator Issuance of Passkeys</a>
+<li><a class="usa-link" href="#operator-issuance-of-passkeys">Operator Issuance of Passkeys</a>
   <ol type="a">
     <li><a class="usa-link" href="#sponsor-user">Sponsor User</a></li>
     <li><a class="usa-link" href="#enroll-user">Enroll User</a></li>
-    <li><a class="usa-link" href="#issue-passkeys-fido2">Issue Passkeys (FIDO2)</a></li>
+    <li><a class="usa-link" href="#issue-fido2-passkeys">Issue Passkeys (FIDO2)</a></li>
     <li><a class="usa-link" href="#issue-derived-fido2-credential">Issue Derived FIDO2 Credential</a></li>
     <li><a class="usa-link" href="#operator-issuing-mobile-credentials-on-the-unifyia-id-wallet-app">Operator Issuing Mobile Credentials on the Unifyia ID Wallet App</a></li>
   </ol>
 </li>
 <li><a class="usa-link" href="#user-authentication-using-the-issued-credentials">User Authentication Using the Issued Credentials</a>
     <ol type="a">
-      <li><a class="usa-link" href="#authenticate-using-the-passkeys-fido2">Authenticate Using the Passkeys</a>
+      <li><a class="usa-link" href="#authenticate-using-the-passkeys">Authenticate Using the Passkeys</a>
         <ol type="i">
           <li><a class="usa-link" href="#scan-a-qr-code-to-authenticate">Scan a QR Code to Authenticate</a></li>
           <li><a class="usa-link" href="#use-security-keys-to-authenticate">Use Security Keys to Authenticate</a></li>
@@ -152,13 +152,13 @@ subnav:
         <ol type="i">
           <li><a class="usa-link" href="#fido2-credential">FIDO2 Credential</a></li>
           <li><a class="usa-link" href="#pki-credential">PKI Credential</a></li>
-          <li><a class="usa-link" href="#consent-credential-push-verify">Consent Credential - Push Verify</a></li>
+          <li><a class="usa-link" href="#consent-credential---push-verify">Consent Credential - Push Verify</a></li>
           <li><a class="usa-link" href="#otp-credential">OTP Credential</a></li> 
         </ol>
       </li>
     </ol>
 </li> 
-<li><a class="usa-link" href="#granular-lifecycle-management-of-the-passkeys-fido2">Granular Lifecycle Management of the Passkeys</a>
+<li><a class="usa-link" href="#granular-lifecycle-management-of-the-passkeys">Granular Lifecycle Management of the Passkeys</a>
   <ol type="a">
   <li><a class="usa-link" href="#operator-lifecycle-actions">Operator Lifecycle Actions</a></li>
   <li><a class="usa-link" href="#user-lifecycle-actions">User Lifecycle Actions</a></li>

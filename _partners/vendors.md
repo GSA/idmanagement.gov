@@ -32,7 +32,7 @@ Two FIPS 201 product categories require additional testing at a testing facility
 
 1. Smart card credentials PIV Card Bodies -  Products are listed on the [GSA FIPS 201 Approved Products List \- PIV Cards]({{site.baseurl}}/fips201/#approved-products---piv-smart-cards){:rel="noopener noreferrer"}{:class="usa-link"} category.
 
-2. Physical Access Control Systems (PACS) - Products are listed on the [GSA FIPS 201 Approved Products List \- Physical Access Control System Components]({{site.baseurl}}/fips201/#approved-products---physical-access-control-systems){:rel="noopener noreferrer"}{:class="usa-link usa-link--external"} category.
+2. Physical Access Control Systems (PACS) - Products are listed on the [GSA FIPS 201 Approved Products List \- Physical Access Control System Components]({{site.baseurl}}/fips201/#approved-products---1301-and-1302-topology){:rel="noopener noreferrer"}{:class="usa-link usa-link--external"} category.
 
 Please contact [fips201ep@gsa.gov](mailto:fips201ep@gsa.gov){:class="usa-link"} if you have questions regarding product approval.
 

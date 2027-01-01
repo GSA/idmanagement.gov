@@ -29,7 +29,7 @@ The FICAM testing program – also known as the [Federal Information Processing 
 The **Approved Products List (APL)** contains the official list of these tested products. There are currently two approved product categories:
 
 1. [PIV Cards]({{site.baseurl}}/fips201/#approved-piv-cards){:rel="noopener noreferrer"}{:class="usa-link"}
-2. [Physical Access Control Systems]({{site.baseurl}}/fips201/#approved-products---physical-access-control-systems){:rel="noopener noreferrer"}{:class="usa-link"}
+2. [Physical Access Control Systems]({{site.baseurl}}/fips201/#approved-products---1301-and-1302-topology){:rel="noopener noreferrer"}{:class="usa-link"}
 
 **Why can't I find a category or product?**
 
@@ -52,7 +52,7 @@ The following organizations offer Identity, Credential, and Access Management se
 
 ## Business Identity Services
 
-- [FPKI Individual Certificate Providers]({{site.baseurl}}/trust-services/#non-government-pki-trust-framework){:rel="noopener noreferrer"}{:class="usa-link"} – Offers small numbers of digital certificates for business organizations and business persons, which are used to digitally sign documents and authenticate to a small number of government applications.
+- [FPKI Individual Certificate Providers]({{site.baseurl}}/trust-services/#private-sector-pki-trust-framework){:rel="noopener noreferrer"}{:class="usa-link"} – Offers small numbers of digital certificates for business organizations and business persons, which are used to digitally sign documents and authenticate to a small number of government applications.
 - [Trust Services for Businesses]({{site.baseurl}}/trust-services/#business-identity-services){:rel="noopener noreferrer"}{:class="usa-link"} – Approved identity and credentialing services for businesses, and which the government has approved for federated identity services.
 
 ## FedRAMP

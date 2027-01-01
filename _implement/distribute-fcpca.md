@@ -888,8 +888,8 @@ The following certificates are published in the Federal Common Policy CA certifi
 - [Issued to: Federal Bridge CA G4](#issued-to-federal-bridge-ca-g4){:class="usa-link"}
 - [Issued to: U.S. Department of State AD Root CA](#issued-to-us-department-of-state-ad-root-ca){:class="usa-link"}
 - [Issued to: US Treasury Root CA](#issued-to-us-treasury-root-ca){:class="usa-link"}
-- [Issued to: DigiCert Federal SSP Intermediate CA - G6](#issued-to-digicert-federal-ssp-intermediate-ca---g6){:class="usa-link"}
-- [Issued to: DigiCert Federal SSP Intermediate CA - G5](#issued-to-digicert-federal-ssp-intermediate-ca---g5){:class="usa-link"}
+- [Issued to: DigiCert Federal SSP Intermediate CA - G6](#issued-to-digicert-federal-ssp-intermediate-ca---g6-maintenance-mode){:class="usa-link"}
+- [Issued to: DigiCert Federal SSP Intermediate CA - G5](#issued-to-digicert-federal-ssp-intermediate-ca---g5-maintenance-mode){:class="usa-link"}
 - [Issued to: Entrust Managed PKI Federal Root CA G2](#issued-to-entrust-managed-pki-federal-root-ca-g2){:class="usa-link"}
 - [Issued to: Entrust Managed Services Root CA](#issued-to-entrust-managed-services-root-ca){:class="usa-link"}
 - [Issued to: WidePoint ORC SSP CA 5](#issued-to-widepoint-orc-ssp-ca-5){:class="usa-link"}
