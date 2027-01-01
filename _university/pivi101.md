@@ -361,7 +361,7 @@ There are four primary documents referenced for security controls and audit requ
 1. [NIST Special Publication 800-53](https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final){:target="_blank"}{:rel="noopener noreferrer"}{:class="usa-link usa-link--external"} identifies the security control categories to be used for all systems
 2. Federal PKI defines the [Security Controls Overlay of Special Publication 800-53 Security Controls for PKI Systems]({{site.baseurl}}/fpki/#federal-pki-policies-and-profiles){:target="_blank"}{:rel="noopener noreferrer"}{:class="usa-link"}
 3. [NIST Special Publication 800-79-2](https://csrc.nist.gov/publications/detail/sp/800-79/2/final){:target="_blank"}{:rel="noopener noreferrer"}{:class="usa-link usa-link--external"} identifies operational audits for the PIV credentialing activities
-4. Federal PKI defines the [FPKI Compliance Audit Requirements]({{site.baseurl}}/fpki/#audit-information-for-the-fpki-management-authority){:rel="noopener noreferrer"}{:class="usa-link"}.
+4. Federal PKI defines the [FPKI Compliance Audit Requirements]({{site.baseurl}}/fpki/#information-for-the-fpki-management-authority){:rel="noopener noreferrer"}{:class="usa-link"}.
 
 For auditing, the Federal PKI requires:
 

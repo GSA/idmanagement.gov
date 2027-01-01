@@ -274,7 +274,7 @@ It is not recommended to set up a local enterprise CA just to issue domain contr
 
 Collaborate with your CISO or Information Security Office for a definitive answer and direction.
 
-If you do have a local enterprise CA, [here are some tips](#step-7---local-certificate-authority){:class="usa-link"}. Note that after September 2025 Windows server patches, Domain Controllers should be configured for auto-enrollment in ADCS to ensure SID extension is included and populated in the resulting device certificate.
+If you do have a local enterprise CA, [here are some tips](#step-7---local-certification-authority){:class="usa-link"}. Note that after September 2025 Windows server patches, Domain Controllers should be configured for auto-enrollment in ADCS to ensure SID extension is included and populated in the resulting device certificate.
 
 ## Step 3 - Trust Stores
 
@@ -308,7 +308,7 @@ It’s not possible to configure a domain to use *both* altSecurityIdentities *a
 * Users are presented with an additional field during network authentication to identify which account the user wants to access. This field is known as the *User Name Hint*.  
   * The User Name Hint informs Windows which account the user is trying to log in to if the mapped certificate is associated with multiple accounts.  
   * Entering a User Name Hint is optional if the user’s PIV Authentication certificate UPN matches their Windows logon name.  
-* You can choose from one of [six options](#1-link-the-piv-authentication-certificate){:class="usa-link"} to map a certificate to a given account.  
+* You can choose from one of [six options](#option-1-link-the-piv-authentication-certificate){:class="usa-link"} to map a certificate to a given account.  
 * There is more flexibility for accepting PIV credentials issued by other government agencies or partners, including PIV-Interoperable (PIV-I) credentials.
 
 ### User Principal Name Approach
@@ -930,7 +930,7 @@ For our use, this complex process is simplified into the following workflows:
     <p>The PIV is damaged.</p>
     <h3>Diagnosis</h3>
     <p>If faulty workstation hardware or software is ruled out, and the card does not work on other readers, the PIV may need to be replaced.</p>
-    <p>To confirm that the card is functional, you can use the <a class="usa-link usa-link--external" href="https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/certutil" target="_blank" rel="noopener noreferrer">Certutil Tool</a>, listed on the <a class="usa-link" href="{{site.baseurl}}/implement/#fpki-troubleshooting-tools" target="_blank" rel="noopener noreferrer">Useful Tools page</a>, on a known working Windows workstation.</p>
+    <p>To confirm that the card is functional, you can use the <a class="usa-link usa-link--external" href="https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/certutil" target="_blank" rel="noopener noreferrer">Certutil Tool</a>, listed on the <a class="usa-link" href="{{site.baseurl}}/implement/#icam-troubleshooting-tools" target="_blank" rel="noopener noreferrer">Useful Tools page</a>, on a known working Windows workstation.</p>
     <p>On the client:</p>
     <ol type="1">
       <li>Log in to Windows using a password.</li>
@@ -1104,7 +1104,7 @@ For our use, this complex process is simplified into the following workflows:
     <p>Example 3: The revocation status is unreachable, or the revocation status signature cannot be validated due to an invalid trust path.</p>
     <img src="{{site.baseurl}}/assets/piv/pivauth-example3.png" alt="A screenshot of a window labeled Event 11, CAPI2. The subjectName and the Cert Trust Revocation Status Unknown details are highlighted with yellow." width="766" height="652">
     <p><strong>Note:</strong> The error status in Example 3 will occur for any certificate lower in the path than the above Examples for 1 and 2. For example, if a trusted root cannot be found at the top of the path, no valid revocation status will be found for any certificate issued below the trusted root, including the issuing CA certificate and the end user’s PIV authentication certificate. This situation occurs because the revocation data cannot have its signature verified for the same reasons that the certificate itself cannot.</p>
-<p>You can also use the <a class="usa-link usa-link--external" href="http://pkif.sourceforge.net/pitt.html" target="_blank" rel="noopener noreferrer">PKI Interoperability Test Tool (PITT)</a>, listed on the <a class="usa-link" href="{{site.baseurl}}/implement/#fpki-troubleshooting-tools" target="_blank" rel="noopener noreferrer">Useful Tools page</a>, to validate the certificate path on the logon server. The <a class="usa-link usa-link--external" href="http://pkif.sourceforge.net/pitt_usage.pdf" target="_blank" rel="noopener noreferrer">PITT Usage Guide</a> contains procedures for using the tool.</p>    
+<p>You can also use the <a class="usa-link usa-link--external" href="http://pkif.sourceforge.net/pitt.html" target="_blank" rel="noopener noreferrer">PKI Interoperability Test Tool (PITT)</a>, listed on the <a class="usa-link" href="{{site.baseurl}}/implement/#icam-troubleshooting-tools" target="_blank" rel="noopener noreferrer">Useful Tools page</a>, to validate the certificate path on the logon server. The <a class="usa-link usa-link--external" href="http://pkif.sourceforge.net/pitt_usage.pdf" target="_blank" rel="noopener noreferrer">PITT Usage Guide</a> contains procedures for using the tool.</p>    
     <h3>Resolution</h3>
     <ol type="1">
       <li>On the domain controller, work through any path validation issues identified in the above steps and examples. Keep in mind that that path building comes before validation and that a path is built from the bottom up. In this instance, the PIV authentication certificate chains to a trust anchor, such as Federal Common Policy G2. Ensure that the correct trust anchor for your organization’s PIV credentials is installed on every domain controller.If you also trust certificates from other agencies and organizations, the appropriate roots and cross-certificates may need to be installed to complete the path. </li>

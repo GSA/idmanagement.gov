@@ -16,7 +16,7 @@ subnav:
 - text: Personal Security
   href: '#personal-security' 
 - text: PIAM Identity Proofing
-  href: '#piam-dentity-proofing'
+  href: '#piam-identity-proofing'
 - text: PIAM Service 
   href: '#piam-service'
 - text: PIAM Framework 

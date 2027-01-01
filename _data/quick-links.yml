@@ -81,7 +81,7 @@
 - text: PIV APL
   icon: identification
   alt_text: PIV APL
-  url: "/fips201/#approved-1301-topology-piv-cards"
+  url: "/fips201/#approved-piv-cards"
   open_in_new_window: true
   external_link: false
   class: panel-button 

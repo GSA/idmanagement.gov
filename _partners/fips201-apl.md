@@ -10,7 +10,7 @@ subnav:
   - text: How To Purchase
     href: '#how-to-purchase'
   - text: Approved Products - PACS
-    href: '#approved-products---physical-access-control-systems'
+    href: '#approved-products---1301-and-1302-topology'
   - text: Approved 13.01 Topology PACS Products
     href: '#approved-1301-topology-pacs-products'
   - text: Approved 13.01 Cloud Topology PACS Products

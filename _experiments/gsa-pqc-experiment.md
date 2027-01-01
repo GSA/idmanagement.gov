@@ -45,7 +45,7 @@ subnav:
   - text: ZTPass on NXP P71D600 Experiment Results    
     href: "#ztpass-on-nxp-p71d600-experiment-results"
   - text: ZT Pass on NXP P71D600 Lessons Learned
-    href: "#ztpass-on-nxp-p71d600-lessons-learned"
+    href: "#zt-pass-on-nxp-lessons-learned"
   - text: YubiKey Experiment Results
     href: "#yubikey-experiment-results"
   - text: YubiKey Lessons Learned
@@ -136,7 +136,7 @@ subnav:
 <li><a href="#gsa-pqc-experiment-results">GSA PQC Experiment Results </a>
 <ol type="a">
 <li><a href="#ztpass-on-nxp-p71d600-experiment-results">ZTPass on NXP P71D600 Experiment Results</a></li>
-<li><a href="#ztpass-on-nxp-p71d600-lessons-learned">ZTPass on NXP P71D600 Lessons Learned</a></li>
+<li><a href="#zt-pass-on-nxp-lessons-learned">ZTPass on NXP P71D600 Lessons Learned</a></li>
 <li><a href="#yubikey-experiment-results">YubiKey Experiment Results</a></li>
 <li><a href="#yubikey-lessons-learned">YubiKey Lessons Learned</a></li>
 <li><a href="#communication-and-transaction-security">Communication and Transaction Security</a></li>

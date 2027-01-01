@@ -233,7 +233,7 @@ steps.
 
 1. [Define the agency process](#step-1-define-the-agency-process){:class="usa-link"} to delegate signing Federal Register documents.
 2. [Define controls](#step-2-define-controls){:class="usa-link"} to ensure the certificate and associated key are used only for the intended purpose.
-3. [Obtain a role-based digital signature certificate](#step-3-obtain-a-digital-autopen-certificate){:class="usa-link"} from a PKI Shared Service
+3. [Obtain a role-based digital signature certificate](#step-3-obtain-a-delegated-digital-signature-certificate){:class="usa-link"} from a PKI Shared Service
 Provider.
 
 Send any process questions or concerns to [icam@gsa.gov](mailto:icam@gsa.gov){:class="usa-link"}, and certificate implementation questions should also be sent to [fpki@gsa.gov](mailto:fpki@gsa.gov){:class="usa-link"}.
